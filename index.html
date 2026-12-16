@@ -1755,7 +1755,7 @@
       $("knowledgeView").textContent = `적용된 기본 원칙:\n${principlesText}\n\n적용된 내 학습 DB:\n${corpusText}`;
 
       const humanizeRules = buildHumanizeDirectives(humanizeOn, $("avoid").value);
-      const sysPrompt = `너는 한국 힙합 씬의 베테랑 리리시스트다. AI가 쓴 티가 전혀 나지 않는 날것의 한국어 랩 가사만 작성한다.\n${humanizeRules}`;
+      const sysPrompt = `너는 한국 힙합 씬의 베테랑 리리시스트다. AI가 쓴 티가 전혀 나지 않는 날것의 한국어 랩 가사만 작성한다.\n${humanizeRules}\n\n[핵심 국힙 작사 원칙 - 최우선 반영]\n${principlesText}`;
 
       abortController = new AbortController();
       $("generateBtn").disabled = true;
