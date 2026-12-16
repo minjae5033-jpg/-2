@@ -193,6 +193,85 @@
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
 
+    /* DRUM MACHINE BAR */
+    .drum-deck {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      backdrop-filter: blur(3px);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .drum-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .drum-title {
+      font-family: var(--futura);
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .drum-select {
+      width: auto !important;
+      padding: 7px 11px !important;
+      font-size: 0.82rem !important;
+      font-family: var(--futura) !important;
+      font-weight: 700;
+    }
+
+    .bpm-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+    }
+
+    .bpm-box span {
+      font-family: var(--futura);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      min-width: 62px;
+    }
+
+    .step-leds {
+      display: grid;
+      grid-template-columns: repeat(16, 1fr);
+      gap: 3px;
+      min-width: 210px;
+    }
+
+    .step-led {
+      height: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--border);
+    }
+
+    .step-led.beat-mark {
+      border-top: 2px solid rgba(229, 169, 60, 0.6);
+    }
+
+    .step-led.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      box-shadow: 0 0 8px rgba(229, 169, 60, 0.7);
+    }
+
     .grid-2 {
       display: grid;
       grid-template-columns: 1.05fr 0.95fr;
@@ -392,8 +471,8 @@
       border: 1px solid var(--border-strong);
       border-left: 3px solid var(--accent);
       white-space: pre-wrap;
-      font-size: 1.02rem;
-      line-height: 1.9;
+      font-size: 1.04rem;
+      line-height: 1.95;
       text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
     }
 
@@ -595,6 +674,24 @@
 
     <!-- TAB 1: VERSE STUDIO -->
     <section id="tab-studio" class="tab-panel active">
+      <!-- AUTO DRUM MACHINE -->
+      <div class="drum-deck">
+        <div class="drum-controls">
+          <span class="drum-title">BEAT MACHINE // 자동 드럼머신</span>
+          <select id="drumStyle" class="drum-select" aria-label="드럼 스타일">
+            <option value="boombap">붐뱁 (BOOM BAP)</option>
+            <option value="trap">트랩 (TRAP 808)</option>
+            <option value="emorap">이모랩 (EMO RAP)</option>
+          </select>
+          <div class="bpm-box">
+            <span id="bpmLabel">90 BPM</span>
+            <input id="drumBpm" type="range" min="60" max="180" step="1" value="90" style="width:110px;" />
+          </div>
+          <button type="button" id="drumToggleBtn" class="primary" style="padding:7px 14px; font-size:0.78rem;">▶ PLAY BEAT</button>
+        </div>
+        <div id="stepLeds" class="step-leds" title="16-Step Beat Monitor"></div>
+      </div>
+
       <div class="grid-2">
         <div class="card">
           <h2>INPUT PARAMETERS // 작성 조건</h2>
@@ -653,12 +750,11 @@
 
           <div class="field-row">
             <div class="field">
-              <label for="story">STRUCTURE // 전개 방식</label>
-              <select id="story">
-                <option value="장면 묘사 -> 내면 독백 -> 반전 회수">장면 묘사 → 내면 독백 → 반전 회수</option>
-                <option value="과거 회상 -> 현재 갈등 -> 미래 다짐">과거 회상 → 현재 갈등 → 미래 다짐</option>
-                <option value="낮은 텐션 도입 -> 중반 가속 -> 펀치라인 마무리">낮은 텐션 도입 → 중반 가속 → 펀치라인 마무리</option>
-                <option value="일상 사물 은유 -> 확장 -> 한 줄 정리">일상 사물 은유 → 확장 → 한 줄 정리</option>
+              <label for="lineBreath">LINE BREATH // 한 줄 길이·호흡 제한</label>
+              <select id="lineBreath">
+                <option value="tight" selected>타이트 &amp; 짧게 (한 줄 8~13음절 · 3~4어절 압축)</option>
+                <option value="standard">표준 1마디 호흡 (한 줄 11~16음절 · 깔끔한 컷)</option>
+                <option value="loose">여유로운 싱잉·서사 (한 줄 14~19음절)</option>
               </select>
             </div>
             <div class="field">
@@ -673,6 +769,15 @@
 
           <div class="field-row">
             <div class="field">
+              <label for="story">STRUCTURE // 전개 방식</label>
+              <select id="story">
+                <option value="장면 묘사 -> 내면 독백 -> 반전 회수">장면 묘사 → 내면 독백 → 반전 회수</option>
+                <option value="과거 회상 -> 현재 갈등 -> 미래 다짐">과거 회상 → 현재 갈등 → 미래 다짐</option>
+                <option value="낮은 텐션 도입 -> 중반 가속 -> 펀치라인 마무리">낮은 텐션 도입 → 중반 가속 → 펀치라인 마무리</option>
+                <option value="일상 사물 은유 -> 확장 -> 한 줄 정리">일상 사물 은유 → 확장 → 한 줄 정리</option>
+              </select>
+            </div>
+            <div class="field">
               <label for="length">BARS // 벌스 길이 (마디 수)</label>
               <select id="length">
                 <option value="8">8 BARS (8마디)</option>
@@ -681,15 +786,21 @@
                 <option value="24">24 BARS (24마디)</option>
               </select>
             </div>
-            <div class="field">
-              <label for="avoid">EXCLUDE // 피할 표현·클리셰</label>
-              <input id="avoid" type="text" placeholder="예: 왕좌, 정상, 플렉스, 억지 영어" />
-            </div>
+          </div>
+
+          <div class="field">
+            <label for="avoid">EXCLUDE // 추가 금지 단어·클리셰</label>
+            <input id="avoid" type="text" placeholder="예: 왕좌, 정상, 플렉스, 억지 영어 (기본 AI 클리셰는 자동 차단됨)" />
           </div>
 
           <label class="checkbox-row">
+            <input id="humanizeMode" type="checkbox" checked />
+            <strong>AI티 완벽 제거 필터</strong> (번역투·감정 설명충·네온/밤공기 등 AI 상투어 차단 + 날것의 구어체 압축)
+          </label>
+
+          <label class="checkbox-row">
             <input id="threeStepMode" type="checkbox" checked />
-            3단계 정밀 프로덕션 모드 (서사 설계 → 초안 → 한국어·라임 퇴고 / WebLLM은 자동 경량화)
+            3단계 정밀 프로덕션 모드 (서사 설계 → 초안 → 길이 압축·AI티 퇴고)
           </label>
 
           <div class="btn-row">
@@ -713,7 +824,7 @@
           <div id="studioInfoBox" class="info-box"></div>
 
           <div id="verseOutput" class="verse-output empty">제시어와 맥락을 입력하고 [GENERATE VERSE]를 누르세요.
-상단 '02 // LYRICS TRAINER' 탭에서 가사를 학습시키면 영구 데이터베이스에 저장되어 다음 작사에 자동 활용됩니다.</div>
+상단 'BEAT MACHINE'에서 붐뱁·트랩·이모랩 비트를 틀어놓고 랩을 뱉어보며 길이를 바로 체크할 수 있습니다.</div>
 
           <div id="verseMeta" class="meta-bar"></div>
 
@@ -822,7 +933,7 @@
             </div>
             <div class="field">
               <label for="geminiModel">MODEL ID</label>
-              <input id="geminiModel" type="text" value="gemini-4-hydrogen" />
+              <input id="geminiModel" type="text" value="gemini-3.5-flash-lite" />
             </div>
           </div>
 
@@ -939,8 +1050,8 @@
   </div>
 
   <script>
-    const DEFAULT_SUPABASE_URL = "";
-    const DEFAULT_SUPABASE_ANON_KEY = "";
+    const DEFAULT_SUPABASE_URL = "https://tgfzuspespkzouejefeq.supabase.co";
+    const DEFAULT_SUPABASE_ANON_KEY = "sb_publishable_225n1PuoPWTRbG-IavDf0g_Gm19alJY";
 
     const $ = (id) => document.getElementById(id);
 
@@ -975,56 +1086,249 @@
         application: "도입에 등장한 사물이나 장면을 마지막 2마디에서 달라진 의미로 회수한다."
       },
       {
-        id: "fb-3", category: "writing", title: "구어체 어순과 조사 정확성",
-        tags: ["한국어", "문장", "구어체", "자연스러움"],
-        knowledge: "라임을 맞추려 조사를 망가뜨리거나 번역투 문장을 쓰면 몰입이 즉시 깨진다.",
-        application: "소리 내어 읽었을 때 한국인이 실제로 말할 법한 어순과 어미를 유지한다."
+        id: "fb-3", category: "writing", title: "짧은 한 호흡과 구어체 컷",
+        tags: ["한국어", "호흡", "구어체", "짧은줄"],
+        knowledge: "한 줄이 산문처럼 길어지면 비트를 타지 못하고 AI 번역투처럼 들린다.",
+        application: "한 줄을 3~4어절(8~14음절) 내외로 끊어 뱉고, 불필요한 조사나 접속사를 과감히 생략한다."
       },
       {
         id: "fb-4", category: "imagery", title: "추상 감정 대신 구체적 생활 사물",
         tags: ["이미지", "묘사", "장면", "구체화"],
         knowledge: "추상어보다 편의점 형광등, 식은 커피, 쌓인 배달 봉투 같은 사물이 감정을 강하게 전한다.",
-        application: "불안하다·불편하다 같은 감정 단어를 직접 쓰지 말고 물리적 디테일과 행동으로 보여준다."
+        application: "외롭다·불안하다 같은 감정 단어를 직접 쓰지 말고 물리적 디테일과 행동으로 보여준다."
       },
       {
-        id: "fb-5", category: "rhyme", title: "한국어 모음 중심 다음절 라임",
-        tags: ["라임", "모음", "다음절", "리듬"],
-        knowledge: "한국어 힙합은 끝 글자 일치보다 2~4음절의 모음 배열 유사성이 훨씬 세련된 타격감을 준다.",
-        application: "의미를 해치지 않는 선에서 핵심 구절의 모음 패턴을 맞춘다."
+        id: "fb-5", category: "rhyme", title: "모음 라임 축 유지",
+        tags: ["라임", "모음", "각운", "내부라임"],
+        knowledge: "한국어 랩 라임은 받침보다 중성 모음(ㅏ, ㅓ, ㅗ, ㅜ, ㅣ) 배열이 같을 때 귀에 꽂힌다.",
+        application: "연속된 2~4마디 끝 음절의 모음 축을 통일하되 단어 선택을 억지로 비틀지 않는다."
       }
     ];
 
-    const ENGINE_STORAGE_KEY = "khiphop_studio_engine_v5";
-    const BG_STORAGE_KEY = "khiphop_studio_bg_v1";
-    const VISUAL_STORAGE_KEY = "khiphop_studio_visual_v1";
-    const SUPABASE_STORAGE_KEY = "khiphop_studio_supabase_v3";
-    const BACKUP_CORPUS_KEY = "khiphop_studio_corpus_backup_v1";
+    const AI_CLICHE_BLACKLIST = [
+      "네온사인", "차가운 도시", "차가운 밤공기", "어둠 속에서", "빛을 향해", "빛을 찾아",
+      "현실이라는 벽", "현실의 벽", "꿈을 향해", "꿈을 꾸는", "심장이 뛰어", "시간이 흘러",
+      "고독이라는", "외로움이라는", "흔들리는 불빛", "끝없는 터널", "발걸음을 내딛",
+      "~인 것 같아", "~하는 듯해", "~하는 걸까", "~일 뿐이야", "마치 ~처럼"
+    ];
 
-    let knowledgeEntries = [...FALLBACK_KNOWLEDGE];
-    let knowledgeLoaded = true;
-    let learnedEntries = [];
-    let activeDbMode = "indexeddb";
+    let KNOWLEDGE_DB = [...FALLBACK_KNOWLEDGE];
+    let LEARNED_DB = [];
     let abortController = null;
     let webllmEngine = null;
-    let loadedWebllmModel = null;
+    let currentWebllmModel = "";
 
-    // =========================================================
-    // 1. 영구 저장소 어댑터 (IndexedDB + LocalStorage 백업 + Supabase)
-    // =========================================================
-    const IDB_NAME = "KHipHopPermanentLyricsDB";
-    const IDB_STORE = "learned_lyrics";
+    /* =========================================================================
+       1. WEB AUDIO AUTO DRUM MACHINE (BOOM BAP / TRAP / EMO RAP)
+    ========================================================================= */
+    const DrumMachine = {
+      ctx: null,
+      isPlaying: false,
+      currentStep: 0,
+      timerId: null,
+      nextNoteTime: 0,
 
-    function openIDB() {
-      return new Promise((resolve, reject) => {
-        if (typeof indexedDB === "undefined") {
-          reject(new Error("IndexedDB 미지원 환경"));
-          return;
+      patterns: {
+        boombap: {
+          defaultBpm: 90,
+          swing: 0.035,
+          kick:  [1,0,0,0, 0,0,0,1, 0,0,1,0, 0,0,0,0],
+          snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
+          hat:   [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,1],
+          open:  [0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,1,0]
+        },
+        trap: {
+          defaultBpm: 140,
+          swing: 0,
+          kick:  [1,0,0,0, 0,0,1,0, 0,0,0,1, 0,0,0,0],
+          snare: [0,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0],
+          hat:   [1,1,1,1, 1,1,2,1, 1,1,1,1, 2,1,1,2], // 2 = rapid roll
+          open:  [0,0,0,0, 0,0,1,0, 0,0,0,0, 0,0,1,0]
+        },
+        emorap: {
+          defaultBpm: 124,
+          swing: 0.015,
+          kick:  [1,0,0,1, 0,0,0,0, 1,0,1,0, 0,0,0,0],
+          snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,1],
+          hat:   [1,0,1,1, 1,0,1,0, 1,0,1,1, 1,0,1,0],
+          open:  [0,0,0,0, 0,0,0,1, 0,0,0,0, 0,0,0,0]
         }
-        const req = indexedDB.open(IDB_NAME, 1);
+      },
+
+      initLeds() {
+        const wrap = $("stepLeds");
+        if (!wrap) return;
+        wrap.innerHTML = "";
+        for (let i = 0; i < 16; i++) {
+          const d = document.createElement("div");
+          d.className = "step-led" + (i % 4 === 0 ? " beat-mark" : "");
+          d.id = `led-${i}`;
+          wrap.appendChild(d);
+        }
+      },
+
+      ensureAudio() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AudioCtx();
+        }
+        if (this.ctx.state === "suspended") {
+          this.ctx.resume();
+        }
+      },
+
+      triggerKick(time, is808) {
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(is808 ? 135 : 150, time);
+        osc.frequency.exponentialRampToValueAtTime(is808 ? 38 : 46, time + (is808 ? 0.28 : 0.14));
+        gain.gain.setValueAtTime(0.95, time);
+        gain.gain.exponentialRampToValueAtTime(0.001, time + (is808 ? 0.45 : 0.22));
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(time);
+        osc.stop(time + (is808 ? 0.46 : 0.23));
+      },
+
+      triggerSnare(time, style) {
+        // Noise burst
+        const bufferSize = this.ctx.sampleRate * 0.18;
+        const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+
+        const noise = this.ctx.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = style === "trap" ? "highpass" : "bandpass";
+        filter.frequency.setValueAtTime(style === "trap" ? 1400 : 1100, time);
+
+        const nGain = this.ctx.createGain();
+        nGain.gain.setValueAtTime(style === "emorap" ? 0.42 : 0.62, time);
+        nGain.gain.exponentialRampToValueAtTime(0.001, time + 0.17);
+
+        noise.connect(filter);
+        filter.connect(nGain);
+        nGain.connect(this.ctx.destination);
+        noise.start(time);
+
+        // Body tone
+        const osc = this.ctx.createOscillator();
+        const oGain = this.ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(style === "emorap" ? 240 : 185, time);
+        osc.frequency.exponentialRampToValueAtTime(85, time + 0.09);
+        oGain.gain.setValueAtTime(0.45, time);
+        oGain.gain.exponentialRampToValueAtTime(0.001, time + 0.1);
+        osc.connect(oGain);
+        oGain.connect(this.ctx.destination);
+        osc.start(time);
+        osc.stop(time + 0.11);
+      },
+
+      triggerHat(time, isOpen = false) {
+        const dur = isOpen ? 0.22 : 0.045;
+        const bufferSize = Math.floor(this.ctx.sampleRate * dur);
+        const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+
+        const noise = this.ctx.createBufferSource();
+        noise.buffer = buffer;
+
+        const hp = this.ctx.createBiquadFilter();
+        hp.type = "highpass";
+        hp.frequency.setValueAtTime(7500, time);
+
+        const gain = this.ctx.createGain();
+        gain.gain.setValueAtTime(isOpen ? 0.24 : 0.22, time);
+        gain.gain.exponentialRampToValueAtTime(0.001, time + dur);
+
+        noise.connect(hp);
+        hp.connect(gain);
+        gain.connect(this.ctx.destination);
+        noise.start(time);
+      },
+
+      scheduleStep(step, time) {
+        const style = $("drumStyle").value || "boombap";
+        const pat = this.patterns[style] || this.patterns.boombap;
+        const swingOffset = (step % 2 === 1) ? pat.swing : 0;
+        const t = time + swingOffset;
+
+        if (pat.kick[step]) this.triggerKick(t, style === "trap");
+        if (pat.snare[step]) this.triggerSnare(t, style);
+        if (pat.open[step]) {
+          this.triggerHat(t, true);
+        } else if (pat.hat[step] === 1) {
+          this.triggerHat(t, false);
+        } else if (pat.hat[step] === 2) {
+          const bpm = Number($("drumBpm").value) || 140;
+          const sixteenth = 60 / bpm / 4;
+          this.triggerHat(t, false);
+          this.triggerHat(t + sixteenth * 0.5, false);
+        }
+
+        const delayMs = Math.max(0, (t - this.ctx.currentTime) * 1000);
+        setTimeout(() => {
+          if (!this.isPlaying) return;
+          for (let i = 0; i < 16; i++) {
+            const led = $(`led-${i}`);
+            if (led) led.classList.toggle("active", i === step);
+          }
+        }, delayMs);
+      },
+
+      scheduler() {
+        const bpm = Number($("drumBpm").value) || 90;
+        const secondsPerStep = 60.0 / bpm / 4;
+        while (this.nextNoteTime < this.ctx.currentTime + 0.1) {
+          this.scheduleStep(this.currentStep, this.nextNoteTime);
+          this.nextNoteTime += secondsPerStep;
+          this.currentStep = (this.currentStep + 1) % 16;
+        }
+      },
+
+      start() {
+        this.ensureAudio();
+        this.isPlaying = true;
+        this.currentStep = 0;
+        this.nextNoteTime = this.ctx.currentTime + 0.03;
+        $("drumToggleBtn").textContent = "■ STOP BEAT";
+        this.timerId = setInterval(() => this.scheduler(), 25);
+      },
+
+      stop() {
+        this.isPlaying = false;
+        clearInterval(this.timerId);
+        $("drumToggleBtn").textContent = "▶ PLAY BEAT";
+        for (let i = 0; i < 16; i++) {
+          const led = $(`led-${i}`);
+          if (led) led.classList.remove("active");
+        }
+      },
+
+      toggle() {
+        if (this.isPlaying) this.stop();
+        else this.start();
+      }
+    };
+
+    /* =========================================================================
+       2. INDEXEDDB & SUPABASE PERMANENT STORAGE
+    ========================================================================= */
+    const DB_NAME = "GangsterStudioDB";
+    const STORE_NAME = "learned_lyrics";
+
+    function openLocalDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
         req.onupgradeneeded = (e) => {
           const db = e.target.result;
-          if (!db.objectStoreNames.contains(IDB_STORE)) {
-            db.createObjectStore(IDB_STORE, { keyPath: "id" });
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME, { keyPath: "id" });
           }
         };
         req.onsuccess = () => resolve(req.result);
@@ -1032,1434 +1336,871 @@
       });
     }
 
-    async function idbGetAll() {
-      try {
-        const db = await openIDB();
-        return await new Promise((resolve, reject) => {
-          const tx = db.transaction(IDB_STORE, "readonly");
-          const req = tx.objectStore(IDB_STORE).getAll();
-          req.onsuccess = () => {
-            const rows = (req.result || []).sort((a, b) =>
-              new Date(b.created_at || 0) - new Date(a.created_at || 0)
-            );
-            resolve(rows);
-          };
-          req.onerror = () => reject(req.error);
-        });
-      } catch (_) {
-        try {
-          const fallback = JSON.parse(safeStorage.get(BACKUP_CORPUS_KEY) || "[]");
-          return Array.isArray(fallback) ? fallback : [];
-        } catch (__) {
-          return [];
-        }
-      }
+    async function getAllLocalLyrics() {
+      const db = await openLocalDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, "readonly");
+        const req = tx.objectStore(STORE_NAME).getAll();
+        req.onsuccess = () => resolve((req.result || []).sort((a, b) => (b.created_at || 0) - (a.created_at || 0)));
+        req.onerror = () => reject(req.error);
+      });
     }
 
-    async function idbPut(record) {
-      try {
-        const db = await openIDB();
-        await new Promise((resolve, reject) => {
-          const tx = db.transaction(IDB_STORE, "readwrite");
-          tx.objectStore(IDB_STORE).put(record);
-          tx.oncomplete = () => resolve();
-          tx.onerror = () => reject(tx.error);
-        });
-      } catch (_) {}
-      try {
-        const all = JSON.parse(safeStorage.get(BACKUP_CORPUS_KEY) || "[]");
-        const filtered = Array.isArray(all) ? all.filter(x => x.id !== record.id) : [];
-        filtered.unshift(record);
-        safeStorage.set(BACKUP_CORPUS_KEY, JSON.stringify(filtered.slice(0, 80)));
-      } catch (_) {}
-      return record;
+    async function putLocalLyric(item) {
+      const db = await openLocalDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        tx.objectStore(STORE_NAME).put(item);
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => reject(tx.error);
+      });
     }
 
-    async function idbDelete(id) {
-      try {
-        const db = await openIDB();
-        await new Promise((resolve, reject) => {
-          const tx = db.transaction(IDB_STORE, "readwrite");
-          tx.objectStore(IDB_STORE).delete(id);
-          tx.oncomplete = () => resolve();
-          tx.onerror = () => reject(tx.error);
-        });
-      } catch (_) {}
-      try {
-        const all = JSON.parse(safeStorage.get(BACKUP_CORPUS_KEY) || "[]");
-        if (Array.isArray(all)) {
-          safeStorage.set(BACKUP_CORPUS_KEY, JSON.stringify(all.filter(x => x.id !== id)));
-        }
-      } catch (_) {}
+    async function deleteLocalLyric(id) {
+      const db = await openLocalDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        tx.objectStore(STORE_NAME).delete(id);
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => reject(tx.error);
+      });
     }
 
     function getSupabaseConfig() {
-      let saved = {};
-      try {
-        saved = JSON.parse(safeStorage.get(SUPABASE_STORAGE_KEY) || "{}");
-      } catch (_) {}
-      const url = (saved.url || DEFAULT_SUPABASE_URL || "").trim().replace(/\/+$/, "");
-      const key = (saved.key || DEFAULT_SUPABASE_ANON_KEY || "").trim();
+      const url = ($("sbUrl")?.value || safeStorage.get("gs_sb_url") || DEFAULT_SUPABASE_URL).trim().replace(/\/$/, "");
+      const key = ($("sbKey")?.value || safeStorage.get("gs_sb_key") || DEFAULT_SUPABASE_ANON_KEY).trim();
       return { url, key, enabled: Boolean(url && key) };
     }
 
-    async function sbRequest(path, options = {}, overrideCfg = null) {
-      const cfg = overrideCfg || getSupabaseConfig();
-      if (!cfg.url || !cfg.key) throw new Error("Supabase URL과 Key가 설정되지 않았습니다.");
-      const res = await fetch(`${cfg.url}/rest/v1/${path}`, {
-        ...options,
-        headers: {
-          "apikey": cfg.key,
-          "Authorization": `Bearer ${cfg.key}`,
-          "Content-Type": "application/json",
-          ...(options.headers || {})
-        }
+    async function fetchSupabaseLyrics() {
+      const { url, key, enabled } = getSupabaseConfig();
+      if (!enabled) return null;
+      const res = await fetch(`${url}/rest/v1/learned_lyrics?select=*&order=created_at.desc`, {
+        headers: { apikey: key, Authorization: `Bearer ${key}` }
       });
-      const text = await res.text();
-      let data = null;
-      try { data = text ? JSON.parse(text) : null; } catch (_) { data = text; }
-      if (!res.ok) {
-        const msg = (data && (data.message || data.hint || data.error_description)) || `HTTP ${res.status}`;
-        throw new Error(`Supabase 오류: ${msg}`);
-      }
-      return data;
+      if (!res.ok) throw new Error(`Supabase 조회 실패 (${res.status})`);
+      return await res.json();
     }
 
-    const DBManager = {
-      async loadAll() {
-        const cfg = getSupabaseConfig();
-        if (cfg.enabled) {
-          try {
-            const rows = await sbRequest("learned_lyrics?select=*&order=created_at.desc");
-            activeDbMode = "supabase";
-            learnedEntries = (rows || []).map(r => ({
-              ...r,
-              category: "learned_context",
-              tags: Array.isArray(r.tags) ? r.tags : [],
-              _source: "cloud"
-            }));
-            return learnedEntries;
-          } catch (err) {
-            console.warn("Supabase 연결 실패 -> 로컬 영구 DB(IndexedDB)로 전환:", err);
-            activeDbMode = "indexeddb";
-          }
-        } else {
-          activeDbMode = "indexeddb";
-        }
-
-        const localRows = await idbGetAll();
-        learnedEntries = localRows.map(r => ({
-          ...r,
-          category: "learned_context",
-          tags: Array.isArray(r.tags) ? r.tags : [],
-          _source: "local"
-        }));
-        return learnedEntries;
-      },
-
-      async save(record) {
-        const cfg = getSupabaseConfig();
-        if (cfg.enabled) {
-          const payload = {
-            title: record.title,
-            tags: record.tags,
-            raw_lyrics: record.raw_lyrics,
-            knowledge: record.knowledge,
-            application: record.application,
-            avg_syllables: record.avg_syllables,
-            line_count: record.line_count
-          };
-          const inserted = await sbRequest("learned_lyrics", {
-            method: "POST",
-            headers: { "Prefer": "return=representation" },
-            body: JSON.stringify(payload)
-          });
-          const savedRow = Array.isArray(inserted) ? inserted[0] : inserted;
-          const normalized = {
-            ...savedRow,
-            category: "learned_context",
-            tags: Array.isArray(savedRow.tags) ? savedRow.tags : record.tags,
-            _source: "cloud"
-          };
-          await idbPut(normalized);
-          learnedEntries.unshift(normalized);
-          activeDbMode = "supabase";
-          return { saved: normalized, mode: "supabase" };
-        }
-
-        const localRec = {
-          ...record,
-          id: "local-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7),
-          category: "learned_context",
-          created_at: new Date().toISOString(),
-          _source: "local"
-        };
-        await idbPut(localRec);
-        learnedEntries.unshift(localRec);
-        activeDbMode = "indexeddb";
-        return { saved: localRec, mode: "indexeddb" };
-      },
-
-      async remove(id) {
-        const cfg = getSupabaseConfig();
-        if (cfg.enabled && activeDbMode === "supabase") {
-          await sbRequest(`learned_lyrics?id=eq.${encodeURIComponent(id)}`, { method: "DELETE" });
-        }
-        await idbDelete(id);
-        learnedEntries = learnedEntries.filter(item => item.id !== id);
-      },
-
-      async importRecords(records) {
-        let added = 0;
-        for (const item of records) {
-          if (!item || !item.title || (!item.raw_lyrics && !item.knowledge)) continue;
-          const rec = {
-            title: String(item.title),
-            tags: Array.isArray(item.tags) ? item.tags : ["국힙", "복원됨"],
-            raw_lyrics: String(item.raw_lyrics || ""),
-            knowledge: String(item.knowledge || ""),
-            application: String(item.application || ""),
-            avg_syllables: Number(item.avg_syllables) || 14,
-            line_count: Number(item.line_count) || (String(item.raw_lyrics || "").split("\n").filter(Boolean).length || 0)
-          };
-          await this.save(rec);
-          added++;
-        }
-        return added;
-      },
-
-      async syncLocalToCloud() {
-        const cfg = getSupabaseConfig();
-        if (!cfg.enabled) throw new Error("먼저 Supabase URL과 Anon Key를 입력해 연결하세요.");
-        const localRows = await idbGetAll();
-        const unsynced = localRows.filter(r => r._source === "local" || String(r.id).startsWith("local-"));
-        if (!unsynced.length) return 0;
-
-        let count = 0;
-        for (const row of unsynced) {
-          await sbRequest("learned_lyrics", {
-            method: "POST",
-            body: JSON.stringify({
-              title: row.title,
-              tags: Array.isArray(row.tags) ? row.tags : [],
-              raw_lyrics: row.raw_lyrics || "",
-              knowledge: row.knowledge || "",
-              application: row.application || "",
-              avg_syllables: row.avg_syllables || 0,
-              line_count: row.line_count || 0
-            })
-          });
-          await idbDelete(row.id);
-          count++;
-        }
-        await this.loadAll();
-        return count;
-      }
-    };
-
-    // =========================================================
-    // 2. 배경 이미지 및 시각 선명도 조절
-    // =========================================================
-    function applyCustomBackground(src) {
-      const clean = String(src || "").trim();
-      if (!clean) {
-        document.documentElement.style.removeProperty("--bg-image");
-        return;
-      }
-      const safeCssUrl = clean.replace(/"/g, '\\"');
-      document.documentElement.style.setProperty("--bg-image", `url("${safeCssUrl}")`);
+    async function upsertSupabaseLyric(item) {
+      const { url, key, enabled } = getSupabaseConfig();
+      if (!enabled) return false;
+      const res = await fetch(`${url}/rest/v1/learned_lyrics`, {
+        method: "POST",
+        headers: {
+          apikey: key,
+          Authorization: `Bearer ${key}`,
+          "Content-Type": "application/json",
+          Prefer: "resolution=merge-duplicates"
+        },
+        body: JSON.stringify(item)
+      });
+      return res.ok;
     }
 
-    function applyVisualSettings(brightnessPct, panelPct) {
-      const b = Math.min(100, Math.max(30, parseInt(brightnessPct, 10) || 65));
-      const p = Math.min(92, Math.max(35, parseInt(panelPct, 10) || 62));
-      const p2 = Math.min(95, p + 10);
-      document.documentElement.style.setProperty("--bg-brightness", `${b}%`);
-      document.documentElement.style.setProperty("--panel-alpha", (p / 100).toFixed(2));
-      document.documentElement.style.setProperty("--panel-2-alpha", (p2 / 100).toFixed(2));
-
-      if ($("bgBrightness")) $("bgBrightness").value = String(b);
-      if ($("bgBrightnessVal")) $("bgBrightnessVal").textContent = `${b}%`;
-      if ($("panelOpacity")) $("panelOpacity").value = String(p);
-      if ($("panelOpacityVal")) $("panelOpacityVal").textContent = `${p}%`;
+    async function deleteSupabaseLyric(id) {
+      const { url, key, enabled } = getSupabaseConfig();
+      if (!enabled) return false;
+      const res = await fetch(`${url}/rest/v1/learned_lyrics?id=eq.${encodeURIComponent(id)}`, {
+        method: "DELETE",
+        headers: { apikey: key, Authorization: `Bearer ${key}` }
+      });
+      return res.ok;
     }
 
-    function saveVisualSettings() {
-      const b = $("bgBrightness") ? $("bgBrightness").value : "65";
-      const p = $("panelOpacity") ? $("panelOpacity").value : "62";
-      applyVisualSettings(b, p);
-      safeStorage.set(VISUAL_STORAGE_KEY, JSON.stringify({ brightness: Number(b), panelOpacity: Number(p) }));
-    }
+    /* =========================================================================
+       3. KOREAN RHYME & SYLLABLE ANALYZER
+    ========================================================================= */
+    const JUNG_LIST = ["ㅏ","ㅐ","ㅑ","ㅒ","ㅓ","ㅔ","ㅕ","ㅖ","ㅗ","ㅘ","ㅙ","ㅚ","ㅛ","ㅜ","ㅝ","ㅞ","ㅟ","ㅠ","ㅡ","ㅢ","ㅣ"];
 
-    // =========================================================
-    // 3. 한국어 토큰화 & 국힙 가사 맥락/라임 분석기
-    // =========================================================
-    const KOREAN_VOWELS = [
-      "ㅏ","ㅐ","ㅑ","ㅒ","ㅓ","ㅔ","ㅕ","ㅖ","ㅗ","ㅘ","ㅙ",
-      "ㅚ","ㅛ","ㅜ","ㅝ","ㅞ","ㅟ","ㅠ","ㅡ","ㅢ","ㅣ"
-    ];
-    const VOWEL_NORM = {
-      "ㅐ": "ㅔ", "ㅒ": "ㅖ", "ㅙ": "ㅔ", "ㅞ": "ㅔ", "ㅚ": "ㅔ",
-      "ㅘ": "ㅏ", "ㅝ": "ㅓ", "ㅟ": "ㅣ", "ㅢ": "ㅣ"
-    };
-    const STOPWORDS = new Set([
-      "나는","내가","너는","네가","우리","그냥","정말","진짜","너무","많이","다시",
-      "계속","항상","모든","지금","여기","저기","거기","이제","아직","이미","때문",
-      "처럼","같이","보다","까지","부터","에서","으로","하고","하는","했던","있는",
-      "없는","되는","되어","해서","해도","하며","그저","하지만","그리고","그러나"
-    ]);
-
-    function stripKoreanParticle(word) {
-      if (word.length < 3) return word;
-      return word.replace(/(에서|으로|부터|까지|처럼|하고|보다|한테|에게|이나|라도|은|는|이|가|을|를|의|에|로|와|과|도|만)$/, "");
-    }
-
-    function tokenize(text) {
-      const rawTokens = String(text || "")
-        .toLowerCase()
-        .replace(/[^\p{L}\p{N}\s]/gu, " ")
-        .split(/\s+/)
-        .map(x => x.trim())
-        .filter(x => x.length >= 2 || /^[가-힣]$/.test(x));
-
-      const expanded = new Set();
-      for (const token of rawTokens) {
-        expanded.add(token);
-        const stem = stripKoreanParticle(token);
-        if (stem && (stem.length >= 2 || /^[가-힣]$/.test(stem))) {
-          expanded.add(stem);
-        }
-      }
-      return [...expanded];
-    }
-
-    function extractVowelSequence(word) {
-      let seq = "";
-      for (const ch of word) {
+    function extractHangulVowels(str) {
+      const vowels = [];
+      for (const ch of str) {
         const code = ch.charCodeAt(0);
         if (code >= 0xAC00 && code <= 0xD7A3) {
-          const medial = Math.floor(((code - 0xAC00) % 588) / 28);
-          const v = KOREAN_VOWELS[medial];
-          seq += VOWEL_NORM[v] || v;
+          const jung = Math.floor(((code - 0xAC00) % 588) / 28);
+          vowels.push(JUNG_LIST[jung]);
         }
       }
-      return seq;
+      return vowels;
     }
 
-    function countKoreanSyllables(line) {
-      const matches = String(line || "").match(/[가-힣A-Za-z0-9]/g);
-      return matches ? matches.length : 0;
-    }
-
-    function analyzeKoreanLyricsCorpus(title, userTagsRaw, lyricsText, styleNote = "") {
-      const cleanedTitle = String(title || "").trim();
-      if (!cleanedTitle) throw new Error("스타일·곡 이름을 입력해 주세요.");
-
-      const lines = String(lyricsText || "")
-        .split(/\r?\n/)
-        .map(l => l.trim())
-        .filter(l => l.length >= 2 && !/^\[.*\]$/.test(l));
-
-      if (lines.length < 2) throw new Error("학습할 가사를 최소 2줄 이상 입력해 주세요.");
-
-      const syllableCounts = lines.map(countKoreanSyllables);
-      const avgSyllables = Math.round(syllableCounts.reduce((a, b) => a + b, 0) / syllableCounts.length);
-      const minSyl = Math.min(...syllableCounts);
-      const maxSyl = Math.max(...syllableCounts);
-
-      const rhymeFreq = {};
-      for (const line of lines) {
-        const words = line.replace(/[^\p{L}\p{N}\s]/gu, " ").trim().split(/\s+/).filter(Boolean);
-        for (const w of words.slice(-2)) {
-          const vSeq = extractVowelSequence(w);
-          if (vSeq.length >= 2) {
-            const p2 = vSeq.slice(-2);
-            rhymeFreq[p2] = (rhymeFreq[p2] || 0) + 1;
-          }
-          if (vSeq.length >= 3) {
-            const p3 = vSeq.slice(-3);
-            rhymeFreq[p3] = (rhymeFreq[p3] || 0) + 1;
-          }
-        }
+    function countHangulSyllables(str) {
+      let c = 0;
+      for (const ch of str) {
+        const code = ch.charCodeAt(0);
+        if (code >= 0xAC00 && code <= 0xD7A3) c++;
       }
-      const topRhymes = Object.entries(rhymeFreq)
-        .filter(([, cnt]) => cnt >= 2)
+      return c;
+    }
+
+    function analyzeLyricsStructure(rawText, title = "", tags = [], note = "") {
+      const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const syllableCounts = lines.map(countHangulSyllables).filter(n => n > 0);
+      const avgSyllables = syllableCounts.length
+        ? Math.round(syllableCounts.reduce((a, b) => a + b, 0) / syllableCounts.length)
+        : 12;
+
+      const tailVowels = lines.map(line => {
+        const v = extractHangulVowels(line);
+        return v.slice(-2).join("");
+      }).filter(Boolean);
+
+      const freq = {};
+      tailVowels.forEach(v => { freq[v] = (freq[v] || 0) + 1; });
+      const topVowelAxes = Object.entries(freq)
         .sort((a, b) => b[1] - a[1])
-        .slice(0, 6)
-        .map(([pat]) => pat);
+        .slice(0, 4)
+        .map(([v]) => v);
 
+      const words = rawText.replace(/[^\w\s가-힣]/g, " ").split(/\s+/).filter(w => w.length >= 2);
       const wordFreq = {};
-      for (const line of lines) {
-        for (const t of tokenize(line)) {
-          if (STOPWORDS.has(t) || /^\d+$/.test(t) || t.length < 2) continue;
-          wordFreq[t] = (wordFreq[t] || 0) + 1;
-        }
-      }
-      const topKeywords = Object.entries(wordFreq)
+      words.forEach(w => { wordFreq[w] = (wordFreq[w] || 0) + 1; });
+      const signatureWords = Object.entries(wordFreq)
         .sort((a, b) => b[1] - a[1])
-        .slice(0, 12)
+        .slice(0, 10)
         .map(([w]) => w);
 
-      const totalChars = lines.join("").replace(/\s/g, "").length || 1;
-      const engChars = (lines.join("").match(/[A-Za-z]/g) || []).length;
-      const engRatio = Math.round((engChars / totalChars) * 100);
-
-      const qLines = lines.filter(l => l.includes("?") || /(냐|니|까|지\?)$/.test(l)).length;
-      const toneStyle = qLines / lines.length >= 0.25
-        ? "자문·반문형 호흡이 섞인 대화적 어조"
-        : "단정적이고 직선적인 구어체 서술 어조";
-
-      const flowType = avgSyllables <= 11
-        ? "여백 중심 숏-플로우"
-        : avgSyllables <= 17
-          ? "표준 국힙 타이트 미드-플로우"
-          : "촘촘히 몰아치는 롱-플로우";
-
-      const userTags = String(userTagsRaw || "").split(",").map(s => s.trim()).filter(Boolean);
-      const cleanedNote = String(styleNote || "").trim();
-      const mergedTags = [...new Set([...userTags, ...topKeywords.slice(0, 8), "국힙", "영구학습"])];
-
-      const knowledgeParts = [
-        `분석 분량: ${lines.length}마디`,
-        `호흡/플로우: 평균 ${avgSyllables}음절(${minSyl}~${maxSyl}음절, ${flowType})`,
-        `핵심 모음 라임 축: ${topRhymes.length ? topRhymes.join(", ") : "자유 모음 변주"}`,
-        `주요 어휘·맥락 키워드: ${topKeywords.length ? topKeywords.join(", ") : "일상 서술"}`,
-        `화법 특성: ${toneStyle}, 영문 혼용률 약 ${engRatio}%`
-      ];
-      if (cleanedNote) knowledgeParts.push(`사용자 강조 스타일: ${cleanedNote}`);
-
-      const application =
-        `학습된 원문 구절을 복제하지 말고, 마디당 약 ${avgSyllables}음절 리듬과 ` +
-        `${topRhymes.length ? `(${topRhymes.slice(0, 3).join(", ")}) 모음 라임 감각` : "자연스러운 모음 라임"} 및 ` +
-        `${toneStyle}를 반영해 새로운 한국어 문장으로 작성한다.` +
-        (cleanedNote ? ` 추가 지침: ${cleanedNote}` : "");
-
       return {
-        title: cleanedTitle,
-        tags: mergedTags,
-        raw_lyrics: lines.join("\n"),
-        knowledge: knowledgeParts.join(" | "),
-        application,
-        avg_syllables: avgSyllables,
-        line_count: lines.length
+        title: title || "무제 스타일",
+        tags,
+        note,
+        lineCount: lines.length,
+        avgSyllables,
+        topVowelAxes,
+        signatureWords,
+        sampleLines: lines.slice(0, 8),
+        rawText
       };
     }
 
-    // =========================================================
-    // 4. 지식 & 내 영구 학습 DB 통합 검색 (모델 크기별 자동 압축)
-    // =========================================================
-    function retrieveKnowledge(keywords, topic, genre, mood, pinnedId = "auto", includeLearned = true, maxItems = 10) {
-      const pool = includeLearned ? [...knowledgeEntries, ...learnedEntries] : [...knowledgeEntries];
-      if (!pool.length) return [];
+    /* =========================================================================
+       4. DB SYNC & UI RENDERING
+    ========================================================================= */
+    async function refreshLearnedDB() {
+      const localItems = await getAllLocalLyrics();
+      const map = new Map();
+      localItems.forEach(item => map.set(item.id, { ...item, _source: "LOCAL" }));
 
-      const inputWords = [...new Set([
-        ...tokenize(keywords),
-        ...tokenize(topic),
-        ...tokenize(genre),
-        ...tokenize(mood)
-      ])];
-
-      const baseWeight = {
-        learned_context: 4.5,
-        context: 3.2,
-        structure: 3.0,
-        writing: 2.8,
-        imagery: 2.4,
-        rhyme: 2.2,
-        flow: 2.0,
-        subgenre: 2.0,
-        emotion: 1.8,
-        originality: 1.6,
-        punchline: 1.5
-      };
-
-      const scored = pool.map(entry => {
-        const tags = Array.isArray(entry.tags) ? entry.tags : [];
-        const title = String(entry.title || "").toLowerCase();
-        const category = String(entry.category || "writing").trim().toLowerCase();
-        const tagText = tags.join(" ").toLowerCase();
-        const knowledge = String(entry.knowledge || "").toLowerCase();
-        const application = String(entry.application || "").toLowerCase();
-        const rawLyrics = String(entry.raw_lyrics || "").toLowerCase();
-        let score = 0;
-
-        if (includeLearned && pinnedId !== "auto" && String(entry.id) === String(pinnedId)) {
-          score += 120;
+      let cloudActive = false;
+      try {
+        const cloudItems = await fetchSupabaseLyrics();
+        if (Array.isArray(cloudItems)) {
+          cloudActive = true;
+          cloudItems.forEach(item => {
+            map.set(item.id, { ...item, _source: "CLOUD" });
+            putLocalLyric(item).catch(() => {});
+          });
         }
+      } catch (_) {}
 
-        for (const word of inputWords) {
-          if (tags.some(tag => String(tag).trim().toLowerCase() === word)) score += 9;
-          else if (tagText.includes(word)) score += 5;
-          if (title.includes(word)) score += 4;
-          if (knowledge.includes(word)) score += 2;
-          if (application.includes(word)) score += 1;
-          if (rawLyrics && rawLyrics.includes(word)) score += 2.5;
-        }
+      LEARNED_DB = Array.from(map.values()).sort((a, b) => (b.created_at || 0) - (a.created_at || 0));
 
-        score += baseWeight[category] || 0;
-        return { entry, score, category };
-      }).sort((a, b) => b.score - a.score);
+      const dbBadge = $("dbBadge");
+      dbBadge.className = "badge " + (cloudActive ? "cloud" : (LEARNED_DB.length > 0 ? "ok" : ""));
+      dbBadge.innerHTML = `<span class="dot"></span>MY DB: ${LEARNED_DB.length}${cloudActive ? " (CLOUD)" : ""}`;
 
-      const selected = [];
-      const selectedCats = new Set();
-      const counts = {};
+      $("studioDbStripText").textContent = LEARNED_DB.length > 0
+        ? `내 영구 학습 DB ${LEARNED_DB.length}개 활성됨 · 작사 시 음절 호흡과 어휘 톤 자동 반영`
+        : `내 학습 DB가 비어 있습니다 · [02 // LYRICS TRAINER]에서 좋아하는 가사를 1개 이상 학습시키면 AI티가 훨씬 줄어듭니다.`;
 
-      for (const item of scored) {
-        if (selected.length >= maxItems) break;
-        const limit = item.category === "learned_context" ? 2 : 1;
-        if ((counts[item.category] || 0) >= limit) continue;
-        selected.push(item.entry);
-        selectedCats.add(item.category);
-        counts[item.category] = (counts[item.category] || 0) + 1;
+      $("dbSummaryText").textContent = `총 ${LEARNED_DB.length}개의 가사 스타일이 영구 저장되어 있습니다. (${cloudActive ? "IndexedDB + Supabase 클라우드 동기화 활성" : "IndexedDB 로컬 영구 저장 활성"})`;
+
+      const select = $("pinnedCorpus");
+      const prevVal = select.value;
+      select.innerHTML = `<option value="auto">AUTO MATCH // 내 학습 DB 전체에서 관련 맥락·라임 자동 반영</option>`;
+      LEARNED_DB.forEach(item => {
+        const opt = document.createElement("option");
+        opt.value = item.id;
+        opt.textContent = `[STYLE] ${item.title} (${item.lineCount || 0}줄 · 평균 ${item.avgSyllables || 12}음절)`;
+        select.appendChild(opt);
+      });
+      if ([...select.options].some(o => o.value === prevVal)) select.value = prevVal;
+
+      renderLearnedList();
+    }
+
+    function renderLearnedList() {
+      const listEl = $("learnedList");
+      const q = ($("dbSearchInput").value || "").trim().toLowerCase();
+      const filtered = LEARNED_DB.filter(item => {
+        if (!q) return true;
+        const blob = `${item.title} ${(item.tags || []).join(" ")} ${item.note || ""} ${item.rawText || ""}`.toLowerCase();
+        return blob.includes(q);
+      });
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="small" style="padding:14px; border:1px dashed var(--border);">저장된 학습 가사가 없습니다. 왼쪽에서 가사를 입력해 저장해 보세요.</div>`;
+        return;
       }
 
-      if (includeLearned && learnedEntries.length && !selectedCats.has("learned_context")) {
-        const bestLearned = scored.find(item => item.category === "learned_context");
-        if (bestLearned) selected.unshift(bestLearned.entry);
+      listEl.innerHTML = filtered.map(item => `
+        <div class="learned-item">
+          <div class="learned-item-head">
+            <div>
+              <strong>${escapeHtml(item.title)}</strong>
+              <span class="source-pill ${item._source === "LOCAL" ? "local" : ""}">${item._source || "LOCAL"}</span>
+              <div class="small" style="margin:4px 0 0;">
+                ${item.lineCount || 0}줄 · 평균 ${item.avgSyllables || 12}음절 · 모음축 [${(item.topVowelAxes || []).join(", ") || "-"}]
+              </div>
+            </div>
+            <button type="button" class="danger" onclick="removeLearnedItem('${item.id}')">DELETE</button>
+          </div>
+          ${item.note ? `<div class="small" style="color:#fde68a; margin-bottom:6px;">메모: ${escapeHtml(item.note)}</div>` : ""}
+          <div style="font-size:0.83rem; color:#cbd5e1; white-space:pre-wrap; background:rgba(0,0,0,0.35); padding:8px 10px; border:1px solid var(--border);">${escapeHtml((item.sampleLines || []).slice(0, 4).join("\n"))}</div>
+          <div class="tag-wrap">
+            ${(item.tags || []).map(t => `<span class="tag">#${escapeHtml(t)}</span>`).join("")}
+            ${(item.signatureWords || []).slice(0, 5).map(w => `<span class="tag">${escapeHtml(w)}</span>`).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.removeLearnedItem = async function(id) {
+      if (!confirm("이 학습 데이터를 영구 DB에서 삭제할까요?")) return;
+      await deleteLocalLyric(id);
+      await deleteSupabaseLyric(id).catch(() => {});
+      await refreshLearnedDB();
+    };
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+
+    /* =========================================================================
+       5. PROMPT BUILDER (SHORT LINES + ANTI-AI HUMANIZATION)
+    ========================================================================= */
+    function getLineBreathSpec(mode) {
+      if (mode === "tight") {
+        return {
+          label: "한 줄당 한글 8~13음절 (3~4어절 이내의 짧은 컷)",
+          rule: "절대 한 줄을 긴 문장으로 쓰지 마라. 모든 행은 소리 내어 한 번에 툭 뱉을 수 있도록 한글 기준 8~13음절(공백 포함 15~20자 이내)로 짧게 끊어라. 길어질 것 같으면 다음 마디로 쪼개라."
+        };
       }
-
-      return selected.slice(0, maxItems);
-    }
-
-    function formatKnowledge(entries, compact = false) {
-      if (!entries.length) return "구체적 장면 묘사, 구어체 호흡, 모음 라임 중심 전개.";
-      return entries.map((e, i) => {
-        const tag = e.category === "learned_context" ? "MY_LEARNED_DB" : (e.category || "writing");
-        if (compact) {
-          return `${i + 1}. [${tag}] ${e.title}: ${e.application || e.knowledge || ""}`;
-        }
-        return `${i + 1}. [${tag}] ${e.title || "작사 원칙"}\n원칙/패턴: ${e.knowledge || ""}\n적용: ${e.application || ""}`;
-      }).join("\n\n");
-    }
-
-    // =========================================================
-    // 5. 고품질 국힙 프롬프트 & 출력 정제·자동 품질 검수
-    // =========================================================
-    function makeSystemPrompt(settings, knowledgeText, isCompactModel = false) {
-      return `너는 대한민국 언더그라운드와 메인스트림을 아우르는 10년 차 국힙 작사가다.
-단어를 짧게 끊거나 같은 문장을 반복하는 AI 번역투 가사를 가장 싫어하며, 실제 비트 위에 뱉었을 때 타격감과 서사가 살아있는 한국어 랩 벌스를 쓴다.
-
-[절대 금지 사항 - 하나라도 어기면 실패]
-1. 3~8글자짜리 짧은 구절 나열 금지 (예: "돈이 너무 많아 / 불안한 마음 / 불편함을 느낀다" ← 최악의 실패작)
-2. 같은 문장, 같은 구절, 같은 어미("~느낀다", "~마음", "~상태", "~많아짐") 반복 금지. 모든 행은 서로 다른 장면·행동·생각을 담아야 한다.
-3. "불안하다, 불편하다, 슬프다, 행복하다" 같은 추상 감정어를 직접 설명하지 마라. 눈앞의 사물·냄새·소리·행동으로 보여줘라.
-4. 행 번호(1, 2, 1.), [Verse], 제목, 해설, 마크다운 기호 출력 금지.
-
-[국힙 1마디 작성 기준 - 반드시 이 호흡과 밀도로 작성]
-- 각 행(1마디)은 공백 제외 **12~22음절**의 완성된 자연스러운 한국어 구어체 문장으로 쓴다.
-- 2마디 단위로 모음 라임(예: 잔고는/봉투는, 불어나도/그대로야, 찌르는 건/식어버린)을 자연스럽게 맞춘다.
-- 4마디마다 시점이 전진해야 한다: (1~4마디: 구체적 공간과 사물 묘사 → 5~8마디: 내면의 모순·갈등 → 9~12마디: 행동과 호흡 가속 → 13~16마디: 도입 사물을 다른 의미로 회수하며 펀치라인 마무리).
-
-[좋은 국힙 벌스 호흡 예시 (표현은 베끼지 말고 리듬과 문장 길이만 참고)]
-통장 잔고는 불어나는데 방구석 배달 봉투는 며칠째 그대로 쌓여가
-지폐 냄새보다 먼저 코를 찌르는 건 식어버린 새벽 공기의 텁텁한 자괴감
-남들이 부러워할 숫자 뒤에 숨어서 커튼도 못 젖히는 내 꼴이 우스워
-비싼 신발을 사도 밟고 서 있는 바닥은 여전히 치우지 못한 어제의 부스러기
-
-[이번 벌스 조건]
-- 제시어: ${settings.keywords}
-- 주제 및 맥락: ${settings.topic || "제시어를 하나의 구체적인 한국적 일상 장면과 이야기로 연결"}
-- 서브장르: ${settings.genre}
-- 분위기: ${settings.mood}
-- 전개 방식: ${settings.story}
-- 라임 밀도: ${settings.rhyme}
-- 피할 표현: ${settings.avoid || "단조로운 문장 반복, 뻔한 플렉스 클리셰"}
-
-[참고 작사 원칙 및 내 영구 학습 DB]
-${knowledgeText}
-
-${isCompactModel ? "[출력] 오직 가사 행만 줄바꿈으로 출력하라. 번호·설명 절대 금지." : "[출력 규칙] 요청된 단계에 맞는 내용만 출력하고, 가사 출력 단계에서는 번호·제목·해설 없이 가사 행만 출력한다."}`;
-    }
-
-    function cleanOutput(raw) {
-      let text = String(raw || "");
-      text = text.replace(/<think>[\s\S]*?<\/think>/gi, "");
-      text = text.replace(/```[a-zA-Z]*\n?/g, "").replace(/```/g, "");
-
-      const lines = text
-        .split(/\r?\n/)
-        .map(line => line
-          .replace(/^\s*\[[^\]]+\]\s*$/g, "")
-          .replace(/^\s*(?:verse|hook|chorus|intro|outro)\s*\d*\s*:?\s*$/gi, "")
-          .replace(/^\s*\d+\s*(?:번|마디|행)?\s*$/g, "")
-          .replace(/^\s*\(?\d+\)?[\.\)\-:]\s*/g, "")
-          .replace(/^\s*[-•*]\s+/g, "")
-          .replace(/\*\*/g, "")
-          .trim()
-        )
-        .filter(line => line.length >= 2 && !/^\d+$/.test(line));
-
-      const deduped = [];
-      for (const l of lines) {
-        if (deduped.length && deduped[deduped.length - 1] === l) continue;
-        deduped.push(l);
+      if (mode === "loose") {
+        return {
+          label: "한 줄당 한글 14~19음절 (싱잉·서사 호흡)",
+          rule: "각 행을 한글 기준 14~19음절 이내로 유지하고, 불필요한 접속사나 수식어를 줄여 리듬감을 살려라."
+        };
       }
-      return deduped.join("\n");
-    }
-
-    function evaluateVerseQuality(lyrics, targetLength) {
-      const lines = String(lyrics || "").split("\n").filter(Boolean);
-      if (!lines.length) return { ok: false, reason: "빈 출력" };
-
-      const uniqueCount = new Set(lines.map(l => l.replace(/\s+/g, ""))).size;
-      const uniqueRatio = uniqueCount / lines.length;
-      const avgSyl = lines.reduce((a, l) => a + countKoreanSyllables(l), 0) / lines.length;
-
-      const reasons = [];
-      if (uniqueRatio < 0.78) reasons.push(`문장 반복이 과도함(고유 행 비율 ${Math.round(uniqueRatio * 100)}%)`);
-      if (avgSyl < 10) reasons.push(`한 마디 길이가 너무 짧음(평균 ${Math.round(avgSyl)}음절)`);
-      if (lines.length < Math.max(4, Math.floor(targetLength * 0.6))) reasons.push(`마디 수 부족(${lines.length}/${targetLength})`);
-
       return {
-        ok: reasons.length === 0,
-        reason: reasons.join(", "),
-        avgSyl: Math.round(avgSyl),
-        uniqueRatio
+        label: "한 줄당 한글 11~16음절 (표준 1마디 호흡)",
+        rule: "각 행을 한글 기준 11~16음절(공백 포함 18~24자 이내)로 통일해 비트 위에 정확히 얹히게 작성하라."
       };
     }
 
-    // =========================================================
-    // 6. AI 호출 어댑터 (반복 억제 파라미터 적용)
-    // =========================================================
-    function getEngineConfig() {
-      return {
-        provider: $("provider").value,
-        geminiKey: $("geminiKey").value.trim(),
-        geminiModel: $("geminiModel").value.trim() || "gemini-4-hydrogen",
-        openaiBaseUrl: $("openaiBaseUrl").value.trim() || "https://api.openai.com/v1/chat/completions",
-        openaiKey: $("openaiKey").value.trim(),
-        openaiModel: $("openaiModel").value.trim() || "gpt-4o-mini",
-        webllmModel: $("webllmModel").value,
-        temperature: Math.min(1.2, Math.max(0.2, parseFloat($("temperature").value) || 0.85))
-      };
+    function buildHumanizeDirectives(enabled, extraAvoid) {
+      const userAvoid = extraAvoid ? extraAvoid.split(",").map(s => s.trim()).filter(Boolean) : [];
+      const banned = [...AI_CLICHE_BLACKLIST, ...userAvoid];
+
+      if (!enabled) {
+        return banned.length ? `금지 표현: ${banned.join(", ")}` : "";
+      }
+
+      return `
+[AI티 제거 및 한국어 실제 래퍼 화법 규칙 - 최우선 준수]
+1. 금지 상투어(절대 사용 금지): ${banned.join(", ")}
+2. 설명충 금지: "나는 ~해서 슬프다", "~하는 것 같아", "~인 걸까", "~하는 듯해" 같은 해설·추측형 어미를 절대 쓰지 마라.
+3. 구어체 압축: 실제 한국인이 녹음 부스에서 마이크에 대고 말하듯 조사(은/는/이/가/을/를)를 자연스럽게 생략하고, 짧은 명사구·동사 어간·반말 구어체로 툭툭 던져라.
+4. 날것의 디테일: 거창한 비유 대신 편의점 영수증, 식은 캔커피, 다 닳은 밑창, 충전기 선, 미납 문자 같은 손에 잡히는 사물과 행동만 써라.
+5. 출력 형식: 제목, [Verse 1], 설명, 괄호 지문, 마디 번호 없이 오직 가사 본문 줄바꿈만 출력하라.`;
     }
 
-    async function askModel(systemPrompt, userPrompt, signal) {
-      const cfg = getEngineConfig();
+    function selectRelevantCorpus(keywords, topic) {
+      if (!$("useLearnedCheck").checked || !LEARNED_DB.length) return [];
+      const pinned = $("pinnedCorpus").value;
+      if (pinned !== "auto") {
+        const found = LEARNED_DB.find(x => x.id === pinned);
+        return found ? [found] : [];
+      }
+      const queryTokens = `${keywords} ${topic}`.toLowerCase().split(/[\s,]+/).filter(Boolean);
+      const scored = LEARNED_DB.map(item => {
+        let score = 1;
+        const blob = `${item.title} ${(item.tags || []).join(" ")} ${item.rawText || ""}`.toLowerCase();
+        queryTokens.forEach(tok => { if (blob.includes(tok)) score += 3; });
+        return { item, score };
+      });
+      return scored.sort((a, b) => b.score - a.score).slice(0, 2).map(s => s.item);
+    }
 
-      if (cfg.provider === "gemini") {
-        if (!cfg.geminiKey) {
-          switchTab("settings");
-          throw new Error("Gemini API Key가 입력되지 않았습니다. '03 // ENGINE & DB SETUP'에서 API 키를 입력하거나 WebLLM을 선택해 주세요.");
-        }
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cfg.geminiModel)}:generateContent?key=${encodeURIComponent(cfg.geminiKey)}`;
-        const res = await fetch(url, {
+    /* =========================================================================
+       6. AI ENGINE CALLERS (GEMINI / OPENAI / WEBLLM)
+    ========================================================================= */
+    async function callAI(systemPrompt, userPrompt, signal) {
+      const provider = $("provider").value;
+      const temp = Math.min(1.2, Math.max(0.2, Number($("temperature").value) || 0.85));
+
+      if (provider === "gemini") {
+        const apiKey = $("geminiKey").value.trim();
+        const model = ($("geminiModel").value.trim() || "gemini-3.5-flash-lite").replace(/^models\//, "");
+        if (!apiKey) throw new Error("03 // ENGINE & DB SETUP 탭에서 GEMINI API KEY를 먼저 입력해 주세요.");
+
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const res = await fetch(endpoint, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           signal,
           body: JSON.stringify({
             systemInstruction: { parts: [{ text: systemPrompt }] },
             contents: [{ role: "user", parts: [{ text: userPrompt }] }],
-            generationConfig: {
-              temperature: cfg.temperature,
-              topP: 0.92
-            }
+            generationConfig: { temperature: temp }
           })
         });
+
         const data = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error(`Gemini API 오류 (${res.status}): ${data.error?.message || "요청 실패"}`);
-        const out = data.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("") || "";
-        if (!out.trim()) throw new Error("모델이 빈 응답을 반환했습니다.");
-        return out;
+        if (!res.ok) {
+          const msg = data?.error?.message || `HTTP ${res.status}`;
+          throw new Error(`Gemini API 오류 (${res.status}): ${msg}`);
+        }
+        return data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || "";
       }
 
-      if (cfg.provider === "openai") {
-        const headers = { "Content-Type": "application/json" };
-        if (cfg.openaiKey) headers["Authorization"] = `Bearer ${cfg.openaiKey}`;
-        const res = await fetch(cfg.openaiBaseUrl, {
+      if (provider === "openai") {
+        const baseUrl = $("openaiBaseUrl").value.trim() || "https://api.openai.com/v1/chat/completions";
+        const apiKey = $("openaiKey").value.trim();
+        const model = $("openaiModel").value.trim() || "gpt-4o-mini";
+        if (!apiKey) throw new Error("OpenAI 호환 API KEY를 입력해 주세요.");
+
+        const res = await fetch(baseUrl, {
           method: "POST",
-          headers,
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${apiKey}`
+          },
           signal,
           body: JSON.stringify({
-            model: cfg.openaiModel,
-            temperature: cfg.temperature,
-            frequency_penalty: 0.6,
-            presence_penalty: 0.45,
+            model,
+            temperature: temp,
             messages: [
               { role: "system", content: systemPrompt },
               { role: "user", content: userPrompt }
             ]
           })
         });
+
         const data = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error(`API 오류 (${res.status}): ${data.error?.message || JSON.stringify(data)}`);
-        const out = data.choices?.[0]?.message?.content || "";
-        if (!out.trim()) throw new Error("모델이 빈 응답을 반환했습니다.");
-        return out;
+        if (!res.ok) {
+          throw new Error(`API 오류 (${res.status}): ${data?.error?.message || res.statusText}`);
+        }
+        return data?.choices?.[0]?.message?.content?.trim() || "";
       }
 
-      if (cfg.provider === "webllm") {
-        if (!navigator.gpu) {
-          throw new Error("현재 브라우저는 WebGPU를 지원하지 않아 내장 AI를 실행할 수 없습니다. Gemini API를 사용하거나 데스크톱 Chrome/Edge를 이용해 주세요.");
-        }
-        if (!webllmEngine || loadedWebllmModel !== cfg.webllmModel) {
-          setProgress(`내장 AI 모델(${cfg.webllmModel}) 로딩 중...`);
+      if (provider === "webllm") {
+        const modelId = $("webllmModel").value;
+        if (!webllmEngine || currentWebllmModel !== modelId) {
+          showProgress("WebLLM 브라우저 엔진 초기화 중 (최초 1회 모델 다운로드)...");
           const webllm = await import("https://esm.run/@mlc-ai/web-llm");
-          webllmEngine = await webllm.CreateMLCEngine(cfg.webllmModel, {
-            initProgressCallback: (report) => {
-              setProgress(`내장 AI 로딩: ${report.text || Math.round((report.progress || 0) * 100) + "%"}`);
-            }
+          webllmEngine = await webllm.CreateMLCEngine(modelId, {
+            initProgressCallback: (p) => showProgress(`WebLLM 로딩: ${p.text || ""}`)
           });
-          loadedWebllmModel = cfg.webllmModel;
+          currentWebllmModel = modelId;
         }
         const reply = await webllmEngine.chat.completions.create({
-          temperature: cfg.temperature,
-          top_p: 0.9,
-          frequency_penalty: 0.85,
-          presence_penalty: 0.7,
           messages: [
             { role: "system", content: systemPrompt },
             { role: "user", content: userPrompt }
-          ]
+          ],
+          temperature: temp
         });
-        return reply.choices?.[0]?.message?.content || "";
+        return reply?.choices?.[0]?.message?.content?.trim() || "";
       }
-
-      throw new Error("알 수 없는 AI 엔진 설정입니다.");
     }
 
-    // =========================================================
-    // 7. 벌스 생성 실행 (품질 자동 검증 + 자동 복구 재작성 포함)
-    // =========================================================
-    function setProgress(msg) {
+    /* =========================================================================
+       7. 3-STEP VERSE PRODUCTION PIPELINE
+    ========================================================================= */
+    function showProgress(msg) {
       const box = $("progressBox");
-      if (!box) return;
-      box.textContent = msg || "";
-      box.classList.toggle("show", Boolean(msg));
+      box.textContent = msg;
+      box.classList.add("show");
     }
 
-    function setError(msg) {
+    function hideProgress() {
+      $("progressBox").classList.remove("show");
+    }
+
+    function showError(msg) {
       const box = $("errorBox");
-      if (!box) return;
-      box.textContent = msg || "";
-      box.classList.toggle("show", Boolean(msg));
+      box.textContent = msg;
+      box.classList.add("show");
     }
 
-    function setStudioInfo(msg) {
-      const box = $("studioInfoBox");
-      if (!box) return;
-      box.textContent = msg || "";
-      box.classList.toggle("show", Boolean(msg));
+    function clearMessages() {
+      hideProgress();
+      $("errorBox").classList.remove("show");
+      $("studioInfoBox").classList.remove("show");
     }
 
     async function generateVerse() {
-      setError("");
-      setStudioInfo("");
+      clearMessages();
       const keywords = $("keywords").value.trim();
-      if (!keywords) {
-        setError("제시어를 1개 이상 입력해 주세요.");
-        return;
-      }
+      const topic = $("topic").value.trim();
+      const genre = $("genre").value;
+      const mood = $("mood").value;
+      const story = $("story").value;
+      const rhyme = $("rhyme").value;
+      const bars = Number($("length").value) || 16;
+      const breathSpec = getLineBreathSpec($("lineBreath").value);
+      const humanizeOn = $("humanizeMode").checked;
+      const threeStep = $("threeStepMode").checked && $("provider").value !== "webllm";
 
-      const cfg = getEngineConfig();
-      const isCompactModel = cfg.provider === "webllm";
-      const includeLearned = $("useLearnedCheck") ? $("useLearnedCheck").checked : true;
+      const matchedCorpus = selectRelevantCorpus(keywords, topic);
+      const principlesText = KNOWLEDGE_DB.map(k => `- [${k.title}] ${k.application}`).join("\n");
+      const corpusText = matchedCorpus.length
+        ? matchedCorpus.map(c =>
+            `[참고 스타일: ${c.title} / 평균 ${c.avgSyllables}음절 / 모음축: ${(c.topVowelAxes || []).join(",")}]\n예시 구절:\n${(c.sampleLines || []).slice(0, 5).join("\n")}`
+          ).join("\n\n")
+        : "없음 (기본 국힙 작사 원칙 적용)";
 
-      const settings = {
-        keywords,
-        topic: $("topic").value.trim(),
-        genre: $("genre").value,
-        mood: $("mood").value,
-        story: $("story").value,
-        rhyme: $("rhyme").value,
-        avoid: $("avoid").value.trim(),
-        pinnedId: $("pinnedCorpus") ? $("pinnedCorpus").value : "auto",
-        length: parseInt($("length").value, 10) || 16
-      };
+      $("knowledgeView").textContent = `적용된 기본 원칙:\n${principlesText}\n\n적용된 내 학습 DB:\n${corpusText}`;
 
-      const retrieved = retrieveKnowledge(
-        settings.keywords,
-        settings.topic,
-        settings.genre,
-        settings.mood,
-        settings.pinnedId,
-        includeLearned,
-        isCompactModel ? 5 : 10
-      );
-      const appliedLearnedCount = retrieved.filter(x => x.category === "learned_context").length;
-      const knowledgeText = formatKnowledge(retrieved, isCompactModel);
-      $("knowledgeView").textContent = knowledgeText;
-
-      const systemPrompt = makeSystemPrompt(settings, knowledgeText, isCompactModel);
-      const useThreeStep = $("threeStepMode").checked && !isCompactModel;
+      const humanizeRules = buildHumanizeDirectives(humanizeOn, $("avoid").value);
+      const sysPrompt = `너는 한국 힙합 씬의 베테랑 리리시스트다. AI가 쓴 티가 전혀 나지 않는 날것의 한국어 랩 가사만 작성한다.\n${humanizeRules}`;
 
       abortController = new AbortController();
       $("generateBtn").disabled = true;
       $("stopBtn").disabled = false;
 
       try {
+        let blueprint = "";
         let finalLyrics = "";
 
-        if (useThreeStep) {
-          setProgress(`[STEP 1/3] 학습 DB(${appliedLearnedCount}건 반영) 기반 서사·장면 설계 중...`);
-          const planPrompt =
-            `${settings.length}행 한국어 랩 벌스를 쓰기 전에 간결히 설계하라. ` +
-            `1) 화자의 구체적 공간·시간 2) 제시어를 시각적 사물로 바꾼 이미지 3) 4마디 단위 전개(도입→갈등→가속→회수) ` +
-            `4) 사용할 핵심 모음 라임 축 3쌍. 가사 문장은 쓰지 마라.`;
+        if (threeStep) {
+          showProgress("[1/3] 서사·장면 및 음절 호흡 설계 중...");
+          const step1Prompt = `
+다음 조건으로 ${bars}마디 한국어 랩 벌스의 4마디 단위 전개 설계표만 간결히 작성해라.
+- 제시어: ${keywords || "자유"}
+- 주제/상황: ${topic || "제시어 기반 현실 묘사"}
+- 장르/분위기: ${genre} / ${mood}
+- 전개 방식: ${story}
+- 한 줄 길이 기준: ${breathSpec.label}
+- 참고 학습 DB:\n${corpusText}`;
+          blueprint = await callAI(sysPrompt, step1Prompt, abortController.signal);
+          $("planView").textContent = blueprint;
 
-          const planText = (await askModel(systemPrompt, planPrompt, abortController.signal))
-            .replace(/<think>[\s\S]*?<\/think>/gi, "").trim();
-          $("planView").textContent = planText;
+          showProgress("[2/3] 초안 벌스 작성 중 (짧은 한 호흡 · 구어체 적용)...");
+          const step2Prompt = `
+아래 설계표를 바탕으로 정확히 ${bars}줄(${bars}마디)의 한국어 랩 벌스 초안을 작성해라.
+[필수 규칙]
+1. ${breathSpec.rule}
+2. 라임 밀도: ${rhyme}
+3. 제시어(${keywords})를 억지스럽지 않게 장면 속에 녹여라.
+4. 4마디마다 빈 줄(엔터 1번)로 연을 구분해 총 ${bars}줄을 맞춰라.
+5. 가사 외 어떤 설명이나 제목, 마디 번호도 쓰지 마라.
 
-          setProgress("[STEP 2/3] 설계 기반 국힙 벌스 초안 작성 중...");
-          const draftPrompt =
-            `아래 설계를 바탕으로 정확히 ${settings.length}행의 한국어 랩 벌스를 작성하라.\n` +
-            `[설계]\n${planText}\n\n` +
-            `필수 조건:\n` +
-            `- 각 행은 공백 제외 12~22음절의 완성된 구어체 문장으로 써라.\n` +
-            `- 같은 문장이나 어미를 절대 반복하지 말고, 행마다 새로운 장면과 디테일을 전개하라.\n` +
-            `- 행 번호, 제목, 설명 없이 오직 가사 ${settings.length}줄만 출력하라.`;
-          const draft = cleanOutput(await askModel(systemPrompt, draftPrompt, abortController.signal));
+[서사 설계]
+${blueprint}
 
-          setProgress("[STEP 3/3] 라임 밀도·구어체 호흡·서사 인과 퇴고 중...");
-          const revisePrompt =
-            `아래 랩 벌스 초안을 프로 작사가 수준으로 퇴고하라.\n` +
-            `- 10음절 미만의 짧은 행은 구체적 묘사를 넣어 13~20음절로 보강\n` +
-            `- 반복되는 표현, 추상 감정어("불안하다/불편하다"), 번역투 문장 제거\n` +
-            `- 2마디 단위로 모음 라임과 리듬감을 살리고 마지막 행에 여운 있는 펀치라인 배치\n` +
-            `정확히 ${settings.length}행, 번호나 해설 없이 가사만 출력하라.\n\n[초안]\n${draft}`;
-          finalLyrics = cleanOutput(await askModel(systemPrompt, revisePrompt, abortController.signal));
+[참고 스타일]
+${corpusText}`;
+          const draft = await callAI(sysPrompt, step2Prompt, abortController.signal);
+
+          showProgress("[3/3] 긴 줄 압축 및 AI티 제거 최종 퇴고 중...");
+          const step3Prompt = `
+아래 랩 가사 초안을 최종 퇴고해라.
+[퇴고 체크리스트]
+1. 길이 압축: ${breathSpec.rule} 한 줄이라도 길게 늘어진 문장이 있으면 핵심 단어만 남기고 짧게 잘라라.
+2. AI티 제거: 시적인 상투어, 설명투 어미(~것 같아, ~듯해, ~걸까), 어색한 번역투를 전부 실제 한국인이 말하는 구어체 컷으로 고쳐라.
+3. 라임 & 리듬: 각 줄 끝 모음 라임이 비트에 꽂히도록 다듬고, 정확히 ${bars}줄을 유지해라.
+4. 오직 최종 가사 본문만 출력해라.
+
+[초안]
+${draft}`;
+          finalLyrics = await callAI(sysPrompt, step3Prompt, abortController.signal);
         } else {
-          setProgress(isCompactModel
-            ? `[WEBLLM 최적화 모드] 경량 모델 과부하 방지 프롬프트로 벌스 작성 중...`
-            : `[FAST MODE] 학습 DB(${appliedLearnedCount}건 반영) 기반 벌스 작성 중...`
-          );
-          $("planView").textContent = isCompactModel
-            ? "WebLLM 경량 모델은 프롬프트 과부하·반복 루프를 막기 위해 최적화된 직렬 생성 모드로 실행됩니다."
-            : "빠른 생성 모드에서는 별도 설계 출력을 생략합니다.";
+          showProgress("벌스 생성 중 (짧은 한 호흡 · AI티 제거 필터 적용)...");
+          $("planView").textContent = "단일 패스 모드 사용됨 (3단계 모드 체크 시 상세 설계 생성)";
+          const directPrompt = `
+다음 조건으로 정확히 ${bars}줄(${bars}마디)의 한국어 랩 벌스를 작성해라.
+- 제시어: ${keywords || "자유"}
+- 주제/맥락: ${topic || "제시어 기반 현실 묘사"}
+- 장르/분위기: ${genre} / ${mood}
+- 전개 방식: ${story}
+- 라임 밀도: ${rhyme}
+- 길이 제한: ${breathSpec.rule}
+- 4마디마다 빈 줄로 구분하고, 가사 본문 외 어떤 말도 출력하지 마라.
 
-          const directPrompt =
-            `제시어(${settings.keywords})와 맥락(${settings.topic || "구체적 한국 일상 서사"})으로 정확히 ${settings.length}줄짜리 한국어 랩 벌스를 써라.\n` +
-            `규칙:\n` +
-            `1) 한 줄은 반드시 13~20음절의 완성된 한국어 구어체 문장일 것 (짧은 단어 나열 금지)\n` +
-            `2) 16줄 전체에서 같은 문장이나 같은 어미를 두 번 이상 절대 반복하지 말 것\n` +
-            `3) 감정 단어 대신 구체적 사물·장면·행동으로 묘사하고 모음 라임을 맞출 것\n` +
-            `4) 숫자(1, 2)나 해설 없이 가사 ${settings.length}줄만 출력할 것.`;
-
-          finalLyrics = cleanOutput(await askModel(systemPrompt, directPrompt, abortController.signal));
+[참고 스타일]
+${corpusText}`;
+          finalLyrics = await callAI(sysPrompt, directPrompt, abortController.signal);
         }
 
-        let quality = evaluateVerseQuality(finalLyrics, settings.length);
-        if (!quality.ok && !abortController.signal.aborted) {
-          setProgress(`[AUTO-FIX] 품질 저하 감지(${quality.reason}) → 반복 제거 및 호흡 확장 재작성 중...`);
-          const fixPrompt =
-            `방금 생성한 가사에 치명적 문제가 발견되었다: ${quality.reason}.\n` +
-            `아래 실패작을 완전히 버리고, 제시어(${settings.keywords})와 주제(${settings.topic || "현실적인 서사"})로 정확히 ${settings.length}행의 완전히 새로운 국힙 랩 벌스를 다시 써라.\n` +
-            `필수 조건: 모든 행을 서로 다른 내용의 14~20음절 구어체 문장으로 작성하고, 같은 구절을 단 한 번도 반복하지 마라. 번호 없이 가사만 출력하라.\n\n[문제 초안]\n${finalLyrics}`;
-          const fixed = cleanOutput(await askModel(systemPrompt, fixPrompt, abortController.signal));
-          if (fixed) {
-            finalLyrics = fixed;
-            quality = evaluateVerseQuality(finalLyrics, settings.length);
-          }
-        }
+        // Clean any accidental markdown fences or numbering
+        finalLyrics = finalLyrics
+          .replace(/^```[\s\S]*?\n|```$/g, "")
+          .split(/\r?\n/)
+          .map(line => line.replace(/^\s*(\[.*?\]|\d+[\.\)]\s*)/, "").trim())
+          .join("\n")
+          .replace(/\n{3,}/g, "\n\n")
+          .trim();
 
-        const box = $("verseOutput");
-        if (!finalLyrics) {
-          box.className = "verse-output empty";
-          box.textContent = "출력된 가사가 비어 있습니다.";
-          $("verseMeta").textContent = "";
-          if ($("learnFromOutputBtn")) $("learnFromOutputBtn").disabled = true;
-        } else {
-          box.className = "verse-output";
-          box.textContent = finalLyrics;
-          const lines = finalLyrics.split("\n").filter(Boolean);
-          const avgSyl = Math.round(lines.reduce((a, l) => a + countKoreanSyllables(l), 0) / (lines.length || 1));
-          $("verseMeta").innerHTML =
-            `<span>TOTAL: <strong>${lines.length} BARS</strong></span>` +
-            `<span>// AVG: <strong>${avgSyl} SYLLABLES/BAR</strong></span>` +
-            `<span>// APPLIED DB: ${appliedLearnedCount} / ${learnedEntries.length}</span>`;
-          if ($("learnFromOutputBtn")) $("learnFromOutputBtn").disabled = false;
+        const outEl = $("verseOutput");
+        outEl.textContent = finalLyrics;
+        outEl.classList.remove("empty");
 
-          if (!quality.ok && isCompactModel) {
-            setStudioInfo(`[TIP] 현재 WebLLM 경량 모델의 한국어 한계로 품질이 낮을 수 있습니다(${quality.reason}). '03 // ENGINE & DB SETUP'에서 Google Gemini API 키를 연결하거나 Qwen2.5 7B로 바꾸면 가사 퀄리티가 대폭 올라갑니다.`);
-          }
-        }
+        const actualLines = finalLyrics.split(/\r?\n/).filter(Boolean);
+        const avgSyl = actualLines.length
+          ? Math.round(actualLines.map(countHangulSyllables).reduce((a, b) => a + b, 0) / actualLines.length)
+          : 0;
+
+        $("verseMeta").textContent = `LINES: ${actualLines.length} BARS // AVG BREATH: ${avgSyl}음절/줄 // GENRE: ${genre}`;
+        $("learnFromOutputBtn").disabled = false;
       } catch (err) {
-        setError(err.name === "AbortError" ? "생성이 중단되었습니다." : (err.message || "생성 중 오류가 발생했습니다."));
+        if (err.name === "AbortError") {
+          showError("사용자에 의해 생성이 중단되었습니다.");
+        } else {
+          showError(err.message || "생성 중 알 수 없는 오류가 발생했습니다.");
+        }
       } finally {
-        setProgress("");
+        hideProgress();
         $("generateBtn").disabled = false;
         $("stopBtn").disabled = true;
         abortController = null;
       }
     }
 
-    // =========================================================
-    // 8. UI 렌더링 및 상태 갱신
-    // =========================================================
-    function switchTab(tabName) {
-      document.querySelectorAll(".tab-btn").forEach(b => {
-        b.classList.toggle("active", b.dataset.tab === tabName);
-      });
-      document.querySelectorAll(".tab-panel").forEach(p => {
-        p.classList.toggle("active", p.id === "tab-" + tabName);
-      });
-    }
-
-    function toggleProviderFields() {
+    /* =========================================================================
+       8. SETTINGS, BACKGROUND & EVENT BINDINGS
+    ========================================================================= */
+    function updateEngineBadge() {
       const p = $("provider").value;
-      $("geminiFields").style.display = p === "gemini" ? "block" : "none";
-      $("openaiFields").style.display = p === "openai" ? "block" : "none";
-      $("webllmFields").style.display = p === "webllm" ? "block" : "none";
-    }
-
-    function syncPinnedCorpusOptions() {
-      const sel = $("pinnedCorpus");
-      if (!sel) return;
-      const prev = sel.value;
-      sel.innerHTML = `<option value="auto">AUTO MATCH // 내 학습 DB 전체에서 관련 맥락·라임 자동 반영 (${learnedEntries.length}곡)</option>`;
-      learnedEntries.forEach(item => {
-        const opt = document.createElement("option");
-        opt.value = String(item.id);
-        opt.textContent = `FOCUS // ${item.title} (${item.line_count || "?"}마디 · 평균 ${item.avg_syllables || "?"}음절)`;
-        sel.appendChild(opt);
-      });
-      if ([...sel.options].some(o => o.value === prev)) {
-        sel.value = prev;
+      const badge = $("engineBadge");
+      if (p === "gemini") {
+        const hasKey = Boolean($("geminiKey").value.trim());
+        const model = $("geminiModel").value.trim() || "gemini-3.5-flash-lite";
+        badge.className = "badge " + (hasKey ? "ok" : "err");
+        badge.innerHTML = `<span class="dot"></span>${hasKey ? `GEMINI (${model})` : "GEMINI: NO KEY"}`;
+      } else if (p === "openai") {
+        const hasKey = Boolean($("openaiKey").value.trim());
+        badge.className = "badge " + (hasKey ? "ok" : "err");
+        badge.innerHTML = `<span class="dot"></span>${hasKey ? "OPENAI API" : "OPENAI: NO KEY"}`;
+      } else {
+        badge.className = "badge ok";
+        badge.innerHTML = `<span class="dot"></span>WEBLLM LOCAL`;
       }
     }
 
-    function updateStatusBadges() {
-      const kbBadge = $("kbBadge");
-      if (kbBadge) {
-        kbBadge.className = "badge ok";
-        kbBadge.innerHTML = `<span class="dot"></span>PRINCIPLES: ${knowledgeEntries.length}`;
-      }
-
-      const dbBadge = $("dbBadge");
-      const summary = $("dbSummaryText");
-      const strip = $("studioDbStripText");
-
-      if (dbBadge) {
-        if (activeDbMode === "supabase") {
-          dbBadge.className = "badge cloud";
-          dbBadge.innerHTML = `<span class="dot"></span>CLOUD DB: ${learnedEntries.length}`;
-        } else {
-          dbBadge.className = learnedEntries.length ? "badge ok" : "badge";
-          dbBadge.innerHTML = `<span class="dot"></span>MY DB: ${learnedEntries.length}`;
-        }
-      }
-
-      if (summary) {
-        summary.textContent = activeDbMode === "supabase"
-          ? `Supabase 클라우드 영구 DB 연결됨 · 총 ${learnedEntries.length}개의 학습 가사가 저장되어 있습니다.`
-          : `브라우저 영구 DB(IndexedDB) 활성 · 총 ${learnedEntries.length}개의 학습 가사가 저장되어 있습니다.`;
-      }
-
-      if (strip) {
-        strip.textContent = learnedEntries.length
-          ? `내 영구 가사 DB에 ${learnedEntries.length}개 스타일이 학습되어 다음 작사에 반영 대기 중입니다.`
-          : "아직 학습된 가사가 없습니다. 가사를 학습시키면 나만의 스타일이 영구 저장되어 다음 작사에 반영됩니다.";
-      }
-
-      const cfg = getEngineConfig();
-      const engBadge = $("engineBadge");
-      if (engBadge) {
-        const ready =
-          (cfg.provider === "gemini" && Boolean(cfg.geminiKey)) ||
-          cfg.provider === "openai" ||
-          cfg.provider === "webllm";
-        engBadge.className = ready ? "badge ok" : "badge";
-        const labelMap = {
-          gemini: cfg.geminiKey ? `GEMINI // ${cfg.geminiModel}` : "GEMINI // KEY REQUIRED",
-          openai: `API // ${cfg.openaiModel}`,
-          webllm: `WEBLLM // ${cfg.webllmModel.split("-")[1] || "LOCAL"}`
-        };
-        engBadge.innerHTML = `<span class="dot"></span>${labelMap[cfg.provider] || "ENGINE NOT SET"}`;
-      }
-
-      syncPinnedCorpusOptions();
+    function applyVisualSettings() {
+      const bright = $("bgBrightness").value;
+      const alpha = (Number($("panelOpacity").value) / 100).toFixed(2);
+      const alpha2 = Math.min(0.95, Number(alpha) + 0.1).toFixed(2);
+      $("bgBrightnessVal").textContent = `${bright}%`;
+      $("panelOpacityVal").textContent = `${$("panelOpacity").value}%`;
+      document.documentElement.style.setProperty("--bg-brightness", `${bright}%`);
+      document.documentElement.style.setProperty("--panel-alpha", alpha);
+      document.documentElement.style.setProperty("--panel-2-alpha", alpha2);
+      safeStorage.set("gs_bg_bright", bright);
+      safeStorage.set("gs_panel_opacity", $("panelOpacity").value);
     }
 
-    function renderLearnedList() {
-      const container = $("learnedList");
-      if (!container) return;
-      const query = ($("dbSearchInput")?.value || "").trim().toLowerCase();
-      container.innerHTML = "";
+    function loadSavedSettings() {
+      const provider = safeStorage.get("gs_provider") || "gemini";
+      $("provider").value = provider;
+      $("geminiFields").style.display = provider === "gemini" ? "block" : "none";
+      $("openaiFields").style.display = provider === "openai" ? "block" : "none";
+      $("webllmFields").style.display = provider === "webllm" ? "block" : "none";
 
-      const filtered = learnedEntries.filter(item => {
-        if (!query) return true;
-        const hay = [
-          item.title,
-          (item.tags || []).join(" "),
-          item.knowledge,
-          item.raw_lyrics
-        ].join(" ").toLowerCase();
-        return hay.includes(query);
-      });
+      $("geminiKey").value = safeStorage.get("gs_gemini_key") || "";
+      $("geminiModel").value = safeStorage.get("gs_gemini_model") || "gemini-3.5-flash-lite";
+      $("openaiBaseUrl").value = safeStorage.get("gs_openai_url") || "https://api.openai.com/v1/chat/completions";
+      $("openaiKey").value = safeStorage.get("gs_openai_key") || "";
+      $("openaiModel").value = safeStorage.get("gs_openai_model") || "gpt-4o-mini";
+      $("temperature").value = safeStorage.get("gs_temp") || "0.85";
 
-      if (!filtered.length) {
-        const p = document.createElement("p");
-        p.className = "small";
-        p.textContent = learnedEntries.length
-          ? "검색어와 일치하는 학습 가사가 없습니다."
-          : "아직 저장된 가사가 없습니다. 왼쪽에서 가사를 학습시키면 영구 데이터베이스에 등록됩니다.";
-        container.appendChild(p);
-        return;
+      $("sbUrl").value = safeStorage.get("gs_sb_url") || DEFAULT_SUPABASE_URL;
+      $("sbKey").value = safeStorage.get("gs_sb_key") || DEFAULT_SUPABASE_ANON_KEY;
+
+      const bright = safeStorage.get("gs_bg_bright") || "65";
+      const opacity = safeStorage.get("gs_panel_opacity") || "62";
+      $("bgBrightness").value = bright;
+      $("panelOpacity").value = opacity;
+      applyVisualSettings();
+
+      const customBg = safeStorage.get("gs_custom_bg");
+      if (customBg) {
+        document.documentElement.style.setProperty("--bg-image", `url("${customBg}")`);
       }
 
-      filtered.forEach(item => {
-        const card = document.createElement("div");
-        card.className = "learned-item";
+      updateEngineBadge();
+    }
 
-        const head = document.createElement("div");
-        head.className = "learned-item-head";
-
-        const titleWrap = document.createElement("div");
-        const strong = document.createElement("strong");
-        strong.textContent = item.title || "이름 없음";
-        const pill = document.createElement("span");
-        pill.className = "source-pill" + (item._source === "local" ? " local" : "");
-        pill.textContent = item._source === "cloud" ? "SUPABASE" : "PERMANENT DB";
-        titleWrap.appendChild(strong);
-        titleWrap.appendChild(pill);
-
-        const actionsWrap = document.createElement("div");
-        actionsWrap.style.display = "flex";
-        actionsWrap.style.gap = "6px";
-
-        const useBtn = document.createElement("button");
-        useBtn.type = "button";
-        useBtn.className = "secondary";
-        useBtn.style.padding = "5px 8px";
-        useBtn.style.fontSize = "0.73rem";
-        useBtn.textContent = "USE NOW";
-        useBtn.addEventListener("click", () => {
-          if ($("pinnedCorpus")) $("pinnedCorpus").value = String(item.id);
-          if ($("useLearnedCheck")) $("useLearnedCheck").checked = true;
-          switchTab("studio");
-          setStudioInfo(`[STYLE SELECTED] "${item.title}" 학습 패턴이 다음 작사 대상으로 고정되었습니다.`);
-        });
-
-        const delBtn = document.createElement("button");
-        delBtn.type = "button";
-        delBtn.className = "danger";
-        delBtn.textContent = "DELETE";
-        delBtn.addEventListener("click", async () => {
-          if (!confirm(`"${item.title}" 학습 데이터를 영구 DB에서 삭제할까요?`)) return;
-          delBtn.disabled = true;
-          try {
-            await DBManager.remove(item.id);
-            updateStatusBadges();
-            renderLearnedList();
-          } catch (err) {
-            alert("삭제 오류: " + err.message);
-            delBtn.disabled = false;
+    async function loadKnowledgeFile() {
+      try {
+        const res = await fetch("./knowledge.json", { cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data) && data.length) {
+            KNOWLEDGE_DB = data;
           }
-        });
-
-        actionsWrap.appendChild(useBtn);
-        actionsWrap.appendChild(delBtn);
-
-        head.appendChild(titleWrap);
-        head.appendChild(actionsWrap);
-
-        const info = document.createElement("div");
-        info.className = "small";
-        info.style.margin = "0";
-        info.textContent = item.knowledge || "";
-
-        const tagWrap = document.createElement("div");
-        tagWrap.className = "tag-wrap";
-        (item.tags || []).slice(0, 8).forEach(t => {
-          const s = document.createElement("span");
-          s.className = "tag";
-          s.textContent = "#" + t;
-          tagWrap.appendChild(s);
-        });
-
-        const details = document.createElement("details");
-        details.style.marginTop = "8px";
-        const summary = document.createElement("summary");
-        summary.textContent = `RAW LYRICS // 저장된 가사 원문 (${item.line_count || (item.raw_lyrics || "").split("\n").length}마디)`;
-        const pre = document.createElement("div");
-        pre.className = "detail-body";
-        pre.textContent = item.raw_lyrics || "(원문 없음)";
-        details.appendChild(summary);
-        details.appendChild(pre);
-
-        card.appendChild(head);
-        card.appendChild(info);
-        card.appendChild(tagWrap);
-        card.appendChild(details);
-        container.appendChild(card);
-      });
+        }
+      } catch (_) {}
+      const kbBadge = $("kbBadge");
+      kbBadge.className = "badge ok";
+      kbBadge.innerHTML = `<span class="dot"></span>PRINCIPLES: ${KNOWLEDGE_DB.length}`;
+      $("kbDetailStatus").textContent = `현재 ${KNOWLEDGE_DB.length}개의 작사 원칙이 로드되어 있습니다.`;
     }
 
-    // =========================================================
-    // 9. 이벤트 바인딩
-    // =========================================================
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-    });
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === `tab-${tabName}`));
+    }
 
-    safeOn("jumpTrainerBtn", "click", () => {
-      switchTab("trainer");
-      if ($("trainTitle")) $("trainTitle").focus();
-    });
+    document.addEventListener("DOMContentLoaded", async () => {
+      DrumMachine.initLeds();
+      loadSavedSettings();
+      await loadKnowledgeFile();
+      await refreshLearnedDB();
 
-    safeOn("studioOpenTrainerBtn", "click", () => {
-      switchTab("trainer");
-      if ($("trainTitle")) $("trainTitle").focus();
-    });
+      // Tabs
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+      safeOn("jumpTrainerBtn", "click", () => switchTab("trainer"));
+      safeOn("studioOpenTrainerBtn", "click", () => switchTab("trainer"));
 
-    safeOn("provider", "change", () => {
-      toggleProviderFields();
-      updateStatusBadges();
-    });
+      // Drum Machine Events
+      safeOn("drumToggleBtn", "click", () => DrumMachine.toggle());
+      safeOn("drumBpm", "input", () => {
+        $("bpmLabel").textContent = `${$("drumBpm").value} BPM`;
+      });
+      safeOn("drumStyle", "change", () => {
+        const pat = DrumMachine.patterns[$("drumStyle").value];
+        if (pat) {
+          $("drumBpm").value = pat.defaultBpm;
+          $("bpmLabel").textContent = `${pat.defaultBpm} BPM`;
+        }
+      });
+      safeOn("genre", "change", () => {
+        const g = $("genre").value;
+        if (g.includes("트랩") || g.includes("드릴")) {
+          $("drumStyle").value = "trap";
+          $("drumBpm").value = 140;
+        } else if (g.includes("싱잉") || g.includes("이모")) {
+          $("drumStyle").value = "emorap";
+          $("drumBpm").value = 124;
+        } else {
+          $("drumStyle").value = "boombap";
+          $("drumBpm").value = 90;
+        }
+        $("bpmLabel").textContent = `${$("drumBpm").value} BPM`;
+      });
 
-    safeOn("saveEngineBtn", "click", () => {
-      safeStorage.set(ENGINE_STORAGE_KEY, JSON.stringify(getEngineConfig()));
-      updateStatusBadges();
-      const msg = $("engineSaveMsg");
-      if (msg) {
-        msg.textContent = "설정이 저장되었습니다. '01 // VERSE STUDIO'에서 바로 생성할 수 있습니다.";
-        setTimeout(() => { msg.textContent = ""; }, 3000);
-      }
-    });
+      // Studio Actions
+      safeOn("generateBtn", "click", generateVerse);
+      safeOn("stopBtn", "click", () => { if (abortController) abortController.abort(); });
+      safeOn("copyBtn", "click", async () => {
+        const text = $("verseOutput").textContent;
+        if (!text || $("verseOutput").classList.contains("empty")) return;
+        await navigator.clipboard.writeText(text);
+        const info = $("studioInfoBox");
+        info.textContent = "가사가 클립보드에 복사되었습니다.";
+        info.classList.add("show");
+        setTimeout(() => info.classList.remove("show"), 2000);
+      });
+      safeOn("clearBtn", "click", () => {
+        clearMessages();
+        $("verseOutput").textContent = "초기화되었습니다. 제시어를 입력하고 [GENERATE VERSE]를 누르세요.";
+        $("verseOutput").classList.add("empty");
+        $("verseMeta").textContent = "";
+        $("learnFromOutputBtn").disabled = true;
+      });
+      safeOn("learnFromOutputBtn", "click", () => {
+        const text = $("verseOutput").textContent;
+        if (!text || $("verseOutput").classList.contains("empty")) return;
+        $("trainTitle").value = `생성 벌스 (${$("keywords").value.slice(0, 18)})`;
+        $("trainTags").value = `${$("genre").value}, ${$("mood").value}`;
+        $("trainLyrics").value = text;
+        switchTab("trainer");
+      });
 
-    safeOn("bgBrightness", "input", saveVisualSettings);
-    safeOn("panelOpacity", "input", saveVisualSettings);
-
-    safeOn("trainPreviewBtn", "click", () => {
-      const box = $("trainPreviewBox");
-      const errBox = $("trainErrorBox");
-      errBox.classList.remove("show");
-      try {
-        const analyzed = analyzeKoreanLyricsCorpus(
-          $("trainTitle").value || "미리보기",
-          $("trainTags").value,
-          $("trainLyrics").value,
-          $("trainNote") ? $("trainNote").value : ""
-        );
-        box.textContent =
-          `[추출된 맥락·라임·호흡 구조]\n${analyzed.knowledge}\n\n` +
-          `[추출된 검색 태그]\n${analyzed.tags.map(t => "#" + t).join(" ")}\n\n` +
-          `[다음 작사 반영 방식]\n${analyzed.application}`;
+      // Trainer Actions
+      safeOn("trainPreviewBtn", "click", () => {
+        const raw = $("trainLyrics").value.trim();
+        const box = $("trainPreviewBox");
+        if (!raw) {
+          box.textContent = "분석할 가사를 먼저 입력해 주세요.";
+          box.classList.add("show");
+          return;
+        }
+        const a = analyzeLyricsStructure(raw, $("trainTitle").value.trim());
+        box.textContent = `[분석 결과]\n- 총 행 수: ${a.lineCount}줄\n- 평균 호흡 길이: 한 줄당 ${a.avgSyllables}음절\n- 주요 모음 라임 축: ${a.topVowelAxes.join(", ") || "감지 없음"}\n- 핵심 반복 어휘: ${a.signatureWords.join(", ")}`;
         box.classList.add("show");
-      } catch (err) {
-        box.classList.remove("show");
-        errBox.textContent = err.message;
-        errBox.classList.add("show");
-      }
-    });
+      });
 
-    safeOn("trainSaveBtn", "click", async () => {
-      const okBox = $("trainStatusBox");
-      const errBox = $("trainErrorBox");
-      okBox.classList.remove("show");
-      errBox.classList.remove("show");
-      $("trainSaveBtn").disabled = true;
-
-      try {
-        const analyzed = analyzeKoreanLyricsCorpus(
-          $("trainTitle").value,
-          $("trainTags").value,
-          $("trainLyrics").value,
-          $("trainNote") ? $("trainNote").value : ""
-        );
-        const { mode } = await DBManager.save(analyzed);
-        updateStatusBadges();
-        renderLearnedList();
+      safeOn("trainSaveBtn", "click", async () => {
+        $("trainStatusBox").classList.remove("show");
+        $("trainErrorBox").classList.remove("show");
+        const title = $("trainTitle").value.trim();
+        const raw = $("trainLyrics").value.trim();
+        const lines = raw.split(/\r?\n/).filter(Boolean);
+        if (!title || lines.length < 2) {
+          $("trainErrorBox").textContent = "스타일 이름과 최소 2줄 이상의 가사를 입력해 주세요.";
+          $("trainErrorBox").classList.add("show");
+          return;
+        }
+        const tags = $("trainTags").value.split(",").map(s => s.trim()).filter(Boolean);
+        const note = $("trainNote").value.trim();
+        const analyzed = analyzeLyricsStructure(raw, title, tags, note);
+        const item = {
+          id: "lyr_" + Date.now(),
+          created_at: Date.now(),
+          ...analyzed
+        };
+        await putLocalLyric(item);
+        await upsertSupabaseLyric(item).catch(() => {});
+        await refreshLearnedDB();
 
         $("trainTitle").value = "";
         $("trainTags").value = "";
-        if ($("trainNote")) $("trainNote").value = "";
+        $("trainNote").value = "";
         $("trainLyrics").value = "";
         $("trainPreviewBox").classList.remove("show");
+        $("trainStatusBox").textContent = `'${title}' 스타일이 영구 데이터베이스에 학습·저장되었습니다!`;
+        $("trainStatusBox").classList.add("show");
+      });
 
-        okBox.textContent = mode === "supabase"
-          ? `[CLOUD SAVED] "${analyzed.title}" 가사가 Supabase 영구 DB에 저장되었습니다. 다음 작사에 즉시 반영됩니다.`
-          : `[PERMANENT SAVED] "${analyzed.title}" 가사가 내 영구 DB에 저장되었습니다. 이제 '01 // VERSE STUDIO'에서 바로 활용됩니다.`;
-        okBox.classList.add("show");
-      } catch (err) {
-        errBox.textContent = err.message;
-        errBox.classList.add("show");
-      } finally {
-        $("trainSaveBtn").disabled = false;
-      }
-    });
+      safeOn("trainTxtUpload", "change", (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          $("trainLyrics").value = String(reader.result || "");
+          if (!$("trainTitle").value) $("trainTitle").value = file.name.replace(/\.txt$/i, "");
+        };
+        reader.readAsText(file, "UTF-8");
+      });
 
-    safeOn("learnFromOutputBtn", "click", async () => {
-      const box = $("verseOutput");
-      if (!box || box.classList.contains("empty")) return;
-      const lyrics = box.textContent.trim();
-      if (!lyrics) return;
+      safeOn("dbSearchInput", "input", renderLearnedList);
+      safeOn("refreshDbBtn", "click", refreshLearnedDB);
 
-      const defaultTitle = `내 생성 벌스 (${$("keywords").value.trim().slice(0, 24) || "무제"})`;
-      const title = prompt("내 영구 DB에 저장할 스타일·벌스 이름을 입력하세요:", defaultTitle);
-      if (!title || !title.trim()) return;
+      safeOn("exportDbBtn", "click", () => {
+        const blob = new Blob([JSON.stringify(LEARNED_DB, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `gangster-studio-db-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+      });
 
-      try {
-        const tags = `${$("genre").value}, ${$("mood").value}, ${$("keywords").value}`;
-        const analyzed = analyzeKoreanLyricsCorpus(title.trim(), tags, lyrics, "스튜디오에서 생성 후 재학습된 본인 스타일");
-        await DBManager.save(analyzed);
-        updateStatusBadges();
-        renderLearnedList();
-        setStudioInfo(`[SAVED TO MY DB] "${analyzed.title}" 가사가 영구 DB에 학습되어 다음 작사에 활용됩니다.`);
-      } catch (err) {
-        setError("DB 저장 오류: " + err.message);
-      }
-    });
+      safeOn("importDbUpload", "change", (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = async () => {
+          try {
+            const arr = JSON.parse(String(reader.result || "[]"));
+            if (!Array.isArray(arr)) throw new Error("올바른 DB 백업 파일이 아닙니다.");
+            for (const item of arr) {
+              if (item && item.id && item.rawText) {
+                await putLocalLyric(item);
+                await upsertSupabaseLyric(item).catch(() => {});
+              }
+            }
+            await refreshLearnedDB();
+            alert(`${arr.length}개의 항목을 복원했습니다.`);
+          } catch (err) {
+            alert("복원 실패: " + err.message);
+          }
+        };
+        reader.readAsText(file, "UTF-8");
+      });
 
-    safeOn("trainTxtUpload", "change", async (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      try {
-        $("trainLyrics").value = await file.text();
-        if (!$("trainTitle").value.trim()) {
-          $("trainTitle").value = file.name.replace(/\.txt$/i, "");
+      safeOn("exportKbBtn", "click", () => {
+        const blob = new Blob([JSON.stringify(KNOWLEDGE_DB, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "knowledge.json";
+        a.click();
+      });
+
+      // Settings Actions
+      safeOn("provider", "change", () => {
+        const p = $("provider").value;
+        $("geminiFields").style.display = p === "gemini" ? "block" : "none";
+        $("openaiFields").style.display = p === "openai" ? "block" : "none";
+        $("webllmFields").style.display = p === "webllm" ? "block" : "none";
+      });
+
+      safeOn("saveEngineBtn", "click", () => {
+        safeStorage.set("gs_provider", $("provider").value);
+        safeStorage.set("gs_gemini_key", $("geminiKey").value.trim());
+        safeStorage.set("gs_gemini_model", $("geminiModel").value.trim() || "gemini-3.5-flash-lite");
+        safeStorage.set("gs_openai_url", $("openaiBaseUrl").value.trim());
+        safeStorage.set("gs_openai_key", $("openaiKey").value.trim());
+        safeStorage.set("gs_openai_model", $("openaiModel").value.trim());
+        safeStorage.set("gs_temp", $("temperature").value);
+        updateEngineBadge();
+        $("engineSaveMsg").textContent = "설정이 안전하게 저장되었습니다.";
+        setTimeout(() => { $("engineSaveMsg").textContent = ""; }, 3000);
+      });
+
+      safeOn("bgBrightness", "input", applyVisualSettings);
+      safeOn("panelOpacity", "input", applyVisualSettings);
+
+      safeOn("applyBgBtn", "click", () => {
+        const url = $("bgUrlInput").value.trim();
+        if (url) {
+          document.documentElement.style.setProperty("--bg-image", `url("${url}")`);
+          safeStorage.set("gs_custom_bg", url);
         }
-      } catch (_) {}
-      e.target.value = "";
+      });
+
+      safeOn("bgFileUpload", "change", (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const dataUrl = String(reader.result || "");
+          document.documentElement.style.setProperty("--bg-image", `url("${dataUrl}")`);
+          safeStorage.set("gs_custom_bg", dataUrl);
+        };
+        reader.readAsDataURL(file);
+      });
+
+      safeOn("resetBgBtn", "click", () => {
+        safeStorage.remove("gs_custom_bg");
+        $("bgUrlInput").value = "";
+        document.documentElement.style.removeProperty("--bg-image");
+      });
+
+      safeOn("saveDbBtn", "click", async () => {
+        safeStorage.set("gs_sb_url", $("sbUrl").value.trim());
+        safeStorage.set("gs_sb_key", $("sbKey").value.trim());
+        $("dbConnMsg").textContent = "클라우드 DB 연결 확인 중...";
+        await refreshLearnedDB();
+        $("dbConnMsg").textContent = "DB 연결 및 동기화가 완료되었습니다.";
+      });
+
+      safeOn("syncToCloudBtn", "click", async () => {
+        const localItems = await getAllLocalLyrics();
+        let okCount = 0;
+        for (const item of localItems) {
+          if (await upsertSupabaseLyric(item)) okCount++;
+        }
+        $("dbConnMsg").textContent = `로컬 데이터 ${okCount}/${localItems.length}건 클라우드 동기화 완료.`;
+        await refreshLearnedDB();
+      });
+
+      safeOn("kbManualUpload", "change", (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || "[]"));
+            if (Array.isArray(parsed) && parsed.length) {
+              KNOWLEDGE_DB = parsed;
+              $("kbBadge").innerHTML = `<span class="dot"></span>PRINCIPLES: ${KNOWLEDGE_DB.length}`;
+              $("kbDetailStatus").textContent = `사용자 knowledge.json (${KNOWLEDGE_DB.length}개 항목) 로드 완료.`;
+            }
+          } catch (_) {
+            alert("JSON 형식이 올바르지 않습니다.");
+          }
+        };
+        reader.readAsText(file, "UTF-8");
+      });
+
+      safeOn("reloadKbBtn", "click", loadKnowledgeFile);
     });
-
-    safeOn("dbSearchInput", "input", renderLearnedList);
-
-    safeOn("refreshDbBtn", "click", async () => {
-      await DBManager.loadAll();
-      updateStatusBadges();
-      renderLearnedList();
-    });
-
-    safeOn("exportDbBtn", "click", () => {
-      const blob = new Blob([JSON.stringify(learnedEntries, null, 2)], { type: "application/json;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "my-lyrics-db-backup.json";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-    });
-
-    safeOn("importDbUpload", "change", async (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const okBox = $("trainStatusBox");
-      const errBox = $("trainErrorBox");
-      okBox.classList.remove("show");
-      errBox.classList.remove("show");
-      try {
-        const parsed = JSON.parse(await file.text());
-        const arr = Array.isArray(parsed) ? parsed : null;
-        if (!arr || !arr.length) throw new Error("유효한 백업 JSON 배열이 아닙니다.");
-        const count = await DBManager.importRecords(arr);
-        updateStatusBadges();
-        renderLearnedList();
-        okBox.textContent = `[RESTORED] 백업 파일에서 ${count}개의 학습 가사를 내 영구 DB에 복원했습니다.`;
-        okBox.classList.add("show");
-      } catch (err) {
-        errBox.textContent = "DB 복원 오류: " + err.message;
-        errBox.classList.add("show");
-      }
-      e.target.value = "";
-    });
-
-    safeOn("exportKbBtn", "click", () => {
-      const exportedLearned = learnedEntries.map(e => ({
-        id: e.id,
-        category: "learned_context",
-        title: e.title,
-        tags: e.tags,
-        knowledge: e.knowledge,
-        application: e.application
-      }));
-      const merged = [...knowledgeEntries, ...exportedLearned];
-      const blob = new Blob([JSON.stringify(merged, null, 2)], { type: "application/json;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "knowledge.json";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-    });
-
-    safeOn("saveDbBtn", "click", async () => {
-      const url = $("sbUrl").value.trim().replace(/\/+$/, "");
-      const key = $("sbKey").value.trim();
-      const msg = $("dbConnMsg");
-
-      if (!url && !key) {
-        safeStorage.remove(SUPABASE_STORAGE_KEY);
-        await DBManager.loadAll();
-        updateStatusBadges();
-        renderLearnedList();
-        msg.style.color = "#fde68a";
-        msg.textContent = "클라우드 설정이 해제되어 로컬 영구 DB(IndexedDB) 모드로 동작합니다.";
-        return;
-      }
-
-      if (!url || !key) {
-        msg.style.color = "#fecaca";
-        msg.textContent = "Supabase Project URL과 Anon Public Key를 모두 입력해 주세요.";
-        return;
-      }
-
-      msg.style.color = "#d1d5db";
-      msg.textContent = "Supabase 테이블 연결 확인 중...";
-      try {
-        await sbRequest("learned_lyrics?select=id&limit=1", {}, { url, key });
-        safeStorage.set(SUPABASE_STORAGE_KEY, JSON.stringify({ url, key }));
-        await DBManager.loadAll();
-        updateStatusBadges();
-        renderLearnedList();
-        msg.style.color = "#86efac";
-        msg.textContent = `연결 완료! Supabase 영구 DB에서 ${learnedEntries.length}개의 학습 가사를 불러왔습니다.`;
-      } catch (err) {
-        msg.style.color = "#fecaca";
-        msg.textContent = `연결 실패: ${err.message}`;
-      }
-    });
-
-    safeOn("syncToCloudBtn", "click", async () => {
-      const msg = $("dbConnMsg");
-      try {
-        const count = await DBManager.syncLocalToCloud();
-        updateStatusBadges();
-        renderLearnedList();
-        msg.style.color = "#86efac";
-        msg.textContent = count > 0
-          ? `로컬 영구 DB의 ${count}개 가사를 Supabase 클라우드로 영구 동기화했습니다.`
-          : "동기화할 로컬 전용 데이터가 없습니다.";
-      } catch (err) {
-        msg.style.color = "#fecaca";
-        msg.textContent = err.message;
-      }
-    });
-
-    safeOn("applyBgBtn", "click", () => {
-      const url = $("bgUrlInput").value.trim();
-      safeStorage.set(BG_STORAGE_KEY, url);
-      applyCustomBackground(url);
-    });
-
-    safeOn("bgFileUpload", "change", (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        const dataUrl = String(reader.result || "");
-        applyCustomBackground(dataUrl);
-        safeStorage.set(BG_STORAGE_KEY, dataUrl);
-      };
-      reader.readAsDataURL(file);
-      e.target.value = "";
-    });
-
-    safeOn("resetBgBtn", "click", () => {
-      $("bgUrlInput").value = "";
-      safeStorage.remove(BG_STORAGE_KEY);
-      safeStorage.remove(VISUAL_STORAGE_KEY);
-      applyCustomBackground("");
-      applyVisualSettings(65, 62);
-    });
-
-    safeOn("generateBtn", "click", generateVerse);
-    safeOn("stopBtn", "click", () => { if (abortController) abortController.abort(); });
-
-    safeOn("copyBtn", "click", async () => {
-      const box = $("verseOutput");
-      if (!box || box.classList.contains("empty")) return;
-      try {
-        await navigator.clipboard.writeText(box.textContent);
-        $("copyBtn").textContent = "COPIED";
-        setTimeout(() => { $("copyBtn").textContent = "COPY"; }, 1500);
-      } catch (_) {
-        setError("클립보드 복사가 차단된 환경입니다. 텍스트를 직접 드래그해 복사해 주세요.");
-      }
-    });
-
-    safeOn("clearBtn", "click", () => {
-      const box = $("verseOutput");
-      box.className = "verse-output empty";
-      box.textContent = "초기화되었습니다. 새로운 조건으로 벌스를 생성해 보세요.";
-      $("verseMeta").textContent = "";
-      $("planView").textContent = "아직 생성된 설계가 없습니다.";
-      if ($("learnFromOutputBtn")) $("learnFromOutputBtn").disabled = true;
-      setError("");
-      setStudioInfo("");
-    });
-
-    safeOn("kbManualUpload", "change", async (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      try {
-        const parsed = JSON.parse(await file.text());
-        const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.entries) ? parsed.entries : null);
-        if (!arr || !arr.length) throw new Error("배열 형식의 knowledge.json이 아닙니다.");
-        knowledgeEntries = arr;
-        knowledgeLoaded = true;
-        $("kbDetailStatus").textContent = `수동 로드 완료: ${file.name} (${knowledgeEntries.length}개)`;
-        updateStatusBadges();
-      } catch (err) {
-        $("kbDetailStatus").textContent = `파일 읽기 오류: ${err.message}`;
-      }
-      e.target.value = "";
-    });
-
-    safeOn("reloadKbBtn", "click", loadKnowledgeFromServer);
-
-    async function loadKnowledgeFromServer() {
-      try {
-        const res = await fetch("./knowledge.json", { cache: "no-store" });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        const arr = Array.isArray(data) ? data : (Array.isArray(data.entries) ? data.entries : null);
-        if (!arr || !arr.length) throw new Error("유효한 JSON 배열이 아닙니다.");
-        knowledgeEntries = arr;
-        knowledgeLoaded = true;
-        $("kbDetailStatus").textContent = `정상 로드 완료: ./knowledge.json (${knowledgeEntries.length}개)`;
-      } catch (err) {
-        knowledgeEntries = [...FALLBACK_KNOWLEDGE];
-        knowledgeLoaded = true;
-        $("kbDetailStatus").textContent =
-          `./knowledge.json 자동 로드 실패 (${err.message}) → 내장 기본 원칙 ${knowledgeEntries.length}개로 동작 중`;
-      }
-      updateStatusBadges();
-    }
-
-    (async function init() {
-      try {
-        const saved = JSON.parse(safeStorage.get(ENGINE_STORAGE_KEY) || "{}");
-        if (saved.provider) $("provider").value = saved.provider;
-        if (saved.geminiKey) $("geminiKey").value = saved.geminiKey;
-        if (saved.geminiModel) $("geminiModel").value = saved.geminiModel;
-        if (saved.openaiBaseUrl) $("openaiBaseUrl").value = saved.openaiBaseUrl;
-        if (saved.openaiKey) $("openaiKey").value = saved.openaiKey;
-        if (saved.openaiModel) $("openaiModel").value = saved.openaiModel;
-        if (saved.webllmModel) $("webllmModel").value = saved.webllmModel;
-        if (saved.temperature) $("temperature").value = saved.temperature;
-      } catch (_) {}
-
-      try {
-        const vis = JSON.parse(safeStorage.get(VISUAL_STORAGE_KEY) || "{}");
-        applyVisualSettings(vis.brightness || 65, vis.panelOpacity || 62);
-      } catch (_) {
-        applyVisualSettings(65, 62);
-      }
-
-      const sb = getSupabaseConfig();
-      if ($("sbUrl")) $("sbUrl").value = sb.url;
-      if ($("sbKey")) $("sbKey").value = sb.key;
-
-      const savedBg = safeStorage.get(BG_STORAGE_KEY);
-      if (savedBg) {
-        if (!savedBg.startsWith("data:")) $("bgUrlInput").value = savedBg;
-        applyCustomBackground(savedBg);
-      }
-
-      toggleProviderFields();
-      await Promise.all([
-        loadKnowledgeFromServer(),
-        DBManager.loadAll()
-      ]);
-      updateStatusBadges();
-      renderLearnedList();
-    })();
   </script>
 </body>
 </html>
