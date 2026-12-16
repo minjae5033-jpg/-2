@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>K-HIPHOP VERSE STUDIO | 국힙 맥락 학습 벌스 생성기</title>
+  <title>K-HIPHOP VERSE STUDIO | 국힙 벌스 생성기</title>
   <style>
     :root {
       --bg: #0c0d11;
@@ -14,7 +14,7 @@
       --muted: #98a2b8;
       --accent: #7c5cff;
       --accent-hover: #6a48f5;
-      --accent-soft: rgba(124, 92, 255, 0.14);
+      --accent-soft: rgba(124, 92, 255, 0.16);
       --ok: #22c55e;
       --warn: #f59e0b;
       --err: #ef4444;
@@ -33,7 +33,7 @@
     }
 
     .container {
-      max-width: 1180px;
+      max-width: 1160px;
       margin: 0 auto;
       padding: 24px 18px 60px;
     }
@@ -49,19 +49,10 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .brand h1 {
-      margin: 0;
-      font-size: 1.55rem;
-      letter-spacing: -0.02em;
-    }
+    .brand h1 { margin: 0; font-size: 1.5rem; letter-spacing: -0.02em; }
+    .brand p { margin: 4px 0 0; color: var(--muted); font-size: 0.9rem; }
 
-    .brand p {
-      margin: 4px 0 0;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .status-row {
+    .header-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
@@ -74,19 +65,13 @@
       gap: 6px;
       padding: 6px 11px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       background: var(--panel-2);
       border: 1px solid var(--border);
       color: var(--muted);
     }
 
-    .badge .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--warn);
-    }
-
+    .badge .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--warn); }
     .badge.ok .dot { background: var(--ok); }
     .badge.err .dot { background: var(--err); }
 
@@ -106,7 +91,6 @@
       font-size: 0.92rem;
       font-weight: 600;
       cursor: pointer;
-      transition: 0.18s;
     }
 
     .tab-btn.active {
@@ -142,17 +126,11 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
-    .small {
-      font-size: 0.84rem;
-      color: var(--muted);
-      margin: 0 0 12px;
-    }
-
-    .field {
-      margin-bottom: 13px;
-    }
+    .small { font-size: 0.84rem; color: var(--muted); margin: 0 0 12px; }
+    .field { margin-bottom: 13px; }
 
     .field-row {
       display: grid;
@@ -175,6 +153,7 @@
     input[type="text"],
     input[type="password"],
     input[type="number"],
+    input[type="url"],
     select,
     textarea {
       width: 100%;
@@ -186,35 +165,32 @@
       font-size: 0.92rem;
       font-family: inherit;
       outline: none;
-      transition: border-color 0.15s;
     }
 
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--accent);
-    }
-
-    textarea {
-      resize: vertical;
-      min-height: 82px;
-    }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+    textarea { resize: vertical; min-height: 82px; }
 
     .btn-row {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
       margin-top: 10px;
+      align-items: center;
+    }
+
+    button {
+      cursor: pointer;
+      font-family: inherit;
     }
 
     button.primary {
       background: var(--accent);
       color: #fff;
       border: none;
-      padding: 11px 18px;
+      padding: 10px 16px;
       border-radius: 10px;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       font-weight: 700;
-      cursor: pointer;
-      transition: 0.15s;
     }
 
     button.primary:hover:not(:disabled) { background: var(--accent-hover); }
@@ -228,46 +204,31 @@
       border-radius: 10px;
       font-size: 0.86rem;
       font-weight: 600;
-      cursor: pointer;
     }
 
     button.secondary:hover:not(:disabled) { border-color: var(--accent); }
 
-    button.danger {
-      background: rgba(239, 68, 68, 0.14);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      padding: 7px 12px;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      cursor: pointer;
-    }
-
-    .progress-box {
+    .progress-box, .error-box {
       display: none;
       margin-bottom: 14px;
       padding: 12px 14px;
       border-radius: 10px;
-      background: var(--accent-soft);
-      border: 1px solid rgba(124, 92, 255, 0.35);
-      font-size: 0.88rem;
-    }
-
-    .progress-box.show { display: block; }
-
-    .error-box {
-      display: none;
-      margin-bottom: 14px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: rgba(239, 68, 68, 0.14);
-      border: 1px solid rgba(239, 68, 68, 0.45);
-      color: #fecaca;
       font-size: 0.88rem;
       white-space: pre-wrap;
     }
 
-    .error-box.show { display: block; }
+    .progress-box {
+      background: var(--accent-soft);
+      border: 1px solid rgba(124, 92, 255, 0.4);
+    }
+
+    .error-box {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+    }
+
+    .progress-box.show, .error-box.show { display: block; }
 
     .verse-output {
       min-height: 290px;
@@ -278,13 +239,9 @@
       white-space: pre-wrap;
       font-size: 1rem;
       line-height: 1.85;
-      letter-spacing: -0.01em;
     }
 
-    .verse-output.empty {
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
+    .verse-output.empty { color: var(--muted); font-size: 0.92rem; }
 
     .meta-bar {
       display: flex;
@@ -303,59 +260,15 @@
       padding: 10px 14px;
     }
 
-    summary {
-      cursor: pointer;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: #cbd5e1;
-    }
+    summary { cursor: pointer; font-size: 0.86rem; font-weight: 600; color: #cbd5e1; }
 
     .detail-body {
       margin-top: 10px;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       color: var(--muted);
       white-space: pre-wrap;
       max-height: 240px;
       overflow-y: auto;
-    }
-
-    .learned-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 12px;
-      max-height: 430px;
-      overflow-y: auto;
-    }
-
-    .learned-item {
-      padding: 12px;
-      border-radius: 10px;
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-    }
-
-    .learned-item-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-
-    .tag-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 6px;
-    }
-
-    .tag {
-      font-size: 0.76rem;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: rgba(124, 92, 255, 0.16);
-      color: #d8ccff;
     }
 
     .checkbox-row {
@@ -365,6 +278,7 @@
       margin: 8px 0 12px;
       font-size: 0.88rem;
       color: #cbd5e1;
+      cursor: pointer;
     }
 
     .checkbox-row input { width: auto; }
@@ -375,30 +289,29 @@
     <header>
       <div class="brand">
         <h1>K-HIPHOP VERSE STUDIO</h1>
-        <p>제시어·맥락·국힙 가사 패턴을 조합해 자신만의 한국어 랩 벌스를 작성합니다.</p>
+        <p>제시어와 맥락을 입력해 한국어 랩 벌스를 작성합니다.</p>
       </div>
-      <div class="status-row">
-        <span id="kbBadge" class="badge"><span class="dot"></span>지식 DB 로딩 중...</span>
-        <span id="learnedBadge" class="badge"><span class="dot"></span>학습된 가사 맥락: 0개</span>
+      <div class="header-actions">
+        <span id="kbBadge" class="badge"><span class="dot"></span>작사 원칙 로딩 중...</span>
+        <span id="engineBadge" class="badge"><span class="dot"></span>AI 설정 필요</span>
       </div>
     </header>
 
     <div class="tabs">
-      <button class="tab-btn active" data-tab="studio">1. 벌스 생성 스튜디오</button>
-      <button class="tab-btn" data-tab="trainer">2. 국힙 가사 맥락 학습기</button>
-      <button class="tab-btn" data-tab="engine">3. AI 모델 설정</button>
+      <button type="button" class="tab-btn active" data-tab="studio">1. 벌스 생성 스튜디오</button>
+      <button type="button" class="tab-btn" data-tab="settings">2. AI 모델 연결 설정</button>
     </div>
 
-    <!-- TAB 1: VERSE GENERATOR -->
+    <!-- TAB 1: VERSE STUDIO -->
     <section id="tab-studio" class="tab-panel active">
       <div class="grid-2">
         <div class="card">
           <h2>벌스 작성 조건</h2>
-          <p class="small">제시어와 상황 설명이 구체적일수록 라임보다 서사와 맥락이 살아있는 가사가 나옵니다.</p>
+          <p class="small">제시어와 상황 설명을 입력한 뒤 아래 '벌스 생성하기' 버튼을 누르세요.</p>
 
           <div class="field">
             <label for="keywords">제시어 (쉼표로 구분)</label>
-            <input id="keywords" type="text" placeholder="예: 새벽, 막차, 편의점, 이어폰, 땀" value="새벽, 막차, 이어폰, 녹슨 마이크" />
+            <input id="keywords" type="text" value="새벽, 막차, 이어폰, 녹슨 마이크" placeholder="예: 새벽, 막차, 편의점, 이어폰" />
           </div>
 
           <div class="field">
@@ -455,26 +368,26 @@
             <div class="field">
               <label for="length">벌스 길이 (마디 / 행 수)</label>
               <select id="length">
-                <option value="8">8마디 (짧은 훅/벌스)</option>
+                <option value="8">8마디</option>
                 <option value="12">12마디</option>
                 <option value="16" selected>16마디 (표준 1벌스)</option>
-                <option value="24">24마디 (롱 벌스)</option>
+                <option value="24">24마디</option>
               </select>
             </div>
             <div class="field">
               <label for="avoid">피할 표현 / 클리셰</label>
-              <input id="avoid" type="text" placeholder="예: 왕좌, 정상, 플렉스, 영혼 없는 영어 남발" />
+              <input id="avoid" type="text" placeholder="예: 왕좌, 정상, 플렉스, 억지 영어" />
             </div>
           </div>
 
           <label class="checkbox-row">
             <input id="threeStepMode" type="checkbox" checked />
-            3단계 정밀 생성 사용 (설계 → 초안 → 퇴고 / 체크 해제 시 1단계 빠른 생성)
+            3단계 정밀 생성 사용 (설계 → 초안 → 퇴고)
           </label>
 
           <div class="btn-row">
-            <button id="generateBtn" class="primary">벌스 생성하기</button>
-            <button id="stopBtn" class="secondary" disabled>중단</button>
+            <button type="button" id="generateBtn" class="primary">벌스 생성하기</button>
+            <button type="button" id="stopBtn" class="secondary" disabled>중단</button>
           </div>
         </div>
 
@@ -482,16 +395,16 @@
           <h2>
             <span>생성 결과</span>
             <div style="display:flex; gap:8px;">
-              <button id="copyBtn" class="secondary" style="padding:6px 10px; font-size:0.8rem;">복사</button>
-              <button id="clearBtn" class="secondary" style="padding:6px 10px; font-size:0.8rem;">초기화</button>
+              <button type="button" id="copyBtn" class="secondary" style="padding:6px 10px; font-size:0.8rem;">복사</button>
+              <button type="button" id="clearBtn" class="secondary" style="padding:6px 10px; font-size:0.8rem;">초기화</button>
             </div>
           </h2>
 
           <div id="progressBox" class="progress-box"></div>
           <div id="errorBox" class="error-box"></div>
 
-          <div id="verseOutput" class="verse-output empty">왼쪽에서 제시어와 맥락을 입력하고 '벌스 생성하기'를 누르세요.
-(먼저 상단 '3. AI 모델 설정' 탭에서 API 키 또는 브라우저 내장 WebLLM을 선택해야 합니다.)</div>
+          <div id="verseOutput" class="verse-output empty">제시어와 맥락을 입력하고 '벌스 생성하기'를 누르세요.
+(먼저 상단 '2. AI 모델 연결 설정' 탭에서 API 키를 입력하거나 WebLLM을 선택해 주세요.)</div>
 
           <div id="verseMeta" class="meta-bar"></div>
 
@@ -501,79 +414,26 @@
           </details>
 
           <details>
-            <summary>이번 생성에 반영된 국힙 작사 지식 &amp; 학습 맥락 보기</summary>
-            <div id="knowledgeView" class="detail-body">아직 검색된 지식이 없습니다.</div>
+            <summary>반영된 작사 원칙 보기</summary>
+            <div id="knowledgeView" class="detail-body">아직 검색된 데이터가 없습니다.</div>
           </details>
         </div>
       </div>
     </section>
 
-    <!-- TAB 2: K-HIPHOP LYRICS CONTEXT TRAINER -->
-    <section id="tab-trainer" class="tab-panel">
-      <div class="grid-2">
-        <div class="card">
-          <h2>국힙 가사 맥락 학습기</h2>
-          <p class="small">
-            국힙 래퍼의 가사나 본인 습작을 입력하면 <strong>원문을 복제하지 않고</strong>
-            모음 라임 구조, 마디당 음절 호흡, 어휘장, 화법 패턴만 추출해 AI의 작사 맥락 DB에 학습시킵니다.
-          </p>
-
-          <div class="field-row">
-            <div class="field">
-              <label for="corpusTitle">스타일 / 아티스트 라벨</label>
-              <input id="corpusTitle" type="text" placeholder="예: 2010년대 서울 붐뱁 감성" />
-            </div>
-            <div class="field">
-              <label for="corpusTags">연결 키워드/장르 태그 (쉼표 구분)</label>
-              <input id="corpusTags" type="text" placeholder="예: 붐뱁, 새벽, 고독, 도시, 다음절라임" />
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="corpusLyrics">분석할 가사 텍스트 붙여넣기 (최소 4행 이상 권장)</label>
-            <textarea id="corpusLyrics" style="min-height: 210px;" placeholder="여기에 분석할 국힙 가사를 줄바꿈으로 구분해 붙여넣으세요."></textarea>
-          </div>
-
-          <div class="btn-row">
-            <button id="trainBtn" class="primary">맥락·라임 패턴 추출 및 학습</button>
-            <label class="secondary" style="display:inline-flex; align-items:center; cursor:pointer; margin:0;">
-              .txt 파일 불러오기
-              <input id="txtUpload" type="file" accept=".txt" style="display:none;" />
-            </label>
-          </div>
-          <div id="trainMsg" class="small" style="margin-top:10px; color:#a5f3fc;"></div>
-        </div>
-
-        <div class="card">
-          <h2>
-            <span>학습된 맥락 패턴 목록</span>
-            <div style="display:flex; gap:6px;">
-              <button id="exportKbBtn" class="secondary" style="padding:6px 10px; font-size:0.78rem;">knowledge.json 병합 내보내기</button>
-              <button id="resetLearnedBtn" class="danger">전체 삭제</button>
-            </div>
-          </h2>
-          <p class="small">
-            여기서 학습한 패턴은 브라우저에 자동 저장되며, 벌스 생성 시 <code>knowledge.json</code>과 함께 실시간 검색되어 AI 프롬프트에 반영됩니다.
-            GitHub에 영구 반영하려면 'knowledge.json 병합 내보내기'로 파일을 다운받아 저장소에 덮어쓰세요.
-          </p>
-          <div id="learnedList" class="learned-list"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 3: AI ENGINE SETTINGS -->
-    <section id="tab-engine" class="tab-panel">
+    <!-- TAB 2: AI ENGINE SETTINGS -->
+    <section id="tab-settings" class="tab-panel">
       <div class="grid-2">
         <div class="card">
           <h2>AI 모델 연결 설정</h2>
-          <p class="small">GitHub Pages 정적 사이트에서 바로 실행 가능한 3가지 방식을 지원합니다. 설정은 현재 브라우저의 <code>localStorage</code>에만 저장됩니다.</p>
+          <p class="small">사용할 AI 엔진을 선택하고 '설정 저장'을 누르세요.</p>
 
           <div class="field">
             <label for="provider">AI 엔진 선택</label>
             <select id="provider">
               <option value="gemini">Google Gemini API (추천 · 빠르고 한국어 우수)</option>
               <option value="openai">OpenAI 호환 API (OpenAI / Groq / OpenRouter / 로컬 Ollama)</option>
-              <option value="webllm">WebLLM 브라우저 내장 AI (API 키 불필요 · WebGPU 필요)</option>
+              <option value="webllm">WebLLM 브라우저 내장 AI (API 키 불필요 · PC WebGPU)</option>
             </select>
           </div>
 
@@ -584,61 +444,58 @@
             </div>
             <div class="field">
               <label for="geminiModel">Gemini 모델명</label>
-              <input id="geminiModel" type="text" value="gemini-2.5-flash" />
+              <input id="geminiModel" type="text" value="gemini-4-hydrogen" />
             </div>
           </div>
 
           <div id="openaiFields" style="display:none;">
             <div class="field">
               <label for="openaiBaseUrl">Endpoint URL</label>
-              <input id="openaiBaseUrl" type="text" value="https://api.openai.com/v1/chat/completions" placeholder="예: http://localhost:11434/v1/chat/completions" />
+              <input id="openaiBaseUrl" type="url" value="https://api.openai.com/v1/chat/completions" />
             </div>
             <div class="field">
-              <label for="openaiKey">API Key (로컬 Ollama는 비워둬도 됨)</label>
+              <label for="openaiKey">API Key</label>
               <input id="openaiKey" type="password" placeholder="sk-..." />
             </div>
             <div class="field">
               <label for="openaiModel">모델명</label>
-              <input id="openaiModel" type="text" value="gpt-4o-mini" placeholder="예: gpt-4o-mini, qwen2.5:7b" />
+              <input id="openaiModel" type="text" value="gpt-4o-mini" />
             </div>
           </div>
 
           <div id="webllmFields" style="display:none;">
             <div class="field">
-              <label for="webllmModel">내장 경량 모델 선택</label>
+              <label for="webllmModel">내장 모델 선택</label>
               <select id="webllmModel">
-                <option value="Qwen2.5-3B-Instruct-q4f16_1-MLC">Qwen2.5 3B Instruct (한국어 양호 · 약 2GB 다운로드)</option>
-                <option value="Qwen2.5-1.5B-Instruct-q4f16_1-MLC">Qwen2.5 1.5B Instruct (가볍고 빠름 · 약 1GB)</option>
+                <option value="Qwen2.5-3B-Instruct-q4f16_1-MLC">Qwen2.5 3B Instruct (권장)</option>
+                <option value="Qwen2.5-1.5B-Instruct-q4f16_1-MLC">Qwen2.5 1.5B Instruct (경량)</option>
               </select>
             </div>
-            <p class="small">최초 실행 시 브라우저 캐시에 모델 가중치를 내려받습니다. Chrome/Edge 데스크톱 환경(WebGPU 지원 GPU)을 권장합니다.</p>
+            <p class="small">최초 1회 모델 다운로드가 진행됩니다. 데스크톱 Chrome/Edge 환경을 권장합니다.</p>
           </div>
 
           <div class="field">
-            <label for="temperature">창의성 (Temperature: 0.3 ~ 1.1)</label>
+            <label for="temperature">창의성 (Temperature: 0.2 ~ 1.2)</label>
             <input id="temperature" type="number" min="0.2" max="1.2" step="0.05" value="0.8" />
           </div>
 
           <div class="btn-row">
-            <button id="saveEngineBtn" class="primary">설정 저장</button>
+            <button type="button" id="saveEngineBtn" class="primary">설정 저장</button>
           </div>
           <div id="engineSaveMsg" class="small" style="margin-top:8px; color:#86efac;"></div>
         </div>
 
         <div class="card">
-          <h2>지식 DB (`knowledge.json`) 상태 및 수동 로드</h2>
-          <p class="small">
-            기본적으로 같은 폴더의 <code>./knowledge.json</code>을 자동으로 불러옵니다.
-            만약 HTML 파일을 PC에서 직접 더블클릭(<code>file://</code>)으로 열었다면 브라우저 보안 정책상 자동 로드가 차단되므로 아래 버튼으로 파일을 직접 선택할 수 있습니다.
-          </p>
+          <h2>작사 원칙 DB (`knowledge.json`)</h2>
+          <p class="small">같은 폴더의 <code>knowledge.json</code>을 자동으로 불러옵니다. 파일이 없어도 내장 기본 원칙으로 정상 작동합니다.</p>
           <div class="btn-row">
             <label class="secondary" style="display:inline-flex; align-items:center; cursor:pointer; margin:0;">
               knowledge.json 수동 선택
               <input id="kbManualUpload" type="file" accept=".json" style="display:none;" />
             </label>
-            <button id="reloadKbBtn" class="secondary">서버에서 다시 불러오기</button>
+            <button type="button" id="reloadKbBtn" class="secondary">다시 불러오기</button>
           </div>
-          <div id="kbDetailStatus" class="small" style="margin-top:14px;"></div>
+          <div id="kbDetailStatus" class="small" style="margin-top:12px;"></div>
         </div>
       </div>
     </section>
@@ -646,87 +503,67 @@
 
   <script>
     // =========================================================
-    // 1. 전역 상태 및 내장 폴백 지식 (knowledge.json 로드 실패 대비)
+    // 1. 안전한 DOM / Storage 헬퍼 (환경 차이로 인한 스크립트 중단 방지)
     // =========================================================
+    const $ = (id) => document.getElementById(id);
+
+    function safeOn(id, event, handler) {
+      const el = $(id);
+      if (el) el.addEventListener(event, handler);
+    }
+
+    const safeStorage = {
+      get(key) {
+        try { return localStorage.getItem(key); } catch (_) { return null; }
+      },
+      set(key, val) {
+        try { localStorage.setItem(key, val); } catch (_) {}
+      }
+    };
+
     const FALLBACK_KNOWLEDGE = [
       {
-        id: "fb-1",
-        category: "context",
-        title: "화자와 장면 고정",
+        id: "fb-1", category: "context", title: "화자와 장면 고정",
         tags: ["맥락", "화자", "장면", "서사"],
         knowledge: "모든 벌스는 화자가 누구이며 어느 시간과 공간에 서 있는지 먼저 고정해야 흔들리지 않는다.",
         application: "1~2마디에서 시간·장소·감각 단서를 제시하고 끝까지 같은 시점으로 전개한다."
       },
       {
-        id: "fb-2",
-        category: "structure",
-        title: "4마디 단위 전개와 수미상관 회수",
+        id: "fb-2", category: "structure", title: "4마디 단위 전개와 수미상관 회수",
         tags: ["구조", "16마디", "회수", "기승전결"],
         knowledge: "한국어 랩은 4마디마다 호흡과 시점이 전환될 때 가장 탄탄하게 들린다.",
         application: "도입에 등장한 사물이나 장면을 마지막 2마디에서 달라진 의미로 회수한다."
       },
       {
-        id: "fb-3",
-        category: "writing",
-        title: "구어체 어순과 조사 정확성",
+        id: "fb-3", category: "writing", title: "구어체 어순과 조사 정확성",
         tags: ["한국어", "문장", "구어체", "자연스러움"],
         knowledge: "라임을 맞추려 조사를 망가뜨리거나 번역투 문장을 쓰면 몰입이 즉시 깨진다.",
         application: "소리 내어 읽었을 때 한국인이 실제로 말할 법한 어순과 어미를 유지한다."
       },
       {
-        id: "fb-4",
-        category: "imagery",
-        title: "추상 감정 대신 구체적 생활 사물",
+        id: "fb-4", category: "imagery", title: "추상 감정 대신 구체적 생활 사물",
         tags: ["이미지", "묘사", "장면", "구체화"],
-        knowledge: "'외롭다', '성공한다' 같은 추상어보다 편의점 형광등, 식은 커피 같은 사물이 감정을 강하게 전한다.",
+        knowledge: "추상어보다 편의점 형광등, 식은 커피 같은 사물이 감정을 강하게 전한다.",
         application: "감정 형용사를 줄이고 행동과 물리적 디테일로 상태를 보여준다."
       },
       {
-        id: "fb-5",
-        category: "rhyme",
-        title: "한국어 모음 중심 다음절 라임",
+        id: "fb-5", category: "rhyme", title: "한국어 모음 중심 다음절 라임",
         tags: ["라임", "모음", "다음절", "리듬"],
         knowledge: "한국어 힙합은 끝 글자 일치보다 2~4음절의 모음 배열 유사성이 훨씬 세련된 타격감을 준다.",
         application: "의미를 해치지 않는 선에서 핵심 구절의 모음 패턴을 맞춘다."
       }
     ];
 
-    const STORAGE_KEYS = {
-      ENGINE: "khiphop_studio_engine_v1",
-      LEARNED: "khiphop_studio_learned_corpus_v1"
-    };
-
-    let knowledgeEntries = [];
-    let knowledgeLoaded = false;
-    let learnedEntries = [];
+    const ENGINE_STORAGE_KEY = "khiphop_studio_engine_v3";
+    let knowledgeEntries = [...FALLBACK_KNOWLEDGE];
+    let knowledgeLoaded = true;
     let abortController = null;
     let webllmEngine = null;
     let loadedWebllmModel = null;
 
-    // DOM 단축 참조
-    const $ = (id) => document.getElementById(id);
-
     // =========================================================
-    // 2. 한국어 토큰화 & 모음 라임 분석 유틸리티
+    // 2. 한국어 토큰화 및 지식 검색
     // =========================================================
-    const KOREAN_VOWELS = [
-      "ㅏ","ㅐ","ㅑ","ㅒ","ㅓ","ㅔ","ㅕ","ㅖ","ㅗ","ㅘ","ㅙ",
-      "ㅚ","ㅛ","ㅜ","ㅝ","ㅞ","ㅟ","ㅠ","ㅡ","ㅢ","ㅣ"
-    ];
-
-    // 실제 랩 발음 기준으로 유사 모음을 정규화
-    const VOWEL_NORM = {
-      "ㅐ": "ㅔ", "ㅒ": "ㅖ", "ㅙ": "ㅔ", "ㅞ": "ㅔ", "ㅚ": "ㅔ",
-      "ㅘ": "ㅏ", "ㅝ": "ㅓ", "ㅟ": "ㅣ", "ㅢ": "ㅣ"
-    };
-
-    const STOPWORDS = new Set([
-      "나는","내가","너는","네가","우리","그냥","정말","진짜","너무","많이","다시",
-      "계속","항상","모든","지금","여기","저기","거기","이제","아직","이미","때문",
-      "처럼","같이","보다","까지","부터","에서","으로","하고","하는","했던","있는",
-      "없는","되는","되어","해서","해도","하며","하고","그저","하지만","그리고","그러나"
-    ]);
-
     function stripKoreanParticle(word) {
       if (word.length < 3) return word;
       return word.replace(/(에서|으로|부터|까지|처럼|하고|보다|한테|에게|이나|라도|은|는|이|가|을|를|의|에|로|와|과|도|만)$/, "");
@@ -751,34 +588,13 @@
       return [...expanded];
     }
 
-    function extractVowelSequence(word) {
-      let seq = "";
-      for (const ch of word) {
-        const code = ch.charCodeAt(0);
-        if (code >= 0xAC00 && code <= 0xD7A3) {
-          const medial = Math.floor(((code - 0xAC00) % 588) / 28);
-          const v = KOREAN_VOWELS[medial];
-          seq += VOWEL_NORM[v] || v;
-        }
-      }
-      return seq;
-    }
-
     function countKoreanSyllables(line) {
       const matches = String(line || "").match(/[가-힣A-Za-z0-9]/g);
       return matches ? matches.length : 0;
     }
 
-    // =========================================================
-    // 3. 지식 검색 엔진 (knowledge.json + 사용자 학습 맥락 통합)
-    // =========================================================
-    function getAllKnowledgeEntries() {
-      return [...knowledgeEntries, ...learnedEntries];
-    }
-
     function retrieveKnowledge(keywords, topic, genre, mood) {
-      const pool = getAllKnowledgeEntries();
-      if (!knowledgeLoaded || !pool.length) return [];
+      if (!knowledgeLoaded || !knowledgeEntries.length) return [];
 
       const inputWords = [...new Set([
         ...tokenize(keywords),
@@ -788,20 +604,12 @@
       ])];
 
       const baseWeight = {
-        learned_context: 3.6,
-        context: 3.2,
-        structure: 3.0,
-        writing: 2.8,
-        imagery: 2.4,
-        rhyme: 2.2,
-        flow: 2.0,
-        subgenre: 2.0,
-        emotion: 1.8,
-        originality: 1.6,
-        punchline: 1.5
+        context: 3.2, structure: 3.0, writing: 2.8,
+        imagery: 2.4, rhyme: 2.2, flow: 2.0,
+        subgenre: 2.0, emotion: 1.8, originality: 1.6, punchline: 1.5
       };
 
-      const scored = pool.map(entry => {
+      const scored = knowledgeEntries.map(entry => {
         const tags = Array.isArray(entry.tags) ? entry.tags : [];
         const title = String(entry.title || "").toLowerCase();
         const category = String(entry.category || "writing").trim().toLowerCase();
@@ -827,8 +635,8 @@
       const counts = {};
 
       for (const item of scored) {
-        if (selected.length >= 12) break;
-        const limit = item.category === "learned_context" ? 3 : (item.score >= 7 ? 2 : 1);
+        if (selected.length >= 11) break;
+        const limit = item.score >= 7 ? 2 : 1;
         if ((counts[item.category] || 0) >= limit) continue;
         selected.push(item.entry);
         selectedCats.add(item.category);
@@ -837,58 +645,31 @@
 
       const required = ["context", "structure", "writing", "imagery", "rhyme"];
       for (const reqCat of required) {
-        if (selected.length >= 14) break;
+        if (selected.length >= 13) break;
         if (!selectedCats.has(reqCat)) {
-          const fallback = scored.find(
-            item => item.category === reqCat && !selected.includes(item.entry)
-          );
+          const fallback = scored.find(item => item.category === reqCat && !selected.includes(item.entry));
           if (fallback) {
             selected.push(fallback.entry);
             selectedCats.add(reqCat);
           }
         }
       }
-
-      // 학습된 국힙 맥락이 있다면 최소 1개는 우선 포함
-      if (learnedEntries.length && !selectedCats.has("learned_context")) {
-        const bestLearned = scored.find(item => item.category === "learned_context");
-        if (bestLearned) selected.unshift(bestLearned.entry);
-      }
-
       return selected;
     }
 
     function formatKnowledge(entries) {
-      if (!entries.length) {
-        return "중심 주제, 장면, 인과관계, 이미지, 자연스러운 한국어 모음 라임을 우선한다.";
-      }
+      if (!entries.length) return "중심 주제, 장면, 인과관계, 이미지, 자연스러운 한국어 모음 라임을 우선한다.";
       return entries.map((e, i) =>
-        `${i + 1}. [${e.category || "writing"}] ${e.title \vert{}\vert{} "작사 원칙"}\n원칙/패턴: ${e.knowledge || ""}\n적용: ${e.application \vert{}\vert{} ""}` ).join("\n\n"); }  // ========================================================= // 4. 국힙 가사 맥락 분석기 (원문 비복제 · 패턴 추출) // ========================================================= function analyzeKoreanLyricsCorpus(title, userTagsRaw, lyricsText) { const lines = String(lyricsText \vert{}\vert{} "") .split(/\r?\n/) .map(l => l.trim()) .filter(l => l.length >= 2 && !/^\[.*\]$/.test(l));  if (lines.length < 2) { throw new Error("최소 2줄 이상의 가사를 입력해 주세요. (8줄 이상이면 더 정교합니다)"); }  // 1) 마디당 평균 음절 수(호흡/플로우 밀도) const syllableCounts = lines.map(countKoreanSyllables); const avgSyllables = Math.round( syllableCounts.reduce((a, b) => a + b, 0) / syllableCounts.length ); const minSyl = Math.min(...syllableCounts); const maxSyl = Math.max(...syllableCounts);  // 2) 끝어절 기반 모음 라임 패턴(2~3음절) 빈도 추출 const rhymeFreq = {}; for (const line of lines) { const words = line.replace(/[^\p{L}\p{N}\s]/gu, " ").trim().split(/\s+/).filter(Boolean); if (!words.length) continue; const tailWords = words.slice(-2); for (const w of tailWords) { const vSeq = extractVowelSequence(w); if (vSeq.length >= 2) { const pat = vSeq.slice(-2); rhymeFreq[pat] = (rhymeFreq[pat] \vert{}\vert{} 0) + 1; } if (vSeq.length >= 3) { const pat3 = vSeq.slice(-3); rhymeFreq[pat3] = (rhymeFreq[pat3] \vert{}\vert{} 0) + 1; } } } const topRhymes = Object.entries(rhymeFreq) .filter(([, cnt]) => cnt >= 2) .sort((a, b) => b[1] - a[1]) .slice(0, 6) .map(([pat]) => pat);  // 3) 핵심 맥락 어휘 추출 (조사 제거 + 불용어 제외) const wordFreq = {}; for (const line of lines) { const tokens = tokenize(line); for (const t of tokens) { if (STOPWORDS.has(t) \vert{}\vert{} /^\d+$/.test(t) \vert{}\vert{} t.length < 2) continue; wordFreq[t] = (wordFreq[t] \vert{}\vert{} 0) + 1; } } const topKeywords = Object.entries(wordFreq) .sort((a, b) => b[1] - a[1]) .slice(0, 10) .map(([w]) => w);  // 4) 영문 혼용률 및 화법 특성 const totalChars = lines.join("").replace(/\s/g, "").length \vert{}\vert{} 1; const engChars = (lines.join("").match(/[A-Za-z]/g) \vert{}\vert{} []).length; const engRatio = Math.round((engChars / totalChars) * 100);  const questionLines = lines.filter(l => l.includes("?") \vert{}\vert{} /(냐\vert{}니\vert{}까\vert{}지\?)$/.test(l)).length; const declarativeStyle = questionLines / lines.length >= 0.25 ? "자문·반문형 호흡을 섞어 청자에게 말을 거는 어조" : "단정적이고 직선적인 구어체 서술 어조";  const flowType = avgSyllables <= 11 ? "여백을 살린 절제된 숏-플로우" : avgSyllables <= 17 ? "표준 국힙 타이트 미드-플로우" : "촘촘하게 몰아치는 롱-플로우";  const userTags = String(userTagsRaw \vert{}\vert{} "") .split(",") .map(s => s.trim()) .filter(Boolean);  const mergedTags = [...new Set([...userTags, ...topKeywords.slice(0, 6), "국힙", "학습맥락"])];  const knowledgeDesc = [ `분석 마디 수: ${lines.length}행`,
-        `호흡 밀도: 마디당 평균 ${avgSyllables}음절(${minSyl}~${maxSyl}음절, ${flowType})`,
-        `우세 모음 라임 패턴: ${topRhymes.length ? topRhymes.join(", ") : "자유 모음 변주"}`, `핵심 어휘장·맥락 키워드: ${topKeywords.length ? topKeywords.join(", ") : "일상 서술"}`,
-        `화법 특성: ${declarativeStyle}, 영문 혼용률 약 ${engRatio}%`
-      ].join(" / ");
-
-      const applicationDesc =
-        `원문 구절을 절대 복제하지 말고, 마디당 약 ${avgSyllables}음절 호흡과 ` + `${topRhymes.length ? `(${topRhymes.slice(0, 3).join(", ")}) 계열의 모음 라임 감각` : "자연스러운 모음 라임"}을 참고해 ` +
-        `제시어의 세계관을 독창적인 한국어 문장으로 재구성한다.`;
-
-      return {
-        id: "learned-" + Date.now(),
-        category: "learned_context",
-        title: title.trim() || "학습된 국힙 가사 맥락",
-        tags: mergedTags,
-        knowledge: knowledgeDesc,
-        application: applicationDesc
-      };
+        `${i + 1}. [${e.category || "writing"}] ${e.title || "작사 원칙"}\n원칙: ${e.knowledge || ""}\n적용: ${e.application || ""}`
+      ).join("\n\n");
     }
 
     // =========================================================
-    // 5. 프롬프트 생성 및 출력 정제
+    // 3. 프롬프트 & 출력 정제
     // =========================================================
     function makeSystemPrompt(settings, knowledgeText) {
       return `너는 한국어 힙합(국힙) 작사 전문 AI이자 엄격한 가사 편집자다.
-가장 중요한 목표는 '뜻이 분명하고, 한국적 장면이 선명하게 떠오르며, 처음부터 끝까지 하나의 이야기로 이어지는 독창적인 랩 벌스'를 작성하는 것이다.
+가장 중요한 목표는 '뜻이 분명하고, 한국적 장면이 선명하게 떠오르며, 처음부터 끝까지 하나의 이야기로 이어지는 독창적인 랩 벌스'를 만드는 것이다.
 
 [절대 우선순위]
 1. 자연스럽고 정확한 한국어 구어체 문장
@@ -896,22 +677,14 @@
 3. 구체적인 장면과 독창적인 관찰
 4. 실제 한국어 랩으로 뱉을 때의 리듬, 음절 수, 호흡
 5. 모음 중심 다음절 라임, 내부 라임, 펀치라인
-라임을 맞추려고 문법을 깨거나 의미 없는 단어를 억지로 끼워 넣지 마라.
 
 [맥락 구성 규칙]
 - 제시어를 단순 나열하지 말고 하나의 중심 서사로 묶어라.
-- 화자가 누구인지, 어느 시간·장소에 있는지, 무엇을 겪고 있는지 명확히 설정한다.
-- 각 행은 앞 행의 장면·행동·생각을 이어받아야 한다. 무작위 단어 연상으로 점프하지 마라.
-- 추상적인 감정어만 나열하지 말고, 사물·소리·빛·행동으로 감정을 드러낸다.
-- 도입부에서 꺼낸 사물이나 이미지를 후반부에서 달라진 의미로 회수하면 완성도가 크게 올라간다.
-- 마지막 행은 앞의 흐름을 정리하거나 시점을 뒤집어 여운 또는 타격감을 남겨라.
-
-[국힙 품질 및 독창성 규칙]
-- 실제 한국인이 말할 법한 어순과 조사, 어미를 사용한다. 번역투·억지 신조어·문맥 없는 영어 남발 금지.
-- 한 행을 읽고 '무슨 뜻인지' 즉시 설명할 수 있어야 한다.
-- 기존 래퍼의 가사나 고유한 펀치라인을 절대 복제하지 않는다.
-- 참고 지식과 학습된 가사 패턴은 리듬·라임 감각·서사 전개 원리로만 활용하고, 모든 문장과 비유는 완전히 새롭게 쓴다.
-- 주제와 무관한 뻔한 성공·왕좌·정상·돈 자랑 클리셰를 끌어오지 않는다.
+- 화자가 누구인지, 어느 시간·장소에 있는지, 무엇을 겪는지 명확히 설정한다.
+- 각 행은 앞 행의 장면·행동·생각을 이어받아야 한다.
+- 추상적인 감정어만 나열하지 말고 구체적인 사물·소리·행동으로 감정을 보여준다.
+- 도입에서 제시한 사물이나 이미지를 후반부에서 달라진 의미로 회수한다.
+- 마지막 행은 앞 내용을 정리하거나 관점을 뒤집어 여운을 남겨라.
 
 [이번 작업 설정]
 제시어: ${settings.keywords}
@@ -922,21 +695,18 @@
 라임 밀도: ${settings.rhyme}
 피할 표현: ${settings.avoid || "특별히 없음"}
 
-[참고 국힙 작사 지식 및 학습된 맥락 패턴]
+[참고 작사 지식]
 ${knowledgeText}
 
 [출력 규칙]
-요청된 단계에 맞는 내용만 출력한다. 최종 가사 단계에서는 가사만 출력한다. <think> 태그, 번호, 제목, [Verse 1], 해설, 마크다운 기호(*, #, \`)을 절대 붙이지 않는다.`;
+요청된 단계에 맞는 내용만 출력한다. 최종 가사 단계에서는 가사만 출력한다. <think> 태그, 번호, 제목, [Verse 1], 해설, 마크다운 기호를 붙이지 않는다.`;
     }
 
     function cleanOutput(raw) {
       let text = String(raw || "");
-      // 추론 모델의 <think>...</think> 제거
       text = text.replace(/<think>[\s\S]*?<\/think>/gi, "");
-      // 마크다운 코드블록 제거
       text = text.replace(/```[a-zA-Z]*\n?/g, "").replace(/```/g, "");
-      // [Verse 1], (1마디) 등 섹션 라벨 제거
-      const lines = text
+      return text
         .split(/\r?\n/)
         .map(line => line
           .replace(/^\s*\[[^\]]+\]\s*$/g, "")
@@ -945,18 +715,18 @@ ${knowledgeText}
           .replace(/\*\*/g, "")
           .trim()
         )
-        .filter(Boolean);
-      return lines.join("\n");
+        .filter(Boolean)
+        .join("\n");
     }
 
     // =========================================================
-    // 6. AI 호출 어댑터 (Gemini / OpenAI호환 / WebLLM)
+    // 4. AI 호출 어댑터
     // =========================================================
     function getEngineConfig() {
       return {
         provider: $("provider").value,
         geminiKey: $("geminiKey").value.trim(),
-        geminiModel: $("geminiModel").value.trim() || "gemini-2.5-flash",
+        geminiModel: $("geminiModel").value.trim() || "gemini-4-hydrogen",
         openaiBaseUrl: $("openaiBaseUrl").value.trim() || "https://api.openai.com/v1/chat/completions",
         openaiKey: $("openaiKey").value.trim(),
         openaiModel: $("openaiModel").value.trim() || "gpt-4o-mini",
@@ -970,7 +740,8 @@ ${knowledgeText}
 
       if (cfg.provider === "gemini") {
         if (!cfg.geminiKey) {
-          throw new Error("Gemini API Key가 비어 있습니다. '3. AI 모델 설정' 탭에서 API 키를 입력하거나 WebLLM을 선택하세요.");
+          switchTab("settings");
+          throw new Error("Gemini API Key가 입력되지 않았습니다. '2. AI 모델 연결 설정'에서 API 키를 입력하거나 WebLLM을 선택해 주세요.");
         }
         const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cfg.geminiModel)}:generateContent?key=${encodeURIComponent(cfg.geminiKey)}`;
         const res = await fetch(url, {
@@ -984,9 +755,7 @@ ${knowledgeText}
           })
         });
         const data = await res.json().catch(() => ({}));
-        if (!res.ok) {
-          throw new Error(`Gemini API 오류 (${res.status}): ${data.error?.message || "요청에 실패했습니다."}`);
-        }
+        if (!res.ok) throw new Error(`Gemini API 오류 (${res.status}): ${data.error?.message || "요청 실패"}`);
         const out = data.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("") || "";
         if (!out.trim()) throw new Error("모델이 빈 응답을 반환했습니다.");
         return out;
@@ -1009,9 +778,7 @@ ${knowledgeText}
           })
         });
         const data = await res.json().catch(() => ({}));
-        if (!res.ok) {
-          throw new Error(`API 오류 (${res.status}): ${data.error?.message || JSON.stringify(data)}`);
-        }
+        if (!res.ok) throw new Error(`API 오류 (${res.status}): ${data.error?.message || JSON.stringify(data)}`);
         const out = data.choices?.[0]?.message?.content || "";
         if (!out.trim()) throw new Error("모델이 빈 응답을 반환했습니다.");
         return out;
@@ -1019,10 +786,10 @@ ${knowledgeText}
 
       if (cfg.provider === "webllm") {
         if (!navigator.gpu) {
-          throw new Error("이 브라우저는 WebGPU를 지원하지 않아 내장 AI(WebLLM)를 실행할 수 없습니다. Chrome/Edge 데스크톱을 사용하거나 Gemini API를 선택하세요.");
+          throw new Error("현재 브라우저는 WebGPU를 지원하지 않아 내장 AI를 실행할 수 없습니다. Gemini API를 사용하거나 데스크톱 Chrome/Edge를 이용해 주세요.");
         }
         if (!webllmEngine || loadedWebllmModel !== cfg.webllmModel) {
-          setProgress(`내장 AI 모델(${cfg.webllmModel}) 준비 중... 최초 1회 다운로드가 진행됩니다.`);
+          setProgress(`내장 AI 모델(${cfg.webllmModel}) 로딩 중...`);
           const webllm = await import("https://esm.run/@mlc-ai/web-llm");
           webllmEngine = await webllm.CreateMLCEngine(cfg.webllmModel, {
             initProgressCallback: (report) => {
@@ -1045,28 +812,20 @@ ${knowledgeText}
     }
 
     // =========================================================
-    // 7. 벌스 생성 메인 파이프라인
+    // 5. 벌스 생성 실행
     // =========================================================
     function setProgress(msg) {
       const box = $("progressBox");
-      if (!msg) {
-        box.classList.remove("show");
-        box.textContent = "";
-      } else {
-        box.textContent = msg;
-        box.classList.add("show");
-      }
+      if (!box) return;
+      box.textContent = msg || "";
+      box.classList.toggle("show", Boolean(msg));
     }
 
     function setError(msg) {
       const box = $("errorBox");
-      if (!msg) {
-        box.classList.remove("show");
-        box.textContent = "";
-      } else {
-        box.textContent = msg;
-        box.classList.add("show");
-      }
+      if (!box) return;
+      box.textContent = msg || "";
+      box.classList.toggle("show", Boolean(msg));
     }
 
     async function generateVerse() {
@@ -1101,66 +860,58 @@ ${knowledgeText}
 
       try {
         let finalLyrics = "";
-        let planText = "";
-
         if (useThreeStep) {
-          // 1단계: 서사·맥락 설계
-          setProgress("1/3 단계: 제시어 기반 화자·장면·서사 맥락 설계 중...");
+          setProgress("1/3 단계: 화자·장면·서사 맥락 설계 중...");
           const planPrompt =
             `${settings.length}행 한국어 랩 벌스를 쓰기 전에 설계하라. ` +
-            `1) 화자의 구체적인 상황과 장소 2) 제시어에서 확장한 연상 이미지 3) 이미지 사이의 인과관계 또는 대조 ` +
-            `4) 도입-전개-전환-마무리(4마디 단위) 5) 마지막에 회수할 중심 이미지 6) 사용할 핵심 모음 라임 축을 간결하게 정리하라. ` +
-            `서로 관계없는 연상을 나열하지 말고 하나의 이야기로 묶어라. 가사 문장은 쓰지 마라.`;
+            `1) 화자의 구체적 상황과 장소 2) 제시어 연상 이미지 3) 인과관계·대조 ` +
+            `4) 4마디 단위 전개 5) 마지막에 회수할 중심 이미지 6) 핵심 모음 라임 축을 간결히 정리하라. 가사 문장은 쓰지 마라.`;
 
-          planText = (await askModel(systemPrompt, planPrompt, abortController.signal))
-            .replace(/<think>[\s\S]*?<\/think>/gi, "")
-            .trim();
+          const planText = (await askModel(systemPrompt, planPrompt, abortController.signal))
+            .replace(/<think>[\s\S]*?<\/think>/gi, "").trim();
           $("planView").textContent = planText;
 
-          // 2단계: 초안 작성
-          setProgress("2/3 단계: 설계 바탕으로 국힙 벌스 초안 작성 중...");
+          setProgress("2/3 단계: 설계 기반 벌스 초안 작성 중...");
           const draftPrompt =
-            `아래 설계를 바탕으로 정확히 ${settings.length}행의 한국어 랩 벌스를 작성하라. ` +
-            `한 행이 한 마디이며 행 번호 없이 줄바꿈으로 구분한다.\n[설계]\n${planText}\n\n` +
-            `작성 조건: 각 행은 자연스러운 한국어 구어체 문장이어야 한다. 다음 행은 앞 행의 장면·행동·생각 중 하나를 이어받아야 한다. ` +
-            `제시어를 억지로 반복하지 말고 맥락상 자연스러운 위치에 녹여라. 구체적인 장면을 중심으로 전개하고 마지막에는 앞서 나온 이미지를 회수한다. ` +
-            `라임은 의미를 해치지 않는 범위에서 모음 라임과 내부 라임을 활용한다. 가사만 출력한다.`;
-
+            `아래 설계를 바탕으로 정확히 ${settings.length}행의 한국어 랩 벌스를 작성하라. 행 번호 없이 줄바꿈으로 구분한다.\n` +
+            `[설계]\n${planText}\n\n` +
+            `조건: 자연스러운 구어체 문장, 앞뒤 행의 의미 연결, 구체적 장면 중심 전개, 마지막 행 회수, 모음 라임 활용. 가사만 출력한다.`;
           const draft = cleanOutput(await askModel(systemPrompt, draftPrompt, abortController.signal));
 
-          // 3단계: 편집 및 퇴고
           setProgress("3/3 단계: 한국어 자연스러움·인과 연결·라임 퇴고 중...");
           const revisePrompt =
-            `아래 랩 가사 초안을 냉정하게 검수하고 개선하라.\n` +
-            `체크리스트:\n` +
-            `- 번역투나 어색한 조사, 뜻이 모호한 문장이 있는가?\n` +
-            `- 같은 말을 반복하거나 상투적인 클리셰가 있는가?\n` +
-            `- 각 행 사이에 원인, 대조, 시간, 감정 중 하나의 연결이 있는가?\n` +
-            `- 제시어가 억지스럽지 않고 맥락에 녹아들었는가?\n` +
-            `- 소리 내어 랩으로 뱉었을 때 음절 길이와 호흡이 자연스러운가?\n` +
-            `문제가 있는 행은 과감히 새로 쓰되 전체 이야기와 화자의 관점은 유지하라. 뜻이 모호한 표현은 선명한 한국어로 바꾸고 억지 라임은 제거하라. ` +
-            `정확히 ${settings.length}행을 목표로 한다. 번호, 제목, 해설 없이 가사만 출력한다.\n[초안]\n${draft}`;
-
+            `아래 랩 벌스 초안을 검수하고 개선하라.\n` +
+            `- 번역투·어색한 조사·모호한 문장 제거\n` +
+            `- 상투적 클리셰·억지 라임 제거\n` +
+            `- 행 간 인과·대조·시간 연결 강화\n` +
+            `정확히 ${settings.length}행을 목표로 번호나 해설 없이 가사만 출력한다.\n[초안]\n${draft}`;
           finalLyrics = cleanOutput(await askModel(systemPrompt, revisePrompt, abortController.signal));
         } else {
-          // 1단계 빠른 생성
-          setProgress("빠른 생성 모드: 맥락 분석 및 벌스 작성 중...");
+          setProgress("빠른 생성 모드: 벌스 작성 중...");
           $("planView").textContent = "빠른 생성 모드에서는 별도 설계 출력을 생략합니다.";
           const quickPrompt =
             `설정에 맞춰 정확히 ${settings.length}행의 한국어 랩 벌스를 작성하라. ` +
-            `한 행이 한 마디이며 행 번호, 제목, 해설 없이 줄바꿈으로만 구분해 가사만 출력한다. ` +
-            `제시어를 하나의 구체적인 장면과 이야기로 묶고, 자연스러운 구어체 문장과 모음 라임을 사용하며, 도입 이미지를 마지막 행에서 회수하라.`;
-
+            `행 번호, 제목, 해설 없이 가사만 줄바꿈으로 출력한다. 제시어를 하나의 장면과 이야기로 묶고 도입 이미지를 마지막 행에서 회수하라.`;
           finalLyrics = cleanOutput(await askModel(systemPrompt, quickPrompt, abortController.signal));
         }
 
-        renderVerseResult(finalLyrics);
-      } catch (err) {
-        if (err.name === "AbortError") {
-          setError("생성이 사용자에 의해 중단되었습니다.");
+        const box = $("verseOutput");
+        if (!finalLyrics) {
+          box.className = "verse-output empty";
+          box.textContent = "출력된 가사가 비어 있습니다.";
+          $("verseMeta").textContent = "";
         } else {
-          setError(err.message || "생성 중 알 수 없는 오류가 발생했습니다.");
+          box.className = "verse-output";
+          box.textContent = finalLyrics;
+          const lines = finalLyrics.split("\n").filter(Boolean);
+          const avgSyl = Math.round(lines.reduce((a, l) => a + countKoreanSyllables(l), 0) / (lines.length || 1));
+          $("verseMeta").innerHTML =
+            `<span>총 <strong>${lines.length}마디</strong></span>` +
+            `<span>· 평균 <strong>${avgSyl}음절/마디</strong></span>` +
+            `<span>· 전체 ${finalLyrics.length}자</span>`;
         }
+      } catch (err) {
+        setError(err.name === "AbortError" ? "생성이 중단되었습니다." : (err.message || "생성 중 오류가 발생했습니다."));
       } finally {
         setProgress("");
         $("generateBtn").disabled = false;
@@ -1169,151 +920,15 @@ ${knowledgeText}
       }
     }
 
-    function renderVerseResult(lyrics) {
-      const box = $("verseOutput");
-      if (!lyrics) {
-        box.className = "verse-output empty";
-        box.textContent = "출력된 가사가 비어 있습니다.";
-        $("verseMeta").textContent = "";
-        return;
-      }
-      box.className = "verse-output";
-      box.textContent = lyrics;
-
-      const lines = lyrics.split("\n").filter(Boolean);
-      const avgSyl = Math.round(
-        lines.reduce((acc, l) => acc + countKoreanSyllables(l), 0) / (lines.length || 1)
-      );
-      $("verseMeta").innerHTML =
-        `<span>총 <strong>${lines.length}마디</strong></span>` +
-        `<span>· 평균 <strong>${avgSyl}음절/마디</strong></span>` +
-        `<span>· 전체 ${lyrics.length}자</span>`;
-    }
-
     // =========================================================
-    // 8. 지식 DB 로드 & 로컬스토리지 관리
+    // 6. 탭 전환 & UI 상태 관리 (가장 먼저 즉시 바인딩)
     // =========================================================
-    function updateBadges() {
-      const kbBadge = $("kbBadge");
-      if (knowledgeLoaded) {
-        kbBadge.className = "badge ok";
-        kbBadge.innerHTML = `<span class="dot"></span>기본 지식 DB: ${knowledgeEntries.length}개`;
-      } else {
-        kbBadge.className = "badge err";
-        kbBadge.innerHTML = `<span class="dot"></span>지식 DB 미로드`;
-      }
-
-      const learnedBadge = $("learnedBadge");
-      learnedBadge.className = learnedEntries.length ? "badge ok" : "badge";
-      learnedBadge.innerHTML = `<span class="dot"></span>학습된 가사 맥락: ${learnedEntries.length}개`;
-    }
-
-    async function loadKnowledgeFromServer() {
-      try {
-        const res = await fetch("./knowledge.json", { cache: "no-store" });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        const arr = Array.isArray(data) ? data : (Array.isArray(data.entries) ? data.entries : null);
-        if (!arr || !arr.length) throw new Error("유효한 JSON 배열 형식이 아닙니다.");
-        knowledgeEntries = arr;
-        knowledgeLoaded = true;
-        $("kbDetailStatus").textContent = `정상 로드 완료: ./knowledge.json (${knowledgeEntries.length}개 항목)`;
-      } catch (err) {
-        knowledgeEntries = [...FALLBACK_KNOWLEDGE];
-        knowledgeLoaded = true;
-        $("kbDetailStatus").textContent =
-          `./knowledge.json 자동 로드 실패 (${err.message}) → 내장 기본 원칙 ${knowledgeEntries.length}개로 동작 중입니다. 로컬 실행 중이라면 위 버튼으로 파일을 직접 선택하세요.`;
-      }
-      updateBadges();
-    }
-
-    function loadSavedState() {
-      // 엔진 설정 복원
-      try {
-        const raw = localStorage.getItem(STORAGE_KEYS.ENGINE);
-        if (raw) {
-          const cfg = JSON.parse(raw);
-          if (cfg.provider) $("provider").value = cfg.provider;
-          if (cfg.geminiKey) $("geminiKey").value = cfg.geminiKey;
-          if (cfg.geminiModel) $("geminiModel").value = cfg.geminiModel;
-          if (cfg.openaiBaseUrl) $("openaiBaseUrl").value = cfg.openaiBaseUrl;
-          if (cfg.openaiKey) $("openaiKey").value = cfg.openaiKey;
-          if (cfg.openaiModel) $("openaiModel").value = cfg.openaiModel;
-          if (cfg.webllmModel) $("webllmModel").value = cfg.webllmModel;
-          if (cfg.temperature) $("temperature").value = cfg.temperature;
-        }
-      } catch (_) {}
-      toggleProviderFields();
-
-      // 학습된 가사 맥락 복원
-      try {
-        const rawLearned = localStorage.getItem(STORAGE_KEYS.LEARNED);
-        if (rawLearned) {
-          const parsed = JSON.parse(rawLearned);
-          if (Array.isArray(parsed)) learnedEntries = parsed;
-        }
-      } catch (_) {}
-      renderLearnedList();
-      updateBadges();
-    }
-
-    function saveLearnedEntries() {
-      localStorage.setItem(STORAGE_KEYS.LEARNED, JSON.stringify(learnedEntries));
-      renderLearnedList();
-      updateBadges();
-    }
-
-    function renderLearnedList() {
-      const container = $("learnedList");
-      container.innerHTML = "";
-
-      if (!learnedEntries.length) {
-        const p = document.createElement("p");
-        p.className = "small";
-        p.textContent = "아직 학습된 가사 맥락이 없습니다. 왼쪽에 국힙 가사를 입력해 패턴을 추출해 보세요.";
-        container.appendChild(p);
-        return;
-      }
-
-      learnedEntries.forEach((item, idx) => {
-        const div = document.createElement("div");
-        div.className = "learned-item";
-
-        const head = document.createElement("div");
-        head.className = "learned-item-head";
-
-        const strong = document.createElement("strong");
-        strong.textContent = item.title;
-
-        const delBtn = document.createElement("button");
-        delBtn.className = "danger";
-        delBtn.textContent = "삭제";
-        delBtn.addEventListener("click", () => {
-          learnedEntries.splice(idx, 1);
-          saveLearnedEntries();
-        });
-
-        head.appendChild(strong);
-        head.appendChild(delBtn);
-
-        const body = document.createElement("div");
-        body.className = "small";
-        body.style.margin = "0";
-        body.textContent = item.knowledge;
-
-        const tagWrap = document.createElement("div");
-        tagWrap.className = "tag-wrap";
-        (item.tags || []).slice(0, 8).forEach(t => {
-          const span = document.createElement("span");
-          span.className = "tag";
-          span.textContent = "#" + t;
-          tagWrap.appendChild(span);
-        });
-
-        div.appendChild(head);
-        div.appendChild(body);
-        div.appendChild(tagWrap);
-        container.appendChild(div);
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.tab === tabName);
+      });
+      document.querySelectorAll(".tab-panel").forEach(p => {
+        p.classList.toggle("active", p.id === "tab-" + tabName);
       });
     }
 
@@ -1324,103 +939,74 @@ ${knowledgeText}
       $("webllmFields").style.display = p === "webllm" ? "block" : "none";
     }
 
-    // =========================================================
-    // 9. 이벤트 바인딩
-    // =========================================================
+    function updateStatusBadges() {
+      const kbBadge = $("kbBadge");
+      if (kbBadge) {
+        kbBadge.className = "badge ok";
+        kbBadge.innerHTML = `<span class="dot"></span>작사 원칙: ${knowledgeEntries.length}개`;
+      }
+
+      const cfg = getEngineConfig();
+      const engBadge = $("engineBadge");
+      if (engBadge) {
+        const ready =
+          (cfg.provider === "gemini" && Boolean(cfg.geminiKey)) ||
+          cfg.provider === "openai" ||
+          cfg.provider === "webllm";
+        engBadge.className = ready ? "badge ok" : "badge";
+        const labelMap = {
+          gemini: cfg.geminiKey ? `Gemini (${cfg.geminiModel})` : "Gemini API 키 미입력",
+          openai: `OpenAI 호환 (${cfg.openaiModel})`,
+          webllm: "WebLLM 내장 AI"
+        };
+        engBadge.innerHTML = `<span class="dot"></span>${labelMap[cfg.provider] || "AI 미설정"}`;
+      }
+    }
+
     document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
-        btn.classList.add("active");
-        $("tab-" + btn.dataset.tab).classList.add("active");
-      });
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
     });
 
-    $("provider").addEventListener("change", toggleProviderFields);
-
-    $("saveEngineBtn").addEventListener("click", () => {
-      localStorage.setItem(STORAGE_KEYS.ENGINE, JSON.stringify(getEngineConfig()));
-      $("engineSaveMsg").textContent = "설정이 브라우저에 저장되었습니다.";
-      setTimeout(() => { $("engineSaveMsg").textContent = ""; }, 2500);
+    safeOn("provider", "change", () => {
+      toggleProviderFields();
+      updateStatusBadges();
     });
 
-    $("generateBtn").addEventListener("click", generateVerse);
-    $("stopBtn").addEventListener("click", () => {
-      if (abortController) abortController.abort();
-    });
-
-    $("copyBtn").addEventListener("click", async () => {
-      const text = $("verseOutput").textContent;
-      if (!text || $("verseOutput").classList.contains("empty")) return;
-      try {
-        await navigator.clipboard.writeText(text);
-        $("copyBtn").textContent = "복사됨!";
-        setTimeout(() => { $("copyBtn").textContent = "복사"; }, 1500);
-      } catch (_) {
-        setError("클립보드 복사에 실패했습니다. 텍스트를 직접 드래그해 복사해 주세요.");
+    safeOn("saveEngineBtn", "click", () => {
+      safeStorage.set(ENGINE_STORAGE_KEY, JSON.stringify(getEngineConfig()));
+      updateStatusBadges();
+      const msg = $("engineSaveMsg");
+      if (msg) {
+        msg.textContent = "설정이 저장되었습니다. 이제 '1. 벌스 생성 스튜디오'에서 생성할 수 있습니다.";
+        setTimeout(() => { msg.textContent = ""; }, 3000);
       }
     });
 
-    $("clearBtn").addEventListener("click", () => {
-      $("verseOutput").className = "verse-output empty";
-      $("verseOutput").textContent = "초기화되었습니다. 새로운 조건으로 벌스를 생성해 보세요.";
+    safeOn("generateBtn", "click", generateVerse);
+    safeOn("stopBtn", "click", () => { if (abortController) abortController.abort(); });
+
+    safeOn("copyBtn", "click", async () => {
+      const box = $("verseOutput");
+      if (!box || box.classList.contains("empty")) return;
+      try {
+        await navigator.clipboard.writeText(box.textContent);
+        $("copyBtn").textContent = "복사됨!";
+        setTimeout(() => { $("copyBtn").textContent = "복사"; }, 1500);
+      } catch (_) {
+        setError("클립보드 복사가 차단된 환경입니다. 텍스트를 직접 드래그해 복사해 주세요.");
+      }
+    });
+
+    safeOn("clearBtn", "click", () => {
+      const box = $("verseOutput");
+      box.className = "verse-output empty";
+      box.textContent = "초기화되었습니다. 새로운 조건으로 벌스를 생성해 보세요.";
       $("verseMeta").textContent = "";
       $("planView").textContent = "아직 생성된 설계가 없습니다.";
       setError("");
     });
 
-    $("trainBtn").addEventListener("click", () => {
-      $("trainMsg").textContent = "";
-      try {
-        const entry = analyzeKoreanLyricsCorpus(
-          $("corpusTitle").value,
-          $("corpusTags").value,
-          $("corpusLyrics").value
-        );
-        learnedEntries.unshift(entry);
-        saveLearnedEntries();
-        $("corpusTitle").value = "";
-        $("corpusTags").value = "";
-        $("corpusLyrics").value = "";
-        $("trainMsg").textContent = `학습 완료: "${entry.title}" 패턴이 맥락 DB에 추가되었습니다.`;
-      } catch (err) {
-        $("trainMsg").textContent = "오류: " + err.message;
-      }
-    });
-
-    $("txtUpload").addEventListener("change", async (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const text = await file.text();
-      $("corpusLyrics").value = text;
-      if (!$("corpusTitle").value.trim()) {
-        $("corpusTitle").value = file.name.replace(/\.txt$/i, "");
-      }
-      e.target.value = "";
-    });
-
-    $("resetLearnedBtn").addEventListener("click", () => {
-      if (!learnedEntries.length) return;
-      if (confirm("학습된 가사 맥락을 모두 삭제할까요?")) {
-        learnedEntries = [];
-        saveLearnedEntries();
-      }
-    });
-
-    $("exportKbBtn").addEventListener("click", () => {
-      const merged = [...knowledgeEntries, ...learnedEntries];
-      const blob = new Blob([JSON.stringify(merged, null, 2)], { type: "application/json;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "knowledge.json";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-    });
-
-    $("kbManualUpload").addEventListener("change", async (e) => {
+    safeOn("kbManualUpload", "change", async (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
       try {
@@ -1429,19 +1015,53 @@ ${knowledgeText}
         if (!arr || !arr.length) throw new Error("배열 형식의 knowledge.json이 아닙니다.");
         knowledgeEntries = arr;
         knowledgeLoaded = true;
-        $("kbDetailStatus").textContent = `수동 로드 완료: ${file.name} (${knowledgeEntries.length}개 항목)`;
-        updateBadges();
+        $("kbDetailStatus").textContent = `수동 로드 완료: ${file.name} (${knowledgeEntries.length}개)`;
+        updateStatusBadges();
       } catch (err) {
         $("kbDetailStatus").textContent = `파일 읽기 오류: ${err.message}`;
       }
       e.target.value = "";
     });
 
-    $("reloadKbBtn").addEventListener("click", loadKnowledgeFromServer);
+    safeOn("reloadKbBtn", "click", loadKnowledgeFromServer);
+
+    async function loadKnowledgeFromServer() {
+      try {
+        const res = await fetch("./knowledge.json", { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const arr = Array.isArray(data) ? data : (Array.isArray(data.entries) ? data.entries : null);
+        if (!arr || !arr.length) throw new Error("유효한 JSON 배열이 아닙니다.");
+        knowledgeEntries = arr;
+        knowledgeLoaded = true;
+        $("kbDetailStatus").textContent = `정상 로드 완료: ./knowledge.json (${knowledgeEntries.length}개)`;
+      } catch (err) {
+        knowledgeEntries = [...FALLBACK_KNOWLEDGE];
+        knowledgeLoaded = true;
+        $("kbDetailStatus").textContent =
+          `./knowledge.json 자동 로드 실패 (${err.message}) → 내장 기본 원칙 ${knowledgeEntries.length}개로 동작 중`;
+      }
+      updateStatusBadges();
+    }
 
     // 초기화
-    loadSavedState();
-    loadKnowledgeFromServer();
+    (function init() {
+      try {
+        const saved = JSON.parse(safeStorage.get(ENGINE_STORAGE_KEY) || "{}");
+        if (saved.provider) $("provider").value = saved.provider;
+        if (saved.geminiKey) $("geminiKey").value = saved.geminiKey;
+        if (saved.geminiModel) $("geminiModel").value = saved.geminiModel;
+        if (saved.openaiBaseUrl) $("openaiBaseUrl").value = saved.openaiBaseUrl;
+        if (saved.openaiKey) $("openaiKey").value = saved.openaiKey;
+        if (saved.openaiModel) $("openaiModel").value = saved.openaiModel;
+        if (saved.webllmModel) $("webllmModel").value = saved.webllmModel;
+        if (saved.temperature) $("temperature").value = saved.temperature;
+      } catch (_) {}
+
+      toggleProviderFields();
+      updateStatusBadges();
+      loadKnowledgeFromServer();
+    })();
   </script>
 </body>
 </html>
