@@ -1,70 +1,42 @@
+from pathlib import Path
 
-<!DOCTYPE html>
+html = r'''<!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FREESTYLE AI</title>
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0; padding: 30px 16px; background: #090909;
-  color: white; font-family: Arial, sans-serif;
-}
-.container { max-width: 760px; margin: auto; }
-header { text-align: center; margin: 35px 0; }
-h1 { font-size: 42px; letter-spacing: 3px; margin-bottom: 8px; }
-.subtitle { color: #999; font-size: 14px; }
-.panel {
-  background: #171717; border: 1px solid #333;
-  border-radius: 14px; padding: 24px; margin-bottom: 18px;
-}
-label {
-  display: block; margin: 17px 0 8px;
-  font-size: 14px; font-weight: bold;
-}
-input, select {
-  width: 100%; background: #252525; color: white;
-  border: 1px solid #444; border-radius: 8px;
-  padding: 13px; font-size: 15px; outline: none;
-}
-input:focus, select:focus { border-color: #b4ff39; }
-button {
-  width: 100%; padding: 15px; border: none;
-  border-radius: 9px; background: #b4ff39; color: black;
-  font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 16px;
-}
-button:disabled { opacity: .4; cursor: not-allowed; }
-.secondary { background: #333; color: white; }
-.status {
-  color: #b4ff39; font-size: 13px; margin-top: 14px;
-  line-height: 1.6; min-height: 20px;
-}
-.progress {
-  height: 5px; background: #333; border-radius: 5px;
-  overflow: hidden; margin-top: 12px;
-}
-.progress div {
-  height: 100%; width: 0%; background: #b4ff39;
-  transition: width .3s;
-}
-.result {
-  min-height: 200px; white-space: pre-wrap; line-height: 2;
-  font-size: 16px; color: #eee; word-break: keep-all;
-}
-.small { color: #888; font-size: 12px; line-height: 1.7; }
-.knowledge-list {
-  color: #bbb; font-size: 12px; line-height: 1.8;
-  margin-top: 8px; white-space: pre-wrap;
-}
-.footer {
-  text-align: center; color: #555; font-size: 12px; margin-top: 35px;
-}
+:root { --bg:#090909; --panel:#171717; --field:#252525; --line:#343434; --lime:#b4ff39; --muted:#929292; }
+* { box-sizing:border-box; }
+body { margin:0; padding:26px 15px 40px; background:var(--bg); color:#f5f5f5; font-family:Arial,"Apple SD Gothic Neo",sans-serif; }
+.container { max-width:820px; margin:auto; }
+header { text-align:center; margin:28px 0 32px; }
+h1 { font-size:40px; letter-spacing:3px; margin:0 0 8px; }
+h2 { font-size:19px; margin:0 0 12px; }
+.subtitle,.small { color:var(--muted); font-size:13px; line-height:1.7; }
+.panel { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:21px; margin-bottom:16px; }
+label { display:block; margin:15px 0 7px; font-size:14px; font-weight:bold; }
+input,select,textarea { width:100%; background:var(--field); color:white; border:1px solid #484848; border-radius:8px; padding:12px; font-size:15px; outline:none; font-family:inherit; }
+textarea { min-height:76px; resize:vertical; line-height:1.6; }
+input:focus,select:focus,textarea:focus { border-color:var(--lime); }
+button { width:100%; padding:13px; border:0; border-radius:9px; background:var(--lime); color:#101010; font-size:15px; font-weight:bold; cursor:pointer; margin-top:12px; }
+button:disabled { opacity:.42; cursor:not-allowed; }
+button.secondary { background:#333; color:#fff; }
+button.smallbtn { width:auto; padding:9px 12px; margin:5px 5px 0 0; font-size:12px; }
+.row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.status { color:var(--lime); font-size:13px; line-height:1.6; min-height:20px; margin-top:10px; white-space:pre-wrap; }
+.progress { height:5px; background:#333; border-radius:5px; overflow:hidden; margin-top:12px; }
+.progress div { height:100%; width:0%; background:var(--lime); transition:width .25s; }
+.result { min-height:190px; white-space:pre-wrap; line-height:1.9; font-size:16px; color:#eee; word-break:keep-all; }
+.knowledge-list { color:#bbb; font-size:12px; line-height:1.8; margin-top:8px; white-space:pre-wrap; }
+.footer { text-align:center; color:#555; font-size:11px; margin-top:28px; }
+hr { border:0; border-top:1px solid #333; margin:18px 0; }
+@media(max-width:560px) { h1{font-size:32px}.panel{padding:17px}.row{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
 <div class="container">
-
 <header>
   <h1>FREESTYLE AI</h1>
   <div class="subtitle">YOUR WORDS. YOUR FLOW. YOUR FREESTYLE.</div>
@@ -72,69 +44,74 @@ button:disabled { opacity: .4; cursor: not-allowed; }
 
 <section class="panel">
   <h2>01. AI ENGINE</h2>
-  <p class="small">한국어 힙합 작사를 위한 로컬 AI 엔진</p>
+  <p class="small">한국어 힙합 작사를 위한 무료 로컬 AI 엔진 · 모델은 브라우저에서 실행됩니다.</p>
   <button id="loadBtn">AI 모델 불러오기</button>
   <div class="progress"><div id="progressBar"></div></div>
   <div id="status" class="status">AI 모델이 아직 로딩되지 않았습니다.</div>
-  <p class="small">
-    처음 실행할 때 모델을 다운로드합니다.
-    기기 성능과 인터넷 환경에 따라 시간이 걸릴 수 있습니다.
-  </p>
+  <p class="small">처음 실행할 때 모델을 다운로드합니다. 기기 성능과 인터넷 환경에 따라 시간이 걸릴 수 있습니다.</p>
 </section>
 
 <section class="panel">
   <h2>02. KNOWLEDGE BASE</h2>
   <div id="knowledgeStatus" class="status">작사 지식 데이터베이스를 확인하지 않았습니다.</div>
   <div id="knowledgeList" class="knowledge-list"></div>
-  <p class="small">
-    입력한 제시어와 주제에 관련된 작사 원칙을 검색해 생성 과정에 활용합니다.
-  </p>
+  <p class="small">제시어와 주제에 관련된 작사 원칙을 검색해 생성 과정에 참고합니다.</p>
 </section>
 
 <section class="panel">
   <h2>03. GENERATOR</h2>
-
   <label for="keywords">제시어</label>
   <input id="keywords" placeholder="예: 화성, 우주, 중력, 고독">
-
   <label for="topic">곡의 주제 및 맥락</label>
-  <input id="topic" placeholder="예: 화성을 새로운 시작과 도전의 상징으로 표현">
-
-  <label for="genre">랩 스타일</label>
-  <select id="genre">
-    <option value="붐뱁">붐뱁 (Boom Bap)</option>
-    <option value="트랩">트랩 (Trap)</option>
-    <option value="드릴">드릴 (Drill)</option>
-    <option value="재즈 힙합">재즈 힙합</option>
-    <option value="실험적인 힙합">실험적인 힙합</option>
-    <option value="멜로딕 랩">멜로딕 랩</option>
+  <textarea id="topic" placeholder="예: 화성을 새로운 시작의 상징으로 삼고, 익숙한 곳을 떠나 자신을 증명하는 이야기"></textarea>
+  <div class="row">
+    <div>
+      <label for="genre">랩 스타일</label>
+      <select id="genre">
+        <option value="붐뱁">붐뱁 (Boom Bap)</option>
+        <option value="트랩">트랩 (Trap)</option>
+        <option value="드릴">드릴 (Drill)</option>
+        <option value="재즈 힙합">재즈 힙합</option>
+        <option value="실험적인 힙합">실험적인 힙합</option>
+        <option value="멜로딕 랩">멜로딕 랩</option>
+      </select>
+    </div>
+    <div>
+      <label for="mood">분위기</label>
+      <select id="mood">
+        <option value="자신감 있고 공격적인">자신감</option>
+        <option value="차분하고 사색적인">사색적</option>
+        <option value="어둡고 묵직한">어두운 분위기</option>
+        <option value="유쾌하고 재치 있는">유쾌함</option>
+        <option value="몽환적이고 실험적인">몽환적</option>
+        <option value="감정적이고 진솔한">감성적</option>
+      </select>
+    </div>
+    <div>
+      <label for="length">벌스 길이</label>
+      <select id="length">
+        <option value="4">4마디</option><option value="8" selected>8마디</option>
+        <option value="12">12마디</option><option value="16">16마디</option>
+      </select>
+    </div>
+    <div>
+      <label for="rhyme">라임 밀도</label>
+      <select id="rhyme">
+        <option value="낮음">낮게</option><option value="중간" selected>자연스럽게</option>
+        <option value="높음">높게</option>
+      </select>
+    </div>
+  </div>
+  <label for="story">가사의 전개 방식</label>
+  <select id="story">
+    <option value="장면을 보여주며 자연스럽게 전개하고 마지막에 여운을 남긴다">장면 중심 · 여운 있는 마무리</option>
+    <option value="문제 제시, 갈등 심화, 관점의 전환, 결론 순서로 전개한다">갈등과 반전</option>
+    <option value="하나의 감정과 이미지를 깊게 파고들며 전개한다">감정과 이미지 중심</option>
+    <option value="자신의 관점과 태도를 논리적으로 펼친다">메시지와 주장 중심</option>
+    <option value="짧은 장면과 재치 있는 펀치라인을 교차한다">펀치라인 중심</option>
   </select>
-
-  <label for="mood">분위기</label>
-  <select id="mood">
-    <option value="자신감 있고 공격적인">자신감</option>
-    <option value="차분하고 사색적인">사색적</option>
-    <option value="어둡고 묵직한">어두운 분위기</option>
-    <option value="유쾌하고 재치 있는">유쾌함</option>
-    <option value="몽환적이고 실험적인">몽환적</option>
-    <option value="감정적이고 진솔한">감성적</option>
-  </select>
-
-  <label for="length">벌스 길이</label>
-  <select id="length">
-    <option value="4">4마디</option>
-    <option value="8" selected>8마디</option>
-    <option value="12">12마디</option>
-    <option value="16">16마디</option>
-  </select>
-
-  <label for="rhyme">라임 밀도</label>
-  <select id="rhyme">
-    <option value="자연스럽고 적당한">자연스럽게</option>
-    <option value="높은">높게</option>
-    <option value="매우 높은">매우 높게</option>
-  </select>
-
+  <label for="avoid">사용하지 않을 표현 (선택)</label>
+  <input id="avoid" placeholder="예: 성공, 돈 자랑, 뻔한 자기 자랑">
   <button id="generateBtn" disabled>FREESTYLE GENERATE</button>
   <div id="generateStatus" class="status"></div>
 </section>
@@ -143,404 +120,283 @@ button:disabled { opacity: .4; cursor: not-allowed; }
   <h2>04. YOUR FREESTYLE</h2>
   <div id="result" class="result">생성된 가사가 여기에 표시됩니다.</div>
   <button id="copyBtn" class="secondary">가사 복사</button>
-  <button id="retryBtn" class="secondary">다시 생성하기</button>
+  <button id="retryBtn" class="secondary" disabled>다시 생성하기</button>
+  <hr>
+  <h2>05. LYRIC LAB</h2>
+  <p class="small">마음에 들지 않는 구절을 붙여 넣으면 해당 부분만 새롭게 다듬습니다.</p>
+  <label for="editLine">수정할 구절</label>
+  <textarea id="editLine" placeholder="수정하고 싶은 한 줄 또는 여러 줄을 입력하세요."></textarea>
+  <label for="editDirection">수정 방향</label>
+  <input id="editDirection" placeholder="예: 의미는 유지하고 라임을 더 자연스럽게">
+  <button id="rewriteBtn" class="secondary" disabled>선택 구절 다듬기</button>
+  <label for="rhymeWord">라임을 찾을 단어</label>
+  <input id="rhymeWord" placeholder="예: 고독">
+  <button id="rhymeBtn" class="secondary" disabled>라임 후보 생성</button>
+  <div id="labResult" class="result" style="min-height:40px;font-size:14px"></div>
+</section>
+
+<section class="panel">
+  <h2>06. HISTORY</h2>
+  <div class="small">최근 생성한 가사를 이 브라우저에 저장합니다.</div>
+  <select id="historySelect"><option value="">저장된 가사 없음</option></select>
+  <button id="loadHistoryBtn" class="secondary">선택한 가사 불러오기</button>
+  <button id="clearHistoryBtn" class="secondary">기록 전체 삭제</button>
 </section>
 
 <div class="footer">FREESTYLE AI · ORIGINAL KOREAN HIP-HOP GENERATOR</div>
 </div>
 
 <script type="module">
-import { CreateMLCEngine } from
-"https://esm.run/@mlc-ai/web-llm";
+import { CreateMLCEngine } from "https://esm.run/@mlc-ai/web-llm";
 
 const MODEL_ID = "Qwen3.5-2B-q4f16_1-MLC";
-
 let engine = null;
 let knowledgeEntries = [];
 let knowledgeLoaded = false;
-let lastPrompt = null;
-let isGenerating = false;
+let lastSettings = null;
+let isBusy = false;
+const $ = id => document.getElementById(id);
 
-const $ = (id) => document.getElementById(id);
+const loadBtn=$("loadBtn"), generateBtn=$("generateBtn"), retryBtn=$("retryBtn");
+const status=$("status"), generateStatus=$("generateStatus"), result=$("result");
+const progressBar=$("progressBar"), knowledgeStatus=$("knowledgeStatus");
+const knowledgeList=$("knowledgeList"), rewriteBtn=$("rewriteBtn"), rhymeBtn=$("rhymeBtn");
 
-const loadBtn = $("loadBtn");
-const generateBtn = $("generateBtn");
-const retryBtn = $("retryBtn");
-const copyBtn = $("copyBtn");
-const status = $("status");
-const generateStatus = $("generateStatus");
-const result = $("result");
-const progressBar = $("progressBar");
-const knowledgeStatus = $("knowledgeStatus");
-const knowledgeList = $("knowledgeList");
+function setStatus(message) { status.textContent = message; }
 
-function setStatus(message) {
-  status.textContent = message;
-}
-
-/* 지식 데이터베이스 불러오기 */
 async function loadKnowledge() {
   knowledgeStatus.textContent = "knowledge.json을 불러오는 중...";
   knowledgeList.textContent = "";
-
   try {
-    const response = await fetch("./knowledge.json", { cache: "no-store" });
-
-    if (!response.ok) {
-      throw new Error("knowledge.json 파일을 찾을 수 없습니다. HTTP " + response.status);
-    }
-
+    const response = await fetch("./knowledge.json", {cache:"no-store"});
+    if (!response.ok) throw new Error("knowledge.json을 찾을 수 없습니다. HTTP " + response.status);
     const data = await response.json();
-
-    // JSON이 배열이거나 { entries: [...] } 형태인 경우 모두 처리
     const entries = Array.isArray(data) ? data : data.entries;
-
-    if (!Array.isArray(entries)) {
-      throw new Error("JSON 안에서 entries 배열을 찾을 수 없습니다.");
-    }
-
-    knowledgeEntries = entries.filter(entry =>
-      entry && typeof entry === "object"
-    );
-
-    if (knowledgeEntries.length === 0) {
-      throw new Error("지식 데이터가 비어 있습니다.");
-    }
-
-    knowledgeLoaded = true;
-    knowledgeStatus.textContent =
-      `지식 데이터베이스 연결 완료 · ${knowledgeEntries.length}개 항목`;
-
-  } catch (error) {
-    knowledgeLoaded = false;
-    knowledgeEntries = [];
-    knowledgeStatus.textContent =
-      "지식 데이터베이스 연결 실패: " + error.message;
-    knowledgeList.textContent =
-      "AI 생성은 가능하지만 이번 생성에는 지식 검색이 적용되지 않습니다.";
-    console.error(error);
+    if (!Array.isArray(entries) || !entries.length) throw new Error("entries 배열이 비어 있거나 없습니다.");
+    knowledgeEntries = entries.filter(x => x && typeof x === "object");
+    knowledgeLoaded = knowledgeEntries.length > 0;
+    knowledgeStatus.textContent = `지식 데이터베이스 연결 완료 · ${knowledgeEntries.length}개 항목`;
+  } catch (e) {
+    knowledgeLoaded=false; knowledgeEntries=[];
+    knowledgeStatus.textContent="지식 데이터베이스 연결 실패: "+e.message;
+    knowledgeList.textContent="모델은 사용할 수 있지만 이번 생성에는 지식 검색이 적용되지 않습니다.";
   }
 }
 
-/* 검색에 사용할 단어 추출 */
 function tokenize(text) {
-  return (text || "")
-    .toLowerCase()
-    .split(/[\s,，.。!?！？:：;；/|]+/)
-    .map(word => word.trim())
-    .filter(word => word.length >= 2);
+  return (text||"").toLowerCase().split(/[\s,，.。!?！？:：;；/|]+/)
+    .map(x=>x.trim()).filter(x=>x.length>=2);
 }
-
-/* 제시어와 관련된 지식 검색 */
-function retrieveKnowledge(keywords, topic, genre, mood) {
-  if (!knowledgeLoaded || knowledgeEntries.length === 0) {
-    return [];
-  }
-
-  const queryWords = [
-    ...tokenize(keywords),
-    ...tokenize(topic),
-    ...tokenize(genre),
-    ...tokenize(mood)
-  ];
-
-  const uniqueWords = [...new Set(queryWords)];
-
-  const scored = knowledgeEntries.map(entry => {
-    const tags = Array.isArray(entry.tags) ? entry.tags.join(" ") : "";
-    const searchable = [
-      entry.title,
-      entry.category,
-      tags,
-      entry.knowledge,
-      entry.application
-    ].filter(Boolean).join(" ").toLowerCase();
-
-    let score = 0;
-
-    for (const word of uniqueWords) {
-      if (searchable.includes(word)) score += 2;
-      if (tags.toLowerCase().includes(word)) score += 2;
-      if ((entry.title || "").toLowerCase().includes(word)) score += 1;
+function retrieveKnowledge(keywords,topic,genre,mood) {
+  if (!knowledgeLoaded) return [];
+  const words=[...new Set([...tokenize(keywords),...tokenize(topic),...tokenize(genre),...tokenize(mood)])];
+  return knowledgeEntries.map(entry=>{
+    const tags=Array.isArray(entry.tags)?entry.tags.join(" "):"";
+    const title=(entry.title||"").toLowerCase();
+    const tagText=tags.toLowerCase();
+    const body=[title,entry.category,tags,entry.knowledge,entry.application].filter(Boolean).join(" ").toLowerCase();
+    let score=0;
+    for(const word of words) {
+      if(tagText.includes(word)) score+=4;
+      if(title.includes(word)) score+=3;
+      if(body.includes(word)) score+=1;
     }
-
-    return { entry, score };
-  });
-
-  return scored
-    .filter(item => item.score > 0)
-    .sort((a, b) => b.score - a.score)
-    .slice(0, 6)
-    .map(item => item.entry);
+    return {entry,score};
+  }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,5).map(x=>x.entry);
 }
-
-/* 검색 결과를 모델이 이해할 문장으로 변환 */
 function formatKnowledge(entries) {
-  if (!entries.length) {
-    return "이번 검색에서 직접적으로 일치하는 지식 항목을 찾지 못했다. 기본 작사 원칙을 활용하라.";
-  }
-
-  return entries.map((entry, index) => {
-    return [
-      `[지식 ${index + 1}] ${entry.title || "작사 지식"}`,
-      `분류: ${entry.category || "기타"}`,
-      `원칙: ${entry.knowledge || ""}`,
-      `적용 방법: ${entry.application || ""}`
-    ].join("\n");
-  }).join("\n\n");
+  if(!entries.length) return "직접 일치하는 항목이 없다. 아래 작사 원칙을 기본으로 적용한다.";
+  return entries.map((e,i)=>`${i+1}. ${e.title||"작사 원칙"}: ${e.knowledge||""} 적용: ${e.application||""}`).join("\n");
 }
-
-function hangulRatio(text) {
-  const letters = text.match(/[가-힣ㄱ-ㅎㅏ-ㅣA-Za-z]/g) || [];
-  const korean = text.match(/[가-힣]/g) || [];
-  if (letters.length === 0) return 0;
-  return korean.length / letters.length;
+function cleanOutput(raw) {
+  let text=String(raw||"");
+  text=text.replace(/<think>[\s\S]*?<\/think>/gi,"");
+  text=text.replace(/<\|[^|]*\|>/g,"");
+  text=text.replace(/```[\s\S]*?```/g,"");
+  text=text.replace(/^\s*(?:가사|벌스|verse|최종 가사)\s*[:：]?\s*/gim,"");
+  text=text.replace(/^\s*(?:\d+[.)、]|[-*•])\s*/gm,"");
+  text=text.replace(/^\s*#+\s*/gm,"");
+  return text.split("\n").map(x=>x.trim()).filter(Boolean).join("\n").trim();
 }
-
-function cleanOutput(text) {
-  return text
-    .replace(/```[\s\S]*?```/g, "")
-    .replace(/^#+\s*/gm, "")
-    .replace(/^\s*(가사|벌스|verse)\s*[:：]?\s*/gim, "")
-    .trim();
-}
-
-/* AI 모델 로딩 */
-async function loadAI() {
-  if (engine) return;
-
-  if (!navigator.gpu) {
-    setStatus("이 브라우저 또는 기기에서 WebGPU를 사용할 수 없습니다.");
-    return;
-  }
-
-  loadBtn.disabled = true;
-  setStatus("AI 엔진을 준비하고 있습니다...");
-
-  // 지식 파일 로딩은 모델 로딩과 별도로 처리
-  await loadKnowledge();
-
-  try {
-    engine = await CreateMLCEngine(MODEL_ID, {
-      initProgressCallback: (report) => {
-        const percentage = Math.round((report.progress || 0) * 100);
-        progressBar.style.width = percentage + "%";
-        setStatus(report.text || "모델 다운로드 및 로딩 중...");
-      }
-    });
-
-    progressBar.style.width = "100%";
-    setStatus("AI 모델 준비 완료!");
-    generateBtn.disabled = false;
-    loadBtn.textContent = "AI 모델 로딩 완료";
-
-  } catch (error) {
-    console.error(error);
-    engine = null;
-    loadBtn.disabled = false;
-    setStatus("모델 로딩 실패: " + (error.message || "기기 성능을 확인해 주세요."));
-  }
-}
-
-/* 프롬프트 구성 */
-function buildPrompt() {
-  const keywords = $("keywords").value.trim();
-  const topic = $("topic").value.trim();
-  const genre = $("genre").value;
-  const mood = $("mood").value;
-  const length = Number($("length").value);
-  const rhyme = $("rhyme").value;
-
-  if (!keywords) {
-    alert("제시어를 입력해 주세요.");
-    return null;
-  }
-
-  const retrieved = retrieveKnowledge(keywords, topic, genre, mood);
-  const knowledgeText = formatKnowledge(retrieved);
-
-  if (retrieved.length > 0) {
-    knowledgeList.textContent =
-      "이번 생성에 활용할 지식:\n" +
-      retrieved.map((entry, i) =>
-        `${i + 1}. ${entry.title || "제목 없음"}`
-      ).join("\n");
-  } else {
-    knowledgeList.textContent =
-      "이번 입력과 직접 일치하는 지식 항목을 찾지 못했습니다.";
-  }
-
-  const systemPrompt = `
-너는 한국어 힙합 작사에 특화된 전문 작사가다.
-목표는 단순히 그럴듯한 문장을 만드는 것이 아니라 실제 랩으로 뱉을 수 있는 독창적이고 완성도 높은 가사를 만드는 것이다.
-
-[가장 중요한 작사 원칙]
-- 자연스러운 현대 한국어를 사용한다.
-- 하나의 주제와 맥락을 처음부터 끝까지 유지한다.
-- 제시어를 억지로 나열하지 말고 의미와 이미지 속에 녹인다.
-- 각운, 내부 라임, 모음 라임, 다중음절 라임을 적절히 활용한다.
-- 라임을 맞추기 위해 어색한 문장이나 무의미한 단어를 만들지 않는다.
-- 구체적인 장면, 감각, 비유, 상징을 활용한다.
-- 펀치라인과 언어유희는 억지스럽지 않게 사용한다.
-- 각 행의 길이와 리듬을 다양하게 구성한다.
-- 뻔한 자기 자랑과 진부한 표현을 피한다.
-- 같은 단어와 표현을 불필요하게 반복하지 않는다.
-
-[검색된 작사 지식]
-아래 내용은 이번 가사에 활용할 참고 지식이다.
-그대로 복사하지 말고 원칙을 이해해 새로운 가사에 적용하라.
-${knowledgeText}
-
-[금지 사항]
-- 기존 곡의 가사를 복제하지 않는다.
-- 특정 실존 래퍼의 표현이나 스타일을 그대로 모방하지 않는다.
-- 의미 없는 문자열, 무작위 음절, 깨진 문자를 출력하지 않는다.
-- 가사 외의 설명, 인사말, 분석을 출력하지 않는다.
-- 중국어, 일본어 등 불필요한 외국어를 섞지 않는다.
-
-[출력 규칙]
-- 요청된 마디 수만큼 정확히 작성한다.
-- 한 줄에 한 마디를 작성한다.
-- 번호, 제목, 해설을 붙이지 않는다.
-- 완성된 하나의 벌스만 출력한다.
-`.trim();
-
-  const userPrompt = `
-다음 조건으로 완성도 높은 오리지널 한국어 힙합 벌스를 작성하라.
-
-제시어: ${keywords}
-주제 및 맥락: ${topic || "제시어를 중심으로 자연스럽게 주제를 구성"}
-장르: ${genre}
-분위기: ${mood}
-길이: 정확히 ${length}마디
-라임 밀도: ${rhyme}
-
-검색된 지식을 참고하되, 가사의 의미와 자연스러움을 최우선으로 한다.
-제시어를 억지로 반복하지 말고 가사 전체에 유기적으로 녹인다.
-실제로 랩으로 읽었을 때 리듬감이 느껴지도록 작성한다.
-가사만 출력한다.
-`.trim();
-
+function getSettings() {
+  const keywords=$("keywords").value.trim();
+  if(!keywords) { alert("제시어를 입력해 주세요."); return null; }
   return {
-    length,
-    messages: [
-      { role: "system", content: systemPrompt },
-      { role: "user", content: userPrompt }
-    ]
+    keywords, topic:$("topic").value.trim(), genre:$("genre").value, mood:$("mood").value,
+    length:Number($("length").value), rhyme:$("rhyme").value, story:$("story").value,
+    avoid:$("avoid").value.trim()
   };
 }
-
-/* 가사 생성 */
+function showKnowledge(entries) {
+  knowledgeList.textContent=entries.length
+    ? "이번 생성에 참고한 원칙:\n"+entries.map((e,i)=>`${i+1}. ${e.title||"작사 원칙"}`).join("\n")
+    : "직접 일치하는 지식 항목이 없어 기본 작사 원칙을 사용합니다.";
+}
+function makeSystemPrompt(settings, knowledgeText) {
+  return `너는 한국어 힙합 작사 전문 AI다. 가장 중요한 기준은 의미가 통하는 자연스러운 한국어와 일관된 맥락이다.
+[절대 우선순위]
+1. 문장 의미와 문맥의 자연스러움
+2. 주제와 서사의 일관성
+3. 실제 랩으로 읽을 때의 리듬
+4. 라임과 언어유희
+라임 때문에 문법이 깨지거나 뜻이 없는 단어를 붙이지 마라. 문장 끝소리만 억지로 맞추지 마라.
+[작사 기준]
+- 먼저 구체적인 장면과 화자의 상황을 정하고, 각 행이 그 장면 또는 생각을 발전시키게 한다.
+- 제시어는 의미상 필요한 위치에만 사용한다. 제시어를 단순 나열하지 않는다.
+- 한 행은 완결된 생각을 담고, 앞 행과 다음 행 사이에 인과·대조·연상 관계가 있어야 한다.
+- 추상어만 연속 사용하지 말고 사물, 장소, 행동, 감각 등 구체적인 이미지를 섞는다.
+- 자연스러운 구어체를 사용한다. 어색한 조사, 문법 오류, 억지 신조어를 금지한다.
+- 라임 밀도가 높아도 의미가 무너지면 라임을 포기한다.
+- 뻔한 성공·돈·왕좌·정상·증명 같은 클리셰를 자동으로 끌어오지 않는다.
+- 기존 노래 가사를 복제하거나 특정 실존 래퍼를 모방하지 않는다.
+[이번 작업의 설정]
+제시어: ${settings.keywords}
+주제: ${settings.topic||"제시어를 바탕으로 구체적이고 일관된 주제를 구성"}
+장르: ${settings.genre}
+분위기: ${settings.mood}
+전개: ${settings.story}
+라임 밀도: ${settings.rhyme}
+피할 표현: ${settings.avoid||"특별히 없음"}
+[참고 지식]
+${knowledgeText}
+[출력]
+가사만 출력한다. 분석, 설명, 제목, 번호, 마크다운, <think> 태그를 출력하지 않는다.`;
+}
+async function askModel(messages, maxTokens, temperature=0.72) {
+  const response=await engine.chat.completions.create({
+    messages, temperature, top_p:0.88, frequency_penalty:0.35,
+    presence_penalty:0.15, max_tokens:maxTokens
+  });
+  return cleanOutput(response?.choices?.[0]?.message?.content||"");
+}
 async function generateVerse() {
-  if (!engine) {
-    alert("먼저 AI 모델을 불러와 주세요.");
-    return;
-  }
-
-  if (isGenerating) return;
-
-  const prompt = buildPrompt();
-  if (!prompt) return;
-
-  lastPrompt = prompt;
-  await runGeneration(prompt);
-}
-
-async function runGeneration(prompt) {
-  isGenerating = true;
-  generateBtn.disabled = true;
-  retryBtn.disabled = true;
-  generateStatus.textContent = "가사를 작성하고 있습니다...";
-  result.textContent = "";
-
+  if(!engine||isBusy) return;
+  const settings=getSettings(); if(!settings) return;
+  lastSettings=settings;
+  const retrieved=retrieveKnowledge(settings.keywords,settings.topic,settings.genre,settings.mood);
+  showKnowledge(retrieved);
+  const system=makeSystemPrompt(settings,formatKnowledge(retrieved));
+  const length=settings.length;
+  isBusy=true; setBusy(true); result.textContent="";
   try {
-    let response = await engine.chat.completions.create({
-      messages: prompt.messages,
-      temperature: 0.85,
-      top_p: 0.9,
-      frequency_penalty: 0.45,
-      presence_penalty: 0.2,
-      max_tokens: prompt.length * 65
-    });
-
-    let output = cleanOutput(response.choices[0].message.content || "");
-
-    if (!output) throw new Error("생성된 가사가 비어 있습니다.");
-
-    if (hangulRatio(output) < 0.65) {
-      generateStatus.textContent = "한국어 표현을 보정하고 있습니다...";
-
-      const retryMessages = [
-        ...prompt.messages,
-        { role: "assistant", content: output },
-        {
-          role: "user",
-          content: `
-방금 출력한 결과를 폐기하고 완전히 새롭게 작성하라.
-자연스러운 한국어만 사용하고 무작위 문자열이나 깨진 표현은 제거하라.
-기존 제시어, 주제, 마디 수, 작사 지식은 유지하라.
-가사만 출력하라.
-          `.trim()
-        }
-      ];
-
-      response = await engine.chat.completions.create({
-        messages: retryMessages,
-        temperature: 0.65,
-        top_p: 0.85,
-        max_tokens: prompt.length * 65
-      });
-
-      output = cleanOutput(response.choices[0].message.content || "");
+    generateStatus.textContent="1/3 · 가사의 주제와 전개를 설계하고 있습니다...";
+    const plan=await askModel([
+      {role:"system",content:system+"\n지금은 가사를 쓰지 말고 내부 설계만 한다. 출력은 짧은 설계 메모로 제한한다."},
+      {role:"user",content:`${length}마디 가사를 쓰기 전에 설계하라. 화자의 상황, 중심 이미지, 시작-전개-마무리의 흐름, 핵심 메시지를 간결하게 정리하라. 제시어를 어떻게 연결할지도 정하라. 가사 문장은 쓰지 마라.`}
+    ],180,0.55);
+    generateStatus.textContent="2/3 · 설계를 바탕으로 벌스를 작성하고 있습니다...";
+    const draft=await askModel([
+      {role:"system",content:system},
+      {role:"user",content:`아래 설계를 바탕으로 정확히 ${length}행의 랩 벌스를 작성하라. 한 행이 한 마디다. 행 번호를 붙이지 말고 줄바꿈으로 구분한다.\n[설계]\n${plan}\n\n각 행은 앞뒤 행과 의미상 연결되어야 한다. 라임은 자연스러운 범위에서만 사용한다. 가사만 출력한다.`}
+    ],Math.min(1100,length*58),0.78);
+    if(!draft) throw new Error("가사 초안이 비어 있습니다.");
+    generateStatus.textContent="3/3 · 문맥과 한국어 표현을 검수하고 있습니다...";
+    const polished=await askModel([
+      {role:"system",content:system+"\n너는 초안을 엄격하게 편집하는 한국어 작사가다."},
+      {role:"user",content:`다음 초안을 검수하고 필요한 부분을 고쳐 완성본만 출력하라.\n검수 기준:\n- 모든 행이 자연스러운 한국어 문장인가?\n- 각 행의 의미가 앞뒤와 연결되는가?\n- 제시어가 억지로 삽입되지 않았는가?\n- 라임 때문에 문법이나 의미가 무너지지 않았는가?\n- 같은 말을 반복하거나 상투적인 표현이 있는가?\n문제가 있는 행은 새로 쓰되 전체 이야기와 화자의 관점은 유지하라. 정확히 ${length}행을 목표로 한다. 번호나 해설 없이 가사만 출력한다.\n[초안]\n${draft}`}
+    ],Math.min(1100,length*58),0.48);
+    const finalText=polished||draft;
+    if(!finalText) throw new Error("가사 생성에 실패했습니다.");
+    result.textContent=finalText;
+    generateStatus.textContent=`완료 · ${finalText.split("\n").length}행 출력`;
+    saveHistory(finalText,settings);
+  } catch(e) {
+    console.error(e);
+    generateStatus.textContent="생성 오류: "+(e.message||"다시 시도해 주세요.");
+    if(!result.textContent) result.textContent="가사 생성에 실패했습니다. 다시 시도해 주세요.";
+  } finally { isBusy=false; setBusy(false); }
+}
+function setBusy(value) {
+  generateBtn.disabled=value||!engine;
+  retryBtn.disabled=value||!engine||!lastSettings;
+  rewriteBtn.disabled=value||!engine;
+  rhymeBtn.disabled=value||!engine;
+  loadBtn.disabled=value||!!engine;
+}
+async function runLab(kind) {
+  if(!engine||isBusy) return;
+  isBusy=true; setBusy(true); $("labResult").textContent="AI가 작업 중입니다...";
+  try {
+    let prompt;
+    if(kind==="rewrite") {
+      const line=$("editLine").value.trim();
+      if(!line) { alert("수정할 구절을 입력해 주세요."); return; }
+      prompt=`다음 한국어 랩 구절을 새롭게 다듬어라.\n원문: ${line}\n수정 방향: ${$("editDirection").value.trim()||"뜻과 감정은 유지하고 더 자연스럽고 리듬감 있게"}\n뜻이 불분명한 문장이나 억지 라임을 만들지 마라. 3가지 대안을 번호 없이 줄바꿈으로 출력하고 각 대안은 한 줄로 쓴다.`;
+    } else {
+      const word=$("rhymeWord").value.trim();
+      if(!word) { alert("라임을 찾을 단어를 입력해 주세요."); return; }
+      prompt=`한국어 랩 작사용으로 '${word}'와 운율상 연결할 표현을 제안하라. 단순히 글자만 비슷한 단어보다 실제 문장에 쓸 수 있는 자연스러운 구절을 우선한다. 각 후보의 의미나 활용 예시를 짧게 붙여 10개 제안하라. 같은 단어 반복과 억지 조어는 금지한다.`;
     }
-
-    if (!output || hangulRatio(output) < 0.5) {
-      throw new Error("한국어 가사 생성에 실패했습니다. 다시 시도해 주세요.");
-    }
-
-    result.textContent = output;
-    generateStatus.textContent = "가사 생성 완료!";
-
-  } catch (error) {
-    console.error(error);
-    generateStatus.textContent =
-      error.message || "가사 생성 중 오류가 발생했습니다.";
-    result.textContent =
-      "가사 생성에 실패했습니다.\n제시어를 바꾸거나 다시 시도해 주세요.";
-
-  } finally {
-    isGenerating = false;
-    generateBtn.disabled = false;
-    retryBtn.disabled = false;
+    const answer=await askModel([
+      {role:"system",content:"너는 한국어 힙합 작사를 돕는 편집자다. 자연스러운 한국어와 의미를 최우선으로 한다. 특정 곡의 가사를 인용하지 않는다."},
+      {role:"user",content:prompt}
+    ],260,0.75);
+    $("labResult").textContent=answer||"결과를 만들지 못했습니다. 다시 시도해 주세요.";
+  } catch(e) { $("labResult").textContent="오류: "+e.message; }
+  finally { isBusy=false; setBusy(false); }
+}
+async function loadAI() {
+  if(engine||isBusy) return;
+  if(!navigator.gpu) { setStatus("이 브라우저 또는 기기에서 WebGPU를 사용할 수 없습니다."); return; }
+  loadBtn.disabled=true; setStatus("지식 데이터베이스를 확인하고 모델을 준비합니다...");
+  await loadKnowledge();
+  try {
+    engine=await CreateMLCEngine(MODEL_ID,{initProgressCallback:report=>{
+      progressBar.style.width=Math.round((report.progress||0)*100)+"%";
+      setStatus(report.text||"모델 다운로드 및 로딩 중...");
+    }});
+    progressBar.style.width="100%"; setStatus("AI 모델 준비 완료!");
+    loadBtn.textContent="AI 모델 로딩 완료";
+    generateBtn.disabled=false; rewriteBtn.disabled=false; rhymeBtn.disabled=false;
+  } catch(e) {
+    console.error(e); engine=null; loadBtn.disabled=false;
+    setStatus("모델 로딩 실패: "+(e.message||"기기 성능 또는 브라우저를 확인해 주세요."));
   }
 }
-
-loadBtn.addEventListener("click", loadAI);
-generateBtn.addEventListener("click", generateVerse);
-
-retryBtn.addEventListener("click", async () => {
-  if (!lastPrompt || !engine || isGenerating) return;
-  await runGeneration(lastPrompt);
-});
-
-copyBtn.addEventListener("click", async () => {
-  const text = result.textContent.trim();
-
-  if (!text || text === "생성된 가사가 여기에 표시됩니다.") {
-    alert("복사할 가사가 없습니다.");
-    return;
-  }
-
+function saveHistory(text,settings) {
   try {
-    await navigator.clipboard.writeText(text);
-    copyBtn.textContent = "복사 완료!";
-    setTimeout(() => {
-      copyBtn.textContent = "가사 복사";
-    }, 1500);
-  } catch (error) {
-    alert("복사에 실패했습니다. 가사를 직접 선택해 복사해 주세요.");
-  }
+    const items=JSON.parse(localStorage.getItem("freestyle_history")||"[]");
+    items.unshift({text,settings,date:new Date().toLocaleString("ko-KR")});
+    localStorage.setItem("freestyle_history",JSON.stringify(items.slice(0,15)));
+    refreshHistory();
+  } catch(e) { console.warn("기록 저장 실패",e); }
+}
+function refreshHistory() {
+  const select=$("historySelect");
+  let items=[];
+  try { items=JSON.parse(localStorage.getItem("freestyle_history")||"[]"); } catch(e) {}
+  select.innerHTML="";
+  if(!items.length) { select.add(new Option("저장된 가사 없음","")); return; }
+  select.add(new Option("가사를 선택하세요",""));
+  items.forEach((x,i)=>select.add(new Option(`${i+1}. ${x.date} · ${(x.settings?.keywords||"제시어 없음").slice(0,25)}`,String(i))));
+}
+loadBtn.addEventListener("click",loadAI);
+generateBtn.addEventListener("click",generateVerse);
+retryBtn.addEventListener("click",()=>{ if(lastSettings) { $("keywords").value=lastSettings.keywords; $("topic").value=lastSettings.topic; generateVerse(); }});
+$("copyBtn").addEventListener("click",async()=>{
+  const text=result.textContent.trim();
+  if(!text||text==="생성된 가사가 여기에 표시됩니다.") { alert("복사할 가사가 없습니다."); return; }
+  try { await navigator.clipboard.writeText(text); $("copyBtn").textContent="복사 완료!"; setTimeout(()=>$("copyBtn").textContent="가사 복사",1400); }
+  catch(e) { alert("복사에 실패했습니다. 가사를 직접 선택해 복사해 주세요."); }
 });
+rewriteBtn.addEventListener("click",()=>runLab("rewrite"));
+rhymeBtn.addEventListener("click",()=>runLab("rhyme"));
+$("loadHistoryBtn").addEventListener("click",()=>{
+  const index=$("historySelect").value;
+  if(index==="") return;
+  try {
+    const item=JSON.parse(localStorage.getItem("freestyle_history")||"[]")[Number(index)];
+    if(item) { result.textContent=item.text; if(item.settings) lastSettings=item.settings; generateStatus.textContent="저장된 가사를 불러왔습니다."; }
+  } catch(e) { alert("기록을 불러오지 못했습니다."); }
+});
+$("clearHistoryBtn").addEventListener("click",()=>{
+  if(confirm("저장된 가사 기록을 모두 삭제할까요?")) { localStorage.removeItem("freestyle_history"); refreshHistory(); }
+});
+refreshHistory();
 </script>
 </body>
 </html>
+'''
+path = Path("/mnt/data/FREESTYLE_AI_improved_index.html")
+path.write_text(html, encoding="utf-8")
+print(f"완성: {path} ({len(html.splitlines())}줄)")
