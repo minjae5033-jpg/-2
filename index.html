@@ -1,647 +1,1251 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FREESTYLE AI</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>K-HIPHOP VERSE STUDIO // PRO LYRIC ENGINE</title>
+  <style>
+    :root {
+      --bg: #08090b;
+      --panel: rgba(11, 12, 16, 0.84);
+      --panel-2: rgba(18, 20, 26, 0.9);
+      --border: #323642;
+      --border-strong: #5a6072;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #e5a93c;
+      --accent-hover: #f2b94e;
+      --accent-text: #090a0d;
+      --ok: #22c55e;
+      --warn: #e5a93c;
+      --err: #ef4444;
+      --mono: "JetBrains Mono", "Fira Code", Consolas, monospace;
+    }
 
-<style>
-* {
-  box-sizing: border-box;
-}
+    * {
+      box-sizing: border-box;
+      border-radius: 0 !important;
+    }
 
-body {
-  margin: 0;
-  padding: 30px 16px;
-  background: #090909;
-  color: white;
-  font-family: Arial, sans-serif;
-}
+    body {
+      margin: 0;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
 
-.container {
-  max-width: 760px;
-  margin: auto;
-}
+    /* 흑백 스눕독 흡연 배경 레이어 (IMG_0072.jpeg 자동 흑백·고대비 변환) */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-color: #09090b;
+      background-image: var(
+        --bg-image,
+        url("./IMG_0072.jpeg"),
+        url("./snoop-bg.jpg")
+      );
+      background-size: cover;
+      background-position: center 22%;
+      background-repeat: no-repeat;
+      filter: grayscale(100%) contrast(130%) brightness(38%);
+      transform: scale(1.02);
+    }
 
-header {
-  text-align: center;
-  margin: 35px 0;
-}
+    /* 비네팅 & 스튜디오 오버레이 */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 75% 25%, rgba(0, 0, 0, 0.15) 0%, rgba(5, 6, 8, 0.82) 85%),
+        linear-gradient(to bottom, rgba(8, 9, 11, 0.45), rgba(8, 9, 11, 0.88));
+      pointer-events: none;
+    }
 
-h1 {
-  font-size: 42px;
-  letter-spacing: 3px;
-  margin-bottom: 8px;
-}
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 26px 18px 64px;
+    }
 
-.subtitle {
-  color: #999;
-  font-size: 14px;
-}
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding: 18px 20px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      backdrop-filter: blur(6px);
+    }
 
-.panel {
-  background: #171717;
-  border: 1px solid #333;
-  border-radius: 14px;
-  padding: 24px;
-  margin-bottom: 18px;
-}
+    .brand .kicker {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
 
-label {
-  display: block;
-  margin: 17px 0 8px;
-  font-size: 14px;
-  font-weight: bold;
-}
+    .brand h1 {
+      margin: 0;
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
 
-input, select, textarea {
-  width: 100%;
-  background: #252525;
-  color: white;
-  border: 1px solid #444;
-  border-radius: 8px;
-  padding: 13px;
-  font-size: 15px;
-  outline: none;
-}
+    .brand p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
 
-input:focus, select:focus, textarea:focus {
-  border-color: #b4ff39;
-}
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
 
-textarea {
-  resize: vertical;
-  min-height: 75px;
-}
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      text-transform: uppercase;
+    }
 
-button {
-  width: 100%;
-  padding: 15px;
-  border: none;
-  border-radius: 9px;
-  background: #b4ff39;
-  color: black;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-  margin-top: 16px;
-}
+    .badge .dot {
+      width: 7px;
+      height: 7px;
+      background: var(--warn);
+    }
 
-button:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
+    .badge.ok .dot { background: var(--ok); }
+    .badge.err .dot { background: var(--err); }
 
-.secondary {
-  background: #333;
-  color: white;
-}
+    .tabs {
+      display: flex;
+      gap: 0;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
 
-.status {
-  color: #b4ff39;
-  font-size: 13px;
-  margin-top: 14px;
-  line-height: 1.6;
-  min-height: 20px;
-}
+    .tab-btn {
+      padding: 11px 20px;
+      border: 1px solid var(--border);
+      border-bottom: none;
+      margin-right: -1px;
+      background: rgba(12, 13, 17, 0.78);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
 
-.progress {
-  height: 5px;
-  background: #333;
-  border-radius: 5px;
-  overflow: hidden;
-  margin-top: 12px;
-}
+    .tab-btn:hover {
+      color: var(--text);
+      background: rgba(24, 27, 35, 0.9);
+    }
 
-.progress div {
-  height: 100%;
-  width: 0%;
-  background: #b4ff39;
-  transition: width 0.3s;
-}
+    .tab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
 
-.result {
-  min-height: 200px;
-  white-space: pre-wrap;
-  line-height: 2;
-  font-size: 16px;
-  color: #eee;
-  word-break: keep-all;
-}
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
 
-.small {
-  color: #888;
-  font-size: 12px;
-  line-height: 1.7;
-}
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 18px;
+    }
 
-.footer {
-  text-align: center;
-  color: #555;
-  font-size: 12px;
-  margin-top: 35px;
-}
+    @media (max-width: 900px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
 
-</style>
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 22px;
+      backdrop-filter: blur(6px);
+    }
+
+    .card h2 {
+      margin: 0 0 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .small {
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+
+    .field { margin-bottom: 14px; }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 560px) {
+      .field-row { grid-template-columns: 1fr; }
+    }
+
+    label {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: #d1d5db;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="number"],
+    input[type="url"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      font-size: 0.91rem;
+      font-family: inherit;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      background: rgba(24, 27, 36, 0.96);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 82px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      align-items: center;
+    }
+
+    button {
+      cursor: pointer;
+      font-family: var(--mono);
+      letter-spacing: 0.03em;
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      border: 1px solid var(--accent);
+      padding: 11px 18px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    button.primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    button.primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    button.secondary {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      padding: 9px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    button.secondary:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .progress-box, .error-box {
+      display: none;
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      font-family: var(--mono);
+      font-size: 0.83rem;
+      white-space: pre-wrap;
+    }
+
+    .progress-box {
+      background: rgba(229, 169, 60, 0.12);
+      border: 1px solid var(--accent);
+      color: #fde68a;
+    }
+
+    .error-box {
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid var(--err);
+      color: #fecaca;
+    }
+
+    .progress-box.show, .error-box.show { display: block; }
+
+    .verse-output {
+      min-height: 300px;
+      padding: 20px;
+      background: rgba(7, 8, 11, 0.9);
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--accent);
+      white-space: pre-wrap;
+      font-size: 1.02rem;
+      line-height: 1.9;
+    }
+
+    .verse-output.empty {
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-left-color: var(--border);
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 10px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+    }
+
+    details {
+      margin-top: 12px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      padding: 10px 14px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 0.81rem;
+      font-weight: 700;
+      color: #d1d5db;
+    }
+
+    .detail-body {
+      margin-top: 10px;
+      font-size: 0.83rem;
+      color: var(--muted);
+      white-space: pre-wrap;
+      max-height: 240px;
+      overflow-y: auto;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 10px 0 14px;
+      font-size: 0.86rem;
+      color: #d1d5db;
+      cursor: pointer;
+      text-transform: none;
+      font-family: inherit;
+    }
+
+    .checkbox-row input { width: auto; accent-color: var(--accent); }
+  </style>
 </head>
-
 <body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="kicker">PRO LYRIC ENGINE // MONOCHROME EDITION</div>
+        <h1>K-HIPHOP VERSE STUDIO</h1>
+        <p>제시어와 서사 맥락을 설계해 한국어 랩 벌스를 작성합니다.</p>
+      </div>
+      <div class="header-actions">
+        <span id="kbBadge" class="badge"><span class="dot"></span>PRINCIPLES: LOADING</span>
+        <span id="engineBadge" class="badge"><span class="dot"></span>ENGINE: NOT SET</span>
+      </div>
+    </header>
 
-<div class="container">
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-tab="studio">01 // VERSE STUDIO</button>
+      <button type="button" class="tab-btn" data-tab="settings">02 // ENGINE &amp; THEME SETUP</button>
+    </div>
 
-<header>
-  <h1>FREESTYLE AI</h1>
-  <div class="subtitle">
-    YOUR WORDS. YOUR FLOW. YOUR FREESTYLE.
+    <!-- TAB 1: VERSE STUDIO -->
+    <section id="tab-studio" class="tab-panel active">
+      <div class="grid-2">
+        <div class="card">
+          <h2>INPUT PARAMETERS // 작성 조건</h2>
+          <p class="small">제시어와 상황 설명을 입력한 뒤 [GENERATE VERSE]를 실행하세요.</p>
+
+          <div class="field">
+            <label for="keywords">KEYWORDS // 제시어 (쉼표 구분)</label>
+            <input id="keywords" type="text" value="새벽, 막차, 이어폰, 녹슨 마이크" placeholder="예: 새벽, 막차, 편의점, 이어폰" />
+          </div>
+
+          <div class="field">
+            <label for="topic">CONTEXT &amp; NARRATIVE // 주제 및 상황 맥락</label>
+            <textarea id="topic" placeholder="예: 작업실에서 밤새 녹음하고 첫차 기다리며 느끼는 불안과 확신"></textarea>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="genre">SUB-GENRE // 국힙 서브장르</label>
+              <select id="genre">
+                <option value="붐뱁 (Boom Bap)">붐뱁 (Boom Bap)</option>
+                <option value="트랩 (Trap)">트랩 (Trap)</option>
+                <option value="싱잉랩 / 이모힙합">싱잉랩 / 이모힙합</option>
+                <option value="재즈힙합 / 로파이">재즈힙합 / 로파이</option>
+                <option value="드릴 / 하드코어">드릴 / 하드코어</option>
+                <option value="스토리텔링 / 올드스쿨">스토리텔링 / 올드스쿨</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="mood">MOOD // 분위기</label>
+              <select id="mood">
+                <option value="덤덤하고 사실적인">덤덤하고 사실적인</option>
+                <option value="거칠고 공격적인">거칠고 공격적인</option>
+                <option value="쓸쓸하고 내면적인">쓸쓸하고 내면적인</option>
+                <option value="자신감 있고 여유로운">자신감 있고 여유로운</option>
+                <option value="위트 있고 냉소적인">위트 있고 냉소적인</option>
+                <option value="희망적이고 벅찬">희망적이고 벅찬</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="story">STRUCTURE // 전개 방식</label>
+              <select id="story">
+                <option value="장면 묘사 -> 내면 독백 -> 반전 회수">장면 묘사 → 내면 독백 → 반전 회수</option>
+                <option value="과거 회상 -> 현재 갈등 -> 미래 다짐">과거 회상 → 현재 갈등 → 미래 다짐</option>
+                <option value="낮은 텐션 도입 -> 중반 가속 -> 펀치라인 마무리">낮은 텐션 도입 → 중반 가속 → 펀치라인 마무리</option>
+                <option value="일상 사물 은유 -> 확장 -> 한 줄 정리">일상 사물 은유 → 확장 → 한 줄 정리</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="rhyme">RHYME DENSITY // 라임 밀도</label>
+              <select id="rhyme">
+                <option value="자연스러운 중밀도 (모음 라임 중심, 의미 우선)">자연스러운 중밀도 (의미 우선)</option>
+                <option value="고밀도 다음절 라임 (내부 라임 포함)">고밀도 다음절 라임</option>
+                <option value="저밀도 스토리텔링 (구어체 리듬 강조)">저밀도 스토리텔링</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="length">BARS // 벌스 길이 (마디 수)</label>
+              <select id="length">
+                <option value="8">8 BARS (8마디)</option>
+                <option value="12">12 BARS (12마디)</option>
+                <option value="16" selected>16 BARS (표준 1벌스)</option>
+                <option value="24">24 BARS (24마디)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="avoid">EXCLUDE // 피할 표현·클리셰</label>
+              <input id="avoid" type="text" placeholder="예: 왕좌, 정상, 플렉스, 억지 영어" />
+            </div>
+          </div>
+
+          <label class="checkbox-row">
+            <input id="threeStepMode" type="checkbox" checked />
+            3단계 정밀 프로덕션 모드 (서사 설계 → 초안 → 한국어·라임 퇴고)
+          </label>
+
+          <div class="btn-row">
+            <button type="button" id="generateBtn" class="primary">GENERATE VERSE // 벌스 생성</button>
+            <button type="button" id="stopBtn" class="secondary" disabled>ABORT // 중단</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>
+            <span>OUTPUT MONITOR // 생성 결과</span>
+            <div style="display:flex; gap:6px;">
+              <button type="button" id="copyBtn" class="secondary" style="padding:5px 10px; font-size:0.76rem;">COPY</button>
+              <button type="button" id="clearBtn" class="secondary" style="padding:5px 10px; font-size:0.76rem;">RESET</button>
+            </div>
+          </h2>
+
+          <div id="progressBox" class="progress-box"></div>
+          <div id="errorBox" class="error-box"></div>
+
+          <div id="verseOutput" class="verse-output empty">제시어와 맥락을 입력하고 [GENERATE VERSE]를 누르세요.
+(처음 사용 시 상단 '02 // ENGINE & THEME SETUP' 탭에서 AI API 키 또는 WebLLM을 선택해 주세요.)</div>
+
+          <div id="verseMeta" class="meta-bar"></div>
+
+          <details>
+            <summary>[01] NARRATIVE BLUEPRINT // 서사·맥락 설계 보기</summary>
+            <div id="planView" class="detail-body">아직 생성된 설계가 없습니다.</div>
+          </details>
+
+          <details>
+            <summary>[02] APPLIED PRINCIPLES // 반영된 작사 원칙 보기</summary>
+            <div id="knowledgeView" class="detail-body">아직 검색된 데이터가 없습니다.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: AI ENGINE & BACKGROUND SETTINGS -->
+    <section id="tab-settings" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>AI ENGINE SETUP // 모델 연결 설정</h2>
+          <p class="small">사용할 AI 엔진을 선택하고 [SAVE CONFIG]를 누르세요.</p>
+
+          <div class="field">
+            <label for="provider">PROVIDER // AI 엔진 선택</label>
+            <select id="provider">
+              <option value="gemini">Google Gemini API (추천 · 한국어 우수)</option>
+              <option value="openai">OpenAI 호환 API (OpenAI / Groq / OpenRouter / 로컬 Ollama)</option>
+              <option value="webllm">WebLLM 브라우저 내장 AI (API 키 불필요 · PC WebGPU)</option>
+            </select>
+          </div>
+
+          <div id="geminiFields">
+            <div class="field">
+              <label for="geminiKey">GEMINI API KEY</label>
+              <input id="geminiKey" type="password" placeholder="AIza..." />
+            </div>
+            <div class="field">
+              <label for="geminiModel">MODEL ID</label>
+              <input id="geminiModel" type="text" value="gemini-4-hydrogen" />
+            </div>
+          </div>
+
+          <div id="openaiFields" style="display:none;">
+            <div class="field">
+              <label for="openaiBaseUrl">ENDPOINT URL</label>
+              <input id="openaiBaseUrl" type="url" value="https://api.openai.com/v1/chat/completions" />
+            </div>
+            <div class="field">
+              <label for="openaiKey">API KEY</label>
+              <input id="openaiKey" type="password" placeholder="sk-..." />
+            </div>
+            <div class="field">
+              <label for="openaiModel">MODEL ID</label>
+              <input id="openaiModel" type="text" value="gpt-4o-mini" />
+            </div>
+          </div>
+
+          <div id="webllmFields" style="display:none;">
+            <div class="field">
+              <label for="webllmModel">EMBEDDED MODEL</label>
+              <select id="webllmModel">
+                <option value="Qwen2.5-3B-Instruct-q4f16_1-MLC">Qwen2.5 3B Instruct (권장)</option>
+                <option value="Qwen2.5-1.5B-Instruct-q4f16_1-MLC">Qwen2.5 1.5B Instruct (경량)</option>
+              </select>
+            </div>
+            <p class="small">최초 1회 모델 다운로드가 진행됩니다. 데스크톱 Chrome/Edge 환경을 권장합니다.</p>
+          </div>
+
+          <div class="field">
+            <label for="temperature">TEMPERATURE // 창의성 (0.2 ~ 1.2)</label>
+            <input id="temperature" type="number" min="0.2" max="1.2" step="0.05" value="0.8" />
+          </div>
+
+          <div class="btn-row">
+            <button type="button" id="saveEngineBtn" class="primary">SAVE CONFIG // 설정 저장</button>
+          </div>
+          <div id="engineSaveMsg" class="small" style="margin-top:8px; color:#86efac;"></div>
+        </div>
+
+        <div class="card">
+          <h2>BACKGROUND &amp; KNOWLEDGE // 배경 이미지 및 DB</h2>
+          <p class="small">
+            기본 배경은 같은 폴더의 <code>IMG_0072.jpeg</code>를 자동으로 흑백 변환해 표시합니다.
+            다른 사진으로 바꾸려면 아래에 이미지 URL을 입력하거나 로컬 파일을 선택하세요.
+          </p>
+
+          <div class="field">
+            <label for="bgUrlInput">CUSTOM BACKGROUND URL // 배경 이미지 주소</label>
+            <input id="bgUrlInput" type="url" placeholder="https://... (비워두면 ./IMG_0072.jpeg 기본 사용)" />
+          </div>
+
+          <div class="btn-row" style="margin-bottom:18px;">
+            <button type="button" id="applyBgBtn" class="primary">APPLY BG // 배경 적용</button>
+            <label class="secondary" style="display:inline-flex; align-items:center; cursor:pointer; margin:0;">
+              LOCAL PHOTO // 내 사진 선택
+              <input id="bgFileUpload" type="file" accept="image/*" style="display:none;" />
+            </label>
+            <button type="button" id="resetBgBtn" class="secondary">DEFAULT</button>
+          </div>
+
+          <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
+
+          <label>KNOWLEDGE.JSON // 작사 원칙 DB</label>
+          <div class="btn-row">
+            <label class="secondary" style="display:inline-flex; align-items:center; cursor:pointer; margin:0;">
+              LOAD KNOWLEDGE.JSON
+              <input id="kbManualUpload" type="file" accept=".json" style="display:none;" />
+            </label>
+            <button type="button" id="reloadKbBtn" class="secondary">RELOAD</button>
+          </div>
+          <div id="kbDetailStatus" class="small" style="margin-top:10px;"></div>
+        </div>
+      </div>
+    </section>
   </div>
-</header>
 
-<section class="panel">
+  <script>
+    const $ = (id) => document.getElementById(id);
 
-  <h2>01. AI ENGINE</h2>
+    function safeOn(id, event, handler) {
+      const el = $(id);
+      if (el) el.addEventListener(event, handler);
+    }
 
-  <p class="small">
-    한국어 힙합 작사를 위한 로컬 AI 엔진
-  </p>
+    const safeStorage = {
+      get(key) {
+        try { return localStorage.getItem(key); } catch (_) { return null; }
+      },
+      set(key, val) {
+        try { localStorage.setItem(key, val); } catch (_) {}
+      },
+      remove(key) {
+        try { localStorage.removeItem(key); } catch (_) {}
+      }
+    };
 
-  <button id="loadBtn">
-    AI 모델 불러오기
-  </button>
-
-  <div class="progress">
-    <div id="progressBar"></div>
-  </div>
-
-  <div id="status" class="status">
-    AI 모델이 아직 로딩되지 않았습니다.
-  </div>
-
-  <p class="small">
-    처음 실행할 때 모델을 다운로드합니다.
-    기기 성능과 인터넷 환경에 따라 시간이 걸릴 수 있습니다.
-  </p>
-
-</section>
-
-<section class="panel">
-
-  <h2>02. GENERATOR</h2>
-
-  <label for="keywords">제시어</label>
-  <input
-    id="keywords"
-    placeholder="예: 화성, 우주, 중력, 고독"
-  >
-
-  <label for="topic">곡의 주제 및 맥락</label>
-  <input
-    id="topic"
-    placeholder="예: 화성을 새로운 시작과 도전의 상징으로 표현"
-  >
-
-  <label for="genre">랩 스타일</label>
-  <select id="genre">
-    <option value="붐뱁">붐뱁 (Boom Bap)</option>
-    <option value="트랩">트랩 (Trap)</option>
-    <option value="드릴">드릴 (Drill)</option>
-    <option value="재즈 힙합">재즈 힙합</option>
-    <option value="실험적인 힙합">실험적인 힙합</option>
-    <option value="멜로딕 랩">멜로딕 랩</option>
-  </select>
-
-  <label for="mood">분위기</label>
-  <select id="mood">
-    <option value="자신감 있고 공격적인">자신감</option>
-    <option value="차분하고 사색적인">사색적</option>
-    <option value="어둡고 묵직한">어두운 분위기</option>
-    <option value="유쾌하고 재치 있는">유쾌함</option>
-    <option value="몽환적이고 실험적인">몽환적</option>
-    <option value="감정적이고 진솔한">감성적</option>
-  </select>
-
-  <label for="length">벌스 길이</label>
-  <select id="length">
-    <option value="4">4마디</option>
-    <option value="8" selected>8마디</option>
-    <option value="12">12마디</option>
-    <option value="16">16마디</option>
-  </select>
-
-  <label for="rhyme">라임 밀도</label>
-  <select id="rhyme">
-    <option value="자연스럽고 적당한">자연스럽게</option>
-    <option value="높은">높게</option>
-    <option value="매우 높은">매우 높게</option>
-  </select>
-
-  <button id="generateBtn" disabled>
-    FREESTYLE GENERATE
-  </button>
-
-  <div id="generateStatus" class="status"></div>
-
-</section>
-
-<section class="panel">
-
-  <h2>03. YOUR FREESTYLE</h2>
-
-  <div id="result" class="result">
-    생성된 가사가 여기에 표시됩니다.
-  </div>
-
-  <button id="copyBtn" class="secondary">
-    가사 복사
-  </button>
-
-  <button id="retryBtn" class="secondary">
-    다시 생성하기
-  </button>
-
-</section>
-
-<div class="footer">
-  FREESTYLE AI · ORIGINAL KOREAN HIP-HOP GENERATOR
-</div>
-
-</div>
-
-<script type="module">
-
-import { CreateMLCEngine } from
-"https://esm.run/@mlc-ai/web-llm";
-
-const MODEL_ID =
-"Qwen2.5-1.5B-Instruct-q4f16_1-MLC";
-
-let engine = null;
-let lastPrompt = null;
-let isGenerating = false;
-
-const loadBtn = document.getElementById("loadBtn");
-const generateBtn = document.getElementById("generateBtn");
-const retryBtn = document.getElementById("retryBtn");
-const copyBtn = document.getElementById("copyBtn");
-
-const status = document.getElementById("status");
-const generateStatus = document.getElementById("generateStatus");
-const result = document.getElementById("result");
-const progressBar = document.getElementById("progressBar");
-
-function setStatus(message) {
-  status.textContent = message;
-}
-
-function hangulRatio(text) {
-  const letters = text.match(/[가-힣ㄱ-ㅎㅏ-ㅣA-Za-z]/g) || [];
-  const korean = text.match(/[가-힣]/g) || [];
-
-  if (letters.length === 0) return 0;
-
-  return korean.length / letters.length;
-}
-
-function cleanOutput(text) {
-  return text
-    .replace(/```[\s\S]*?```/g, "")
-    .replace(/^#+\s*/gm, "")
-    .replace(/^\s*(가사|벌스|verse)\s*[:：]?\s*/gim, "")
-    .trim();
-}
-
-async function loadAI() {
-
-  if (engine) return;
-
-  if (!navigator.gpu) {
-    setStatus(
-      "이 브라우저 또는 기기에서 WebGPU를 사용할 수 없습니다. WebGPU 지원 여부를 확인해 주세요."
-    );
-    return;
-  }
-
-  loadBtn.disabled = true;
-  setStatus("AI 엔진을 준비하고 있습니다...");
-
-  try {
-
-    engine = await CreateMLCEngine(
-      MODEL_ID,
+    const FALLBACK_KNOWLEDGE = [
       {
-        initProgressCallback: (report) => {
+        id: "fb-1", category: "context", title: "화자와 장면 고정",
+        tags: ["맥락", "화자", "장면", "서사"],
+        knowledge: "모든 벌스는 화자가 누구이며 어느 시간과 공간에 서 있는지 먼저 고정해야 흔들리지 않는다.",
+        application: "1~2마디에서 시간·장소·감각 단서를 제시하고 끝까지 같은 시점으로 전개한다."
+      },
+      {
+        id: "fb-2", category: "structure", title: "4마디 단위 전개와 수미상관 회수",
+        tags: ["구조", "16마디", "회수", "기승전결"],
+        knowledge: "한국어 랩은 4마디마다 호흡과 시점이 전환될 때 가장 탄탄하게 들린다.",
+        application: "도입에 등장한 사물이나 장면을 마지막 2마디에서 달라진 의미로 회수한다."
+      },
+      {
+        id: "fb-3", category: "writing", title: "구어체 어순과 조사 정확성",
+        tags: ["한국어", "문장", "구어체", "자연스러움"],
+        knowledge: "라임을 맞추려 조사를 망가뜨리거나 번역투 문장을 쓰면 몰입이 즉시 깨진다.",
+        application: "소리 내어 읽었을 때 한국인이 실제로 말할 법한 어순과 어미를 유지한다."
+      },
+      {
+        id: "fb-4", category: "imagery", title: "추상 감정 대신 구체적 생활 사물",
+        tags: ["이미지", "묘사", "장면", "구체화"],
+        knowledge: "추상어보다 편의점 형광등, 식은 커피 같은 사물이 감정을 강하게 전한다.",
+        application: "감정 형용사를 줄이고 행동과 물리적 디테일로 상태를 보여준다."
+      },
+      {
+        id: "fb-5", category: "rhyme", title: "한국어 모음 중심 다음절 라임",
+        tags: ["라임", "모음", "다음절", "리듬"],
+        knowledge: "한국어 힙합은 끝 글자 일치보다 2~4음절의 모음 배열 유사성이 훨씬 세련된 타격감을 준다.",
+        application: "의미를 해치지 않는 선에서 핵심 구절의 모음 패턴을 맞춘다."
+      }
+    ];
 
-          const percentage = Math.round(
-            (report.progress || 0) * 100
-          );
+    const ENGINE_STORAGE_KEY = "khiphop_studio_engine_v4";
+    const BG_STORAGE_KEY = "khiphop_studio_bg_v1";
 
-          progressBar.style.width =
-            percentage + "%";
+    let knowledgeEntries = [...FALLBACK_KNOWLEDGE];
+    let knowledgeLoaded = true;
+    let abortController = null;
+    let webllmEngine = null;
+    let loadedWebllmModel = null;
 
-          setStatus(
-            report.text || "모델 다운로드 및 로딩 중..."
-          );
+    // =========================================================
+    // 1. 배경 이미지 적용 (흑백 필터는 CSS body::before에서 자동 처리)
+    // =========================================================
+    function applyCustomBackground(src) {
+      const clean = String(src || "").trim();
+      if (!clean) {
+        document.documentElement.style.removeProperty("--bg-image");
+        return;
+      }
+      const safeCssUrl = clean.replace(/"/g, '\\"');
+      document.documentElement.style.setProperty("--bg-image", `url("${safeCssUrl}")`);
+    }
 
+    // =========================================================
+    // 2. 한국어 토큰화 및 지식 검색
+    // =========================================================
+    function stripKoreanParticle(word) {
+      if (word.length < 3) return word;
+      return word.replace(/(에서|으로|부터|까지|처럼|하고|보다|한테|에게|이나|라도|은|는|이|가|을|를|의|에|로|와|과|도|만)$/, "");
+    }
+
+    function tokenize(text) {
+      const rawTokens = String(text || "")
+        .toLowerCase()
+        .replace(/[^\p{L}\p{N}\s]/gu, " ")
+        .split(/\s+/)
+        .map(x => x.trim())
+        .filter(x => x.length >= 2 || /^[가-힣]$/.test(x));
+
+      const expanded = new Set();
+      for (const token of rawTokens) {
+        expanded.add(token);
+        const stem = stripKoreanParticle(token);
+        if (stem && (stem.length >= 2 || /^[가-힣]$/.test(stem))) {
+          expanded.add(stem);
         }
       }
-    );
+      return [...expanded];
+    }
 
-    progressBar.style.width = "100%";
+    function countKoreanSyllables(line) {
+      const matches = String(line || "").match(/[가-힣A-Za-z0-9]/g);
+      return matches ? matches.length : 0;
+    }
 
-    setStatus("AI 모델 준비 완료!");
+    function retrieveKnowledge(keywords, topic, genre, mood) {
+      if (!knowledgeLoaded || !knowledgeEntries.length) return [];
 
-    generateBtn.disabled = false;
-    loadBtn.textContent = "AI 모델 로딩 완료";
+      const inputWords = [...new Set([
+        ...tokenize(keywords),
+        ...tokenize(topic),
+        ...tokenize(genre),
+        ...tokenize(mood)
+      ])];
 
-  } catch (error) {
+      const baseWeight = {
+        context: 3.2, structure: 3.0, writing: 2.8,
+        imagery: 2.4, rhyme: 2.2, flow: 2.0,
+        subgenre: 2.0, emotion: 1.8, originality: 1.6, punchline: 1.5
+      };
 
-    console.error(error);
+      const scored = knowledgeEntries.map(entry => {
+        const tags = Array.isArray(entry.tags) ? entry.tags : [];
+        const title = String(entry.title || "").toLowerCase();
+        const category = String(entry.category || "writing").trim().toLowerCase();
+        const tagText = tags.join(" ").toLowerCase();
+        const knowledge = String(entry.knowledge || "").toLowerCase();
+        const application = String(entry.application || "").toLowerCase();
+        let score = 0;
 
-    engine = null;
-    loadBtn.disabled = false;
+        for (const word of inputWords) {
+          if (tags.some(tag => String(tag).trim().toLowerCase() === word)) score += 9;
+          else if (tagText.includes(word)) score += 5;
+          if (title.includes(word)) score += 4;
+          if (knowledge.includes(word)) score += 1.5;
+          if (application.includes(word)) score += 1;
+        }
 
-    setStatus(
-      "모델 로딩 실패: " +
-      (error.message || "기기 메모리 또는 WebGPU를 확인해 주세요.")
-    );
+        score += baseWeight[category] || 0;
+        return { entry, score, category };
+      }).sort((a, b) => b.score - a.score);
 
-  }
+      const selected = [];
+      const selectedCats = new Set();
+      const counts = {};
 
-}
-
-function buildPrompt() {
-
-  const keywords =
-    document.getElementById("keywords").value.trim();
-
-  const topic =
-    document.getElementById("topic").value.trim();
-
-  const genre =
-    document.getElementById("genre").value;
-
-  const mood =
-    document.getElementById("mood").value;
-
-  const length =
-    Number(document.getElementById("length").value);
-
-  const rhyme =
-    document.getElementById("rhyme").value;
-
-  if (!keywords) {
-    alert("제시어를 입력해 주세요.");
-    return null;
-  }
-
-  return {
-    length,
-    messages: [
-
-      {
-        role: "system",
-
-        content: `
-너는 한국어 힙합 작사에 특화된 전문 래퍼이자 작사가다.
-
-반드시 다음 규칙을 지켜라.
-
-[언어]
-- 모든 가사는 자연스러운 현대 한국어로 작성한다.
-- 영어는 필요한 경우에만 짧게 사용한다.
-- 중국어, 일본어, 러시아어 등 다른 언어를 절대 섞지 않는다.
-- 의미 없는 문자열, 무작위 음절, 깨진 문자를 출력하지 않는다.
-
-[작사]
-- 제시어를 억지로 나열하지 말고 문맥에 자연스럽게 활용한다.
-- 하나의 명확한 주제를 처음부터 끝까지 유지한다.
-- 단순한 문장 나열이 아닌 실제 랩 가사처럼 작성한다.
-- 각운과 내부 라임을 적절하게 활용한다.
-- 라임을 위해 문장의 의미를 희생하지 않는다.
-- 펀치라인과 언어유희를 자연스럽게 활용한다.
-- 각 행의 길이와 리듬을 다양하게 구성한다.
-- 뻔한 자기 자랑과 진부한 표현을 반복하지 않는다.
-
-[금지]
-- 기존 곡의 가사나 특정 래퍼의 표현을 복제하지 않는다.
-- 특정 실존 래퍼의 스타일을 그대로 모방하지 않는다.
-- 가사 외의 설명, 인사말, 분석을 출력하지 않는다.
-
-[출력]
-- 요청된 마디 수만큼 정확하게 작성한다.
-- 한 줄에 한 마디를 작성한다.
-- 번호, 제목, 해설을 붙이지 않는다.
-- 처음부터 끝까지 완성된 하나의 벌스를 작성한다.
-        `.trim()
-      },
-
-      {
-        role: "user",
-
-        content: `
-다음 조건으로 완성도 높은 오리지널 한국어 힙합 벌스를 작성해라.
-
-제시어: ${keywords}
-
-주제 및 맥락: ${topic || "제시어를 중심으로 자연스럽게 주제를 구성"}
-
-장르: ${genre}
-
-분위기: ${mood}
-
-길이: 정확히 ${length}마디
-
-라임 밀도: ${rhyme}
-
-가장 중요한 것은 자연스러운 한국어, 의미 있는 라임, 일관된 주제, 실제 랩으로 뱉었을 때의 리듬감이다.
-
-제시어를 억지로 반복하지 말고 가사 전체에 유기적으로 녹여라.
-
-가사만 출력해라.
-        `.trim()
+      for (const item of scored) {
+        if (selected.length >= 11) break;
+        const limit = item.score >= 7 ? 2 : 1;
+        if ((counts[item.category] || 0) >= limit) continue;
+        selected.push(item.entry);
+        selectedCats.add(item.category);
+        counts[item.category] = (counts[item.category] || 0) + 1;
       }
 
-    ]
-  };
+      const required = ["context", "structure", "writing", "imagery", "rhyme"];
+      for (const reqCat of required) {
+        if (selected.length >= 13) break;
+        if (!selectedCats.has(reqCat)) {
+          const fallback = scored.find(item => item.category === reqCat && !selected.includes(item.entry));
+          if (fallback) {
+            selected.push(fallback.entry);
+            selectedCats.add(reqCat);
+          }
+        }
+      }
+      return selected;
+    }
 
-}
+    function formatKnowledge(entries) {
+      if (!entries.length) return "중심 주제, 장면, 인과관계, 이미지, 자연스러운 한국어 모음 라임을 우선한다.";
+      return entries.map((e, i) =>
+        `${i + 1}. [${e.category || "writing"}] ${e.title || "작사 원칙"}\n원칙: ${e.knowledge || ""}\n적용: ${e.application || ""}`
+      ).join("\n\n");
+    }
 
-async function generateVerse() {
+    // =========================================================
+    // 3. 프롬프트 & 출력 정제
+    // =========================================================
+    function makeSystemPrompt(settings, knowledgeText) {
+      return `너는 한국어 힙합(국힙) 작사 전문 AI이자 엄격한 가사 편집자다.
+가장 중요한 목표는 '뜻이 분명하고, 한국적 장면이 선명하게 떠오르며, 처음부터 끝까지 하나의 이야기로 이어지는 독창적인 랩 벌스'를 만드는 것이다.
 
-  if (!engine) {
-    alert("먼저 AI 모델을 불러와 주세요.");
-    return;
-  }
+[절대 우선순위]
+1. 자연스럽고 정확한 한국어 구어체 문장
+2. 행과 행 사이의 논리적·정서적 인과 연결
+3. 구체적인 장면과 독창적인 관찰
+4. 실제 한국어 랩으로 뱉을 때의 리듬, 음절 수, 호흡
+5. 모음 중심 다음절 라임, 내부 라임, 펀치라인
 
-  if (isGenerating) return;
+[맥락 구성 규칙]
+- 제시어를 단순 나열하지 말고 하나의 중심 서사로 묶어라.
+- 화자가 누구인지, 어느 시간·장소에 있는지, 무엇을 겪는지 명확히 설정한다.
+- 각 행은 앞 행의 장면·행동·생각을 이어받아야 한다.
+- 추상적인 감정어만 나열하지 말고 구체적인 사물·소리·행동으로 감정을 보여준다.
+- 도입에서 제시한 사물이나 이미지를 후반부에서 달라진 의미로 회수한다.
+- 마지막 행은 앞 내용을 정리하거나 관점을 뒤집어 여운을 남겨라.
 
-  const prompt = buildPrompt();
+[이번 작업 설정]
+제시어: ${settings.keywords}
+주제 및 맥락: ${settings.topic || "제시어를 바탕으로 구체적이고 일관된 한국적 장면과 주제를 구성"}
+서브장르: ${settings.genre}
+분위기: ${settings.mood}
+전개 방식: ${settings.story}
+라임 밀도: ${settings.rhyme}
+피할 표현: ${settings.avoid || "특별히 없음"}
 
-  if (!prompt) return;
+[참고 작사 지식]
+${knowledgeText}
 
-  lastPrompt = prompt;
-  await runGeneration(prompt);
+[출력 규칙]
+요청된 단계에 맞는 내용만 출력한다. 최종 가사 단계에서는 가사만 출력한다. <think> 태그, 번호, 제목, [Verse 1], 해설, 마크다운 기호를 붙이지 않는다.`;
+    }
 
-}
+    function cleanOutput(raw) {
+      let text = String(raw || "");
+      text = text.replace(/<think>[\s\S]*?<\/think>/gi, "");
+      text = text.replace(/```[a-zA-Z]*\n?/g, "").replace(/```/g, "");
+      return text
+        .split(/\r?\n/)
+        .map(line => line
+          .replace(/^\s*\[[^\]]+\]\s*$/g, "")
+          .replace(/^\s*(\d+[\.\)\-:]\s*)/g, "")
+          .replace(/^\s*[-•*]\s+/g, "")
+          .replace(/\*\*/g, "")
+          .trim()
+        )
+        .filter(Boolean)
+        .join("\n");
+    }
 
-async function runGeneration(prompt) {
+    // =========================================================
+    // 4. AI 호출 어댑터
+    // =========================================================
+    function getEngineConfig() {
+      return {
+        provider: $("provider").value,
+        geminiKey: $("geminiKey").value.trim(),
+        geminiModel: $("geminiModel").value.trim() || "gemini-4-hydrogen",
+        openaiBaseUrl: $("openaiBaseUrl").value.trim() || "https://api.openai.com/v1/chat/completions",
+        openaiKey: $("openaiKey").value.trim(),
+        openaiModel: $("openaiModel").value.trim() || "gpt-4o-mini",
+        webllmModel: $("webllmModel").value,
+        temperature: Math.min(1.2, Math.max(0.2, parseFloat($("temperature").value) || 0.8))
+      };
+    }
 
-  isGenerating = true;
+    async function askModel(systemPrompt, userPrompt, signal) {
+      const cfg = getEngineConfig();
 
-  generateBtn.disabled = true;
-  retryBtn.disabled = true;
+      if (cfg.provider === "gemini") {
+        if (!cfg.geminiKey) {
+          switchTab("settings");
+          throw new Error("Gemini API Key가 입력되지 않았습니다. '02 // ENGINE & THEME SETUP'에서 API 키를 입력하거나 WebLLM을 선택해 주세요.");
+        }
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cfg.geminiModel)}:generateContent?key=${encodeURIComponent(cfg.geminiKey)}`;
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          signal,
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: systemPrompt }] },
+            contents: [{ role: "user", parts: [{ text: userPrompt }] }],
+            generationConfig: { temperature: cfg.temperature }
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(`Gemini API 오류 (${res.status}): ${data.error?.message || "요청 실패"}`);
+        const out = data.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("") || "";
+        if (!out.trim()) throw new Error("모델이 빈 응답을 반환했습니다.");
+        return out;
+      }
 
-  generateStatus.textContent =
-    "가사를 작성하고 있습니다...";
+      if (cfg.provider === "openai") {
+        const headers = { "Content-Type": "application/json" };
+        if (cfg.openaiKey) headers["Authorization"] = `Bearer ${cfg.openaiKey}`;
+        const res = await fetch(cfg.openaiBaseUrl, {
+          method: "POST",
+          headers,
+          signal,
+          body: JSON.stringify({
+            model: cfg.openaiModel,
+            temperature: cfg.temperature,
+            messages: [
+              { role: "system", content: systemPrompt },
+              { role: "user", content: userPrompt }
+            ]
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(`API 오류 (${res.status}): ${data.error?.message || JSON.stringify(data)}`);
+        const out = data.choices?.[0]?.message?.content || "";
+        if (!out.trim()) throw new Error("모델이 빈 응답을 반환했습니다.");
+        return out;
+      }
 
-  result.textContent = "";
+      if (cfg.provider === "webllm") {
+        if (!navigator.gpu) {
+          throw new Error("현재 브라우저는 WebGPU를 지원하지 않아 내장 AI를 실행할 수 없습니다. Gemini API를 사용하거나 데스크톱 Chrome/Edge를 이용해 주세요.");
+        }
+        if (!webllmEngine || loadedWebllmModel !== cfg.webllmModel) {
+          setProgress(`내장 AI 모델(${cfg.webllmModel}) 로딩 중...`);
+          const webllm = await import("https://esm.run/@mlc-ai/web-llm");
+          webllmEngine = await webllm.CreateMLCEngine(cfg.webllmModel, {
+            initProgressCallback: (report) => {
+              setProgress(`내장 AI 로딩: ${report.text || Math.round((report.progress || 0) * 100) + "%"}`);
+            }
+          });
+          loadedWebllmModel = cfg.webllmModel;
+        }
+        const reply = await webllmEngine.chat.completions.create({
+          temperature: cfg.temperature,
+          messages: [
+            { role: "system", content: systemPrompt },
+            { role: "user", content: userPrompt }
+          ]
+        });
+        return reply.choices?.[0]?.message?.content || "";
+      }
 
-  try {
+      throw new Error("알 수 없는 AI 엔진 설정입니다.");
+    }
 
-    let response = await engine.chat.completions.create({
+    // =========================================================
+    // 5. 벌스 생성 실행
+    // =========================================================
+    function setProgress(msg) {
+      const box = $("progressBox");
+      if (!box) return;
+      box.textContent = msg || "";
+      box.classList.toggle("show", Boolean(msg));
+    }
 
-      messages: prompt.messages,
+    function setError(msg) {
+      const box = $("errorBox");
+      if (!box) return;
+      box.textContent = msg || "";
+      box.classList.toggle("show", Boolean(msg));
+    }
 
-      temperature: 0.85,
+    async function generateVerse() {
+      setError("");
+      const keywords = $("keywords").value.trim();
+      if (!keywords) {
+        setError("제시어를 1개 이상 입력해 주세요.");
+        return;
+      }
 
-      top_p: 0.9,
+      const settings = {
+        keywords,
+        topic: $("topic").value.trim(),
+        genre: $("genre").value,
+        mood: $("mood").value,
+        story: $("story").value,
+        rhyme: $("rhyme").value,
+        avoid: $("avoid").value.trim(),
+        length: parseInt($("length").value, 10) || 16
+      };
 
-      frequency_penalty: 0.45,
+      const retrieved = retrieveKnowledge(settings.keywords, settings.topic, settings.genre, settings.mood);
+      const knowledgeText = formatKnowledge(retrieved);
+      $("knowledgeView").textContent = knowledgeText;
 
-      presence_penalty: 0.2,
+      const systemPrompt = makeSystemPrompt(settings, knowledgeText);
+      const useThreeStep = $("threeStepMode").checked;
 
-      max_tokens: prompt.length * 65
+      abortController = new AbortController();
+      $("generateBtn").disabled = true;
+      $("stopBtn").disabled = false;
 
+      try {
+        let finalLyrics = "";
+        if (useThreeStep) {
+          setProgress("[STEP 1/3] 화자·장면·서사 맥락 설계 중...");
+          const planPrompt =
+            `${settings.length}행 한국어 랩 벌스를 쓰기 전에 설계하라. ` +
+            `1) 화자의 구체적 상황과 장소 2) 제시어 연상 이미지 3) 인과관계·대조 ` +
+            `4) 4마디 단위 전개 5) 마지막에 회수할 중심 이미지 6) 핵심 모음 라임 축을 간결히 정리하라. 가사 문장은 쓰지 마라.`;
+
+          const planText = (await askModel(systemPrompt, planPrompt, abortController.signal))
+            .replace(/<think>[\s\S]*?<\/think>/gi, "").trim();
+          $("planView").textContent = planText;
+
+          setProgress("[STEP 2/3] 설계 기반 벌스 초안 작성 중...");
+          const draftPrompt =
+            `아래 설계를 바탕으로 정확히 ${settings.length}행의 한국어 랩 벌스를 작성하라. 행 번호 없이 줄바꿈으로 구분한다.\n` +
+            `[설계]\n${planText}\n\n` +
+            `조건: 자연스러운 구어체 문장, 앞뒤 행의 의미 연결, 구체적 장면 중심 전개, 마지막 행 회수, 모음 라임 활용. 가사만 출력한다.`;
+          const draft = cleanOutput(await askModel(systemPrompt, draftPrompt, abortController.signal));
+
+          setProgress("[STEP 3/3] 한국어 자연스러움·인과 연결·라임 퇴고 중...");
+          const revisePrompt =
+            `아래 랩 벌스 초안을 검수하고 개선하라.\n` +
+            `- 번역투·어색한 조사·모호한 문장 제거\n` +
+            `- 상투적 클리셰·억지 라임 제거\n` +
+            `- 행 간 인과·대조·시간 연결 강화\n` +
+            `정확히 ${settings.length}행을 목표로 번호나 해설 없이 가사만 출력한다.\n[초안]\n${draft}`;
+          finalLyrics = cleanOutput(await askModel(systemPrompt, revisePrompt, abortController.signal));
+        } else {
+          setProgress("[FAST MODE] 벌스 작성 중...");
+          $("planView").textContent = "빠른 생성 모드에서는 별도 설계 출력을 생략합니다.";
+          const quickPrompt =
+            `설정에 맞춰 정확히 ${settings.length}행의 한국어 랩 벌스를 작성하라. ` +
+            `행 번호, 제목, 해설 없이 가사만 줄바꿈으로 출력한다. 제시어를 하나의 장면과 이야기로 묶고 도입 이미지를 마지막 행에서 회수하라.`;
+          finalLyrics = cleanOutput(await askModel(systemPrompt, quickPrompt, abortController.signal));
+        }
+
+        const box = $("verseOutput");
+        if (!finalLyrics) {
+          box.className = "verse-output empty";
+          box.textContent = "출력된 가사가 비어 있습니다.";
+          $("verseMeta").textContent = "";
+        } else {
+          box.className = "verse-output";
+          box.textContent = finalLyrics;
+          const lines = finalLyrics.split("\n").filter(Boolean);
+          const avgSyl = Math.round(lines.reduce((a, l) => a + countKoreanSyllables(l), 0) / (lines.length || 1));
+          $("verseMeta").innerHTML =
+            `<span>TOTAL: <strong>${lines.length} BARS</strong></span>` +
+            `<span>// AVG: <strong>${avgSyl} SYLLABLES/BAR</strong></span>` +
+            `<span>// CHARS: ${finalLyrics.length}</span>`;
+        }
+      } catch (err) {
+        setError(err.name === "AbortError" ? "생성이 중단되었습니다." : (err.message || "생성 중 오류가 발생했습니다."));
+      } finally {
+        setProgress("");
+        $("generateBtn").disabled = false;
+        $("stopBtn").disabled = true;
+        abortController = null;
+      }
+    }
+
+    // =========================================================
+    // 6. 탭 전환 & UI 상태 관리
+    // =========================================================
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.tab === tabName);
+      });
+      document.querySelectorAll(".tab-panel").forEach(p => {
+        p.classList.toggle("active", p.id === "tab-" + tabName);
+      });
+    }
+
+    function toggleProviderFields() {
+      const p = $("provider").value;
+      $("geminiFields").style.display = p === "gemini" ? "block" : "none";
+      $("openaiFields").style.display = p === "openai" ? "block" : "none";
+      $("webllmFields").style.display = p === "webllm" ? "block" : "none";
+    }
+
+    function updateStatusBadges() {
+      const kbBadge = $("kbBadge");
+      if (kbBadge) {
+        kbBadge.className = "badge ok";
+        kbBadge.innerHTML = `<span class="dot"></span>PRINCIPLES: ${knowledgeEntries.length}`;
+      }
+
+      const cfg = getEngineConfig();
+      const engBadge = $("engineBadge");
+      if (engBadge) {
+        const ready =
+          (cfg.provider === "gemini" && Boolean(cfg.geminiKey)) ||
+          cfg.provider === "openai" ||
+          cfg.provider === "webllm";
+        engBadge.className = ready ? "badge ok" : "badge";
+        const labelMap = {
+          gemini: cfg.geminiKey ? `GEMINI // ${cfg.geminiModel}` : "GEMINI // KEY REQUIRED",
+          openai: `API // ${cfg.openaiModel}`,
+          webllm: "WEBLLM // LOCAL"
+        };
+        engBadge.innerHTML = `<span class="dot"></span>${labelMap[cfg.provider] || "ENGINE NOT SET"}`;
+      }
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
     });
 
-    let output = cleanOutput(
-      response.choices[0].message.content || ""
-    );
+    safeOn("provider", "change", () => {
+      toggleProviderFields();
+      updateStatusBadges();
+    });
 
-    if (!output) {
-      throw new Error("생성된 가사가 비어 있습니다.");
+    safeOn("saveEngineBtn", "click", () => {
+      safeStorage.set(ENGINE_STORAGE_KEY, JSON.stringify(getEngineConfig()));
+      updateStatusBadges();
+      const msg = $("engineSaveMsg");
+      if (msg) {
+        msg.textContent = "설정이 저장되었습니다. '01 // VERSE STUDIO'에서 바로 생성할 수 있습니다.";
+        setTimeout(() => { msg.textContent = ""; }, 3000);
+      }
+    });
+
+    safeOn("applyBgBtn", "click", () => {
+      const url = $("bgUrlInput").value.trim();
+      safeStorage.set(BG_STORAGE_KEY, url);
+      applyCustomBackground(url);
+    });
+
+    safeOn("bgFileUpload", "change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = String(reader.result || "");
+        applyCustomBackground(dataUrl);
+        safeStorage.set(BG_STORAGE_KEY, dataUrl);
+      };
+      reader.readAsDataURL(file);
+      e.target.value = "";
+    });
+
+    safeOn("resetBgBtn", "click", () => {
+      $("bgUrlInput").value = "";
+      safeStorage.remove(BG_STORAGE_KEY);
+      applyCustomBackground("");
+    });
+
+    safeOn("generateBtn", "click", generateVerse);
+    safeOn("stopBtn", "click", () => { if (abortController) abortController.abort(); });
+
+    safeOn("copyBtn", "click", async () => {
+      const box = $("verseOutput");
+      if (!box || box.classList.contains("empty")) return;
+      try {
+        await navigator.clipboard.writeText(box.textContent);
+        $("copyBtn").textContent = "COPIED";
+        setTimeout(() => { $("copyBtn").textContent = "COPY"; }, 1500);
+      } catch (_) {
+        setError("클립보드 복사가 차단된 환경입니다. 텍스트를 직접 드래그해 복사해 주세요.");
+      }
+    });
+
+    safeOn("clearBtn", "click", () => {
+      const box = $("verseOutput");
+      box.className = "verse-output empty";
+      box.textContent = "초기화되었습니다. 새로운 조건으로 벌스를 생성해 보세요.";
+      $("verseMeta").textContent = "";
+      $("planView").textContent = "아직 생성된 설계가 없습니다.";
+      setError("");
+    });
+
+    safeOn("kbManualUpload", "change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.entries) ? parsed.entries : null);
+        if (!arr || !arr.length) throw new Error("배열 형식의 knowledge.json이 아닙니다.");
+        knowledgeEntries = arr;
+        knowledgeLoaded = true;
+        $("kbDetailStatus").textContent = `수동 로드 완료: ${file.name} (${knowledgeEntries.length}개)`;
+        updateStatusBadges();
+      } catch (err) {
+        $("kbDetailStatus").textContent = `파일 읽기 오류: ${err.message}`;
+      }
+      e.target.value = "";
+    });
+
+    safeOn("reloadKbBtn", "click", loadKnowledgeFromServer);
+
+    async function loadKnowledgeFromServer() {
+      try {
+        const res = await fetch("./knowledge.json", { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const arr = Array.isArray(data) ? data : (Array.isArray(data.entries) ? data.entries : null);
+        if (!arr || !arr.length) throw new Error("유효한 JSON 배열이 아닙니다.");
+        knowledgeEntries = arr;
+        knowledgeLoaded = true;
+        $("kbDetailStatus").textContent = `정상 로드 완료: ./knowledge.json (${knowledgeEntries.length}개)`;
+      } catch (err) {
+        knowledgeEntries = [...FALLBACK_KNOWLEDGE];
+        knowledgeLoaded = true;
+        $("kbDetailStatus").textContent =
+          `./knowledge.json 자동 로드 실패 (${err.message}) → 내장 기본 원칙 ${knowledgeEntries.length}개로 동작 중`;
+      }
+      updateStatusBadges();
     }
 
-    if (hangulRatio(output) < 0.65) {
+    (function init() {
+      try {
+        const saved = JSON.parse(safeStorage.get(ENGINE_STORAGE_KEY) || "{}");
+        if (saved.provider) $("provider").value = saved.provider;
+        if (saved.geminiKey) $("geminiKey").value = saved.geminiKey;
+        if (saved.geminiModel) $("geminiModel").value = saved.geminiModel;
+        if (saved.openaiBaseUrl) $("openaiBaseUrl").value = saved.openaiBaseUrl;
+        if (saved.openaiKey) $("openaiKey").value = saved.openaiKey;
+        if (saved.openaiModel) $("openaiModel").value = saved.openaiModel;
+        if (saved.webllmModel) $("webllmModel").value = saved.webllmModel;
+        if (saved.temperature) $("temperature").value = saved.temperature;
+      } catch (_) {}
 
-      generateStatus.textContent =
-        "한국어 표현을 보정하여 다시 생성하고 있습니다...";
+      const savedBg = safeStorage.get(BG_STORAGE_KEY);
+      if (savedBg) {
+        if (!savedBg.startsWith("data:")) $("bgUrlInput").value = savedBg;
+        applyCustomBackground(savedBg);
+      }
 
-      const retryMessages = [
-        ...prompt.messages,
-        {
-          role: "assistant",
-          content: output
-        },
-        {
-          role: "user",
-          content: `
-방금 출력한 결과는 한국어 가사로서 부적절하다.
-
-다른 언어, 무작위 문자열, 깨진 표현을 모두 제거하고
-자연스러운 한국어로 완전히 새롭게 작성해라.
-
-요청된 마디 수와 제시어, 주제는 유지한다.
-가사만 출력해라.
-          `.trim()
-        }
-      ];
-
-      response = await engine.chat.completions.create({
-
-        messages: retryMessages,
-
-        temperature: 0.65,
-
-        top_p: 0.85,
-
-        max_tokens: prompt.length * 65
-
-      });
-
-      output = cleanOutput(
-        response.choices[0].message.content || ""
-      );
-
-    }
-
-    if (!output || hangulRatio(output) < 0.5) {
-
-      throw new Error(
-        "한국어 가사 생성에 실패했습니다. 다시 시도하거나 기기의 성능을 확인해 주세요."
-      );
-
-    }
-
-    result.textContent = output;
-
-    generateStatus.textContent =
-      "가사 생성 완료!";
-
-  } catch (error) {
-
-    console.error(error);
-
-    generateStatus.textContent =
-      error.message || "가사 생성 중 오류가 발생했습니다.";
-
-    result.textContent =
-      "가사 생성에 실패했습니다.\n제시어를 바꾸거나 다시 시도해 주세요.";
-
-  } finally {
-
-    isGenerating = false;
-
-    generateBtn.disabled = false;
-    retryBtn.disabled = false;
-
-  }
-
-}
-
-loadBtn.addEventListener("click", loadAI);
-
-generateBtn.addEventListener(
-  "click",
-  generateVerse
-);
-
-retryBtn.addEventListener("click", async () => {
-
-  if (!lastPrompt || !engine || isGenerating) return;
-
-  await runGeneration(lastPrompt);
-
-});
-
-copyBtn.addEventListener("click", async () => {
-
-  const text = result.textContent.trim();
-
-  if (!text || text === "생성된 가사가 여기에 표시됩니다.") {
-    alert("복사할 가사가 없습니다.");
-    return;
-  }
-
-  try {
-
-    await navigator.clipboard.writeText(text);
-
-    copyBtn.textContent = "복사 완료!";
-
-    setTimeout(() => {
-      copyBtn.textContent = "가사 복사";
-    }, 1500);
-
-  } catch (error) {
-
-    alert("복사에 실패했습니다. 가사를 직접 선택해 복사해 주세요.");
-
-  }
-
-});
-
-</script>
-
+      toggleProviderFields();
+      updateStatusBadges();
+      loadKnowledgeFromServer();
+    })();
+  </script>
 </body>
 </html>
