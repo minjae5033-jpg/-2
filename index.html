@@ -193,7 +193,7 @@
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
 
-    /* DRUM MACHINE BAR */
+    /* STUDIO DRUM MACHINE BAR */
     .drum-deck {
       background: var(--panel);
       border: 1px solid var(--border);
@@ -212,12 +212,12 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .drum-title {
       font-family: var(--futura);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 800;
       letter-spacing: 0.12em;
       color: var(--accent);
@@ -235,10 +235,10 @@
     .bpm-box {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       background: var(--panel-2);
       border: 1px solid var(--border);
-      padding: 5px 10px;
+      padding: 4px 8px;
     }
 
     .bpm-box span {
@@ -246,14 +246,48 @@
       font-size: 0.78rem;
       font-weight: 700;
       color: var(--accent);
-      min-width: 62px;
+      min-width: 58px;
+      text-align: center;
+    }
+
+    .bpm-nudge {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: var(--futura);
+      font-weight: 800;
+      font-size: 0.8rem;
+      width: 22px;
+      height: 22px;
+      padding: 0;
+      line-height: 1;
+    }
+
+    .bpm-nudge:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .led-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bar-tag {
+      font-family: var(--futura);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      min-width: 44px;
     }
 
     .step-leds {
       display: grid;
       grid-template-columns: repeat(16, 1fr);
       gap: 3px;
-      min-width: 210px;
+      min-width: 200px;
     }
 
     .step-led {
@@ -263,13 +297,13 @@
     }
 
     .step-led.beat-mark {
-      border-top: 2px solid rgba(229, 169, 60, 0.6);
+      border-top: 2px solid rgba(229, 169, 60, 0.65);
     }
 
     .step-led.active {
       background: var(--accent);
       border-color: var(--accent);
-      box-shadow: 0 0 8px rgba(229, 169, 60, 0.7);
+      box-shadow: 0 0 8px rgba(229, 169, 60, 0.75);
     }
 
     .grid-2 {
@@ -674,22 +708,26 @@
 
     <!-- TAB 1: VERSE STUDIO -->
     <section id="tab-studio" class="tab-panel active">
-      <!-- AUTO DRUM MACHINE -->
+      <!-- PRO STUDIO DRUM MACHINE -->
       <div class="drum-deck">
         <div class="drum-controls">
-          <span class="drum-title">BEAT MACHINE // 자동 드럼머신</span>
+          <span class="drum-title">BEAT MACHINE // 드럼머신</span>
           <select id="drumStyle" class="drum-select" aria-label="드럼 스타일">
-            <option value="boombap">붐뱁 (BOOM BAP)</option>
-            <option value="trap">트랩 (TRAP 808)</option>
-            <option value="emorap">이모랩 (EMO RAP)</option>
+            <option value="boombap">붐뱁 (BOOM BAP · MPC)</option>
+            <option value="trap">트랩 (TRAP · 808)</option>
           </select>
           <div class="bpm-box">
+            <button type="button" id="bpmDownBtn" class="bpm-nudge" title="-1 BPM">-</button>
             <span id="bpmLabel">90 BPM</span>
-            <input id="drumBpm" type="range" min="60" max="180" step="1" value="90" style="width:110px;" />
+            <button type="button" id="bpmUpBtn" class="bpm-nudge" title="+1 BPM">+</button>
+            <input id="drumBpm" type="range" min="60" max="180" step="1" value="90" style="width:105px;" />
           </div>
           <button type="button" id="drumToggleBtn" class="primary" style="padding:7px 14px; font-size:0.78rem;">▶ PLAY BEAT</button>
         </div>
-        <div id="stepLeds" class="step-leds" title="16-Step Beat Monitor"></div>
+        <div class="led-wrap">
+          <span id="barIndicator" class="bar-tag">BAR 1/2</span>
+          <div id="stepLeds" class="step-leds" title="16-Step Beat Monitor"></div>
+        </div>
       </div>
 
       <div class="grid-2">
@@ -824,7 +862,7 @@
           <div id="studioInfoBox" class="info-box"></div>
 
           <div id="verseOutput" class="verse-output empty">제시어와 맥락을 입력하고 [GENERATE VERSE]를 누르세요.
-상단 'BEAT MACHINE'에서 붐뱁·트랩·이모랩 비트를 틀어놓고 랩을 뱉어보며 길이를 바로 체크할 수 있습니다.</div>
+상단 'BEAT MACHINE'에서 붐뱁(MPC) 또는 트랩(808) 비트를 틀어놓고 바로 랩을 뱉어보며 길이를 체크할 수 있습니다.</div>
 
           <div id="verseMeta" class="meta-bar"></div>
 
@@ -1089,7 +1127,7 @@
         id: "fb-3", category: "writing", title: "짧은 한 호흡과 구어체 컷",
         tags: ["한국어", "호흡", "구어체", "짧은줄"],
         knowledge: "한 줄이 산문처럼 길어지면 비트를 타지 못하고 AI 번역투처럼 들린다.",
-        application: "한 줄을 3~4어절(8~14음절) 내외로 끊어 뱉고, 불필요한 조사나 접속사를 과감히 생략한다."
+        application: "한 줄을 3~4어절(8~13음절) 내외로 끊어 뱉고, 불필요한 조사나 접속사를 과감히 생략한다."
       },
       {
         id: "fb-4", category: "imagery", title: "추상 감정 대신 구체적 생활 사물",
@@ -1119,39 +1157,68 @@
     let currentWebllmModel = "";
 
     /* =========================================================================
-       1. WEB AUDIO AUTO DRUM MACHINE (BOOM BAP / TRAP / EMO RAP)
+       1. STUDIO-GRADE WEB AUDIO DRUM ENGINE (MPC BOOM BAP & 808 TRAP · 32-STEP)
     ========================================================================= */
     const DrumMachine = {
       ctx: null,
+      masterInput: null,
+      noiseBuffer: null,
+      active808: null,
       isPlaying: false,
       currentStep: 0,
       timerId: null,
       nextNoteTime: 0,
 
+      // 32-step (2-bar) authentic producer patterns with velocity & pitch
       patterns: {
         boombap: {
           defaultBpm: 90,
-          swing: 0.035,
-          kick:  [1,0,0,0, 0,0,0,1, 0,0,1,0, 0,0,0,0],
-          snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
-          hat:   [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,1],
-          open:  [0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,1,0]
+          swingRatio: 0.24, // Classic MPC 58% swing feel on odd 16th steps
+          // Bar 1 (0..15) + Bar 2 (16..31)
+          kick: [
+            1.0, 0,   0,   0,    0,   0,   0,   0.78, 0,   0,   0.95, 0,   0,   0,   0,   0.45,
+            1.0, 0,   0,   0.52, 0,   0,   0,   0.82, 0,   0.65, 0.95, 0,  0,   0,   0.6, 0
+          ],
+          snare: [
+            0,   0,   0,   0,    1.0, 0,   0,   0,    0,   0,   0,    0,   1.0, 0,   0,   0,
+            0,   0,   0,   0,    1.0, 0,   0,   0,    0,   0,   0,    0,   1.0, 0,   0,   0.38
+          ],
+          hat: [
+            0.85, 0,  0.55, 0,   0.9, 0,   0.5, 0,    0.85, 0,  0.55, 0,   0.9, 0,   0,   0.48,
+            0.85, 0,  0.55, 0,   0.9, 0,   0.5, 0.42, 0.85, 0,  0.55, 0,   0.9, 0,   0.6, 0.52
+          ],
+          openHat: [
+            0,   0,   0,   0,    0,   0,   0,   0,    0,   0,   0,    0,   0,   0,   0.75, 0,
+            0,   0,   0,   0,    0,   0,   0,   0,    0,   0,   0,    0,   0,   0,   0,    0
+          ],
+          bass808: null
         },
         trap: {
           defaultBpm: 140,
-          swing: 0,
-          kick:  [1,0,0,0, 0,0,1,0, 0,0,0,1, 0,0,0,0],
-          snare: [0,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0],
-          hat:   [1,1,1,1, 1,1,2,1, 1,1,1,1, 2,1,1,2], // 2 = rapid roll
-          open:  [0,0,0,0, 0,0,1,0, 0,0,0,0, 0,0,1,0]
-        },
-        emorap: {
-          defaultBpm: 124,
-          swing: 0.015,
-          kick:  [1,0,0,1, 0,0,0,0, 1,0,1,0, 0,0,0,0],
-          snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,1],
-          hat:   [1,0,1,1, 1,0,1,0, 1,0,1,1, 1,0,1,0],
-          open:  [0,0,0,0, 0,0,0,1, 0,0,0,0, 0,0,0,0]
+          swingRatio: 0,
+          // Punchy top-kick layered with tuned 808 sub
+          kick: [
+            1.0, 0,   0,   0,    0,   0,   0.92, 0,   0,   0,   0,   0.88, 0,   0,   0,   0,
+            1.0, 0,   0,   0.75, 0,   0,   0.95, 0,   0,   0,   0.9, 0,    0,   0,   0.82, 0
+          ],
+          // 1 = normal 16th, 2 = 32nd double roll, 3 = rapid triplet roll
+          hat: [
+            0.85, 0.45, 0.72, 0.45,  0.85, 0.45, 2,    0.55,  0.85, 0.45, 0.72, 0.45,  0.85, 0.45, 0.72, 0.5,
+            0.85, 0.45, 0.72, 0.45,  3,    0.5,  0.75, 0.45,  0.85, 0.45, 2,    0.55,  0.85, 2,    2,    0.65
+          ],
+          snare: [
+            0,   0,   0,   0,    0,   0,   0,   0,    1.0, 0,   0,   0,    0,   0,   0,   0,
+            0,   0,   0,   0,    0,   0,   0,   0,    1.0, 0,   0,   0,    0,   0,   0.45, 0
+          ],
+          openHat: [
+            0,   0,   0,   0,    0,   0,   0.65, 0,   0,   0,   0,   0,    0,   0,   0.65, 0,
+            0,   0,   0,   0,    0,   0,   0.65, 0,   0,   0,   0,   0,    0,   0,   0,    0
+          ],
+          // Tuned 808 notes in Hz (F1=43.65, G#1=51.91, C2=65.41, C#2=69.30)
+          bass808: [
+            43.65, 0, 0,   0,    0,   0,   43.65, 0,  0,   0,   0,   51.91, 0,   0,   0,   0,
+            43.65, 0, 0,   43.65, 0,  0,   65.41, 0,  0,   0,   69.30, 0,  0,   0,   51.91, 0
+          ]
         }
       },
 
@@ -1167,116 +1234,288 @@
         }
       },
 
+      makeDistortionCurve(amount = 18) {
+        const samples = 44100;
+        const curve = new Float32Array(samples);
+        const deg = Math.PI / 180;
+        for (let i = 0; i < samples; ++i) {
+          const x = (i * 2) / samples - 1;
+          curve[i] = ((3 + amount) * x * 20 * deg) / (Math.PI + amount * Math.abs(x));
+        }
+        return curve;
+      },
+
       ensureAudio() {
         if (!this.ctx) {
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
           this.ctx = new AudioCtx();
+
+          // Reusable 1-second noise buffer
+          const len = this.ctx.sampleRate;
+          this.noiseBuffer = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+          const data = this.noiseBuffer.getChannelData(0);
+          for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+
+          // Master saturation + bus compressor so drums hit hard like an MPC/limiter
+          const saturator = this.ctx.createWaveShaper();
+          saturator.curve = this.makeDistortionCurve(14);
+          saturator.oversample = "2x";
+
+          const comp = this.ctx.createDynamicsCompressor();
+          comp.threshold.setValueAtTime(-12, this.ctx.currentTime);
+          comp.knee.setValueAtTime(10, this.ctx.currentTime);
+          comp.ratio.setValueAtTime(4.5, this.ctx.currentTime);
+          comp.attack.setValueAtTime(0.003, this.ctx.currentTime);
+          comp.release.setValueAtTime(0.12, this.ctx.currentTime);
+
+          const masterGain = this.ctx.createGain();
+          masterGain.gain.setValueAtTime(0.92, this.ctx.currentTime);
+
+          saturator.connect(comp);
+          comp.connect(masterGain);
+          masterGain.connect(this.ctx.destination);
+          this.masterInput = saturator;
         }
         if (this.ctx.state === "suspended") {
           this.ctx.resume();
         }
       },
 
-      triggerKick(time, is808) {
+      // Punchy acoustic MPC kick (Boom Bap) or tight transient kick (Trap)
+      triggerKick(time, vel = 1.0, isTrap = false) {
         const osc = this.ctx.createOscillator();
         const gain = this.ctx.createGain();
         osc.type = "sine";
-        osc.frequency.setValueAtTime(is808 ? 135 : 150, time);
-        osc.frequency.exponentialRampToValueAtTime(is808 ? 38 : 46, time + (is808 ? 0.28 : 0.14));
-        gain.gain.setValueAtTime(0.95, time);
-        gain.gain.exponentialRampToValueAtTime(0.001, time + (is808 ? 0.45 : 0.22));
+
+        const startFreq = isTrap ? 165 : 148;
+        const endFreq = isTrap ? 52 : 47;
+        const decay = isTrap ? 0.14 : 0.24;
+
+        osc.frequency.setValueAtTime(startFreq, time);
+        osc.frequency.exponentialRampToValueAtTime(endFreq, time + 0.055);
+        osc.frequency.exponentialRampToValueAtTime(34, time + decay);
+
+        gain.gain.setValueAtTime(1.05 * vel, time);
+        gain.gain.exponentialRampToValueAtTime(0.001, time + decay);
+
         osc.connect(gain);
-        gain.connect(this.ctx.destination);
+        gain.connect(this.masterInput);
         osc.start(time);
-        osc.stop(time + (is808 ? 0.46 : 0.23));
+        osc.stop(time + decay + 0.01);
+
+        // Beater / Vinyl click transient for realistic punch
+        const clickNoise = this.ctx.createBufferSource();
+        clickNoise.buffer = this.noiseBuffer;
+        const clickFilter = this.ctx.createBiquadFilter();
+        clickFilter.type = "bandpass";
+        clickFilter.frequency.setValueAtTime(isTrap ? 2400 : 1450, time);
+        clickFilter.Q.setValueAtTime(1.8, time);
+
+        const clickGain = this.ctx.createGain();
+        clickGain.gain.setValueAtTime(0.32 * vel, time);
+        clickGain.gain.exponentialRampToValueAtTime(0.001, time + 0.018);
+
+        clickNoise.connect(clickFilter);
+        clickFilter.connect(clickGain);
+        clickGain.connect(this.masterInput);
+        clickNoise.start(time);
+        clickNoise.stop(time + 0.02);
       },
 
-      triggerSnare(time, style) {
-        // Noise burst
-        const bufferSize = this.ctx.sampleRate * 0.18;
-        const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
-        const data = buffer.getChannelData(0);
-        for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+      // Tuned 808 Sub Bass with harmonic saturation (audible on iPad/mobile speakers too)
+      trigger808(time, freq) {
+        if (this.active808) {
+          try {
+            this.active808.gain.gain.cancelScheduledValues(time);
+            this.active808.gain.gain.setValueAtTime(this.active808.gain.gain.value || 0.01, time);
+            this.active808.gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.015);
+            this.active808.osc.stop(time + 0.02);
+          } catch (_) {}
+        }
 
-        const noise = this.ctx.createBufferSource();
-        noise.buffer = buffer;
-
-        const filter = this.ctx.createBiquadFilter();
-        filter.type = style === "trap" ? "highpass" : "bandpass";
-        filter.frequency.setValueAtTime(style === "trap" ? 1400 : 1100, time);
-
-        const nGain = this.ctx.createGain();
-        nGain.gain.setValueAtTime(style === "emorap" ? 0.42 : 0.62, time);
-        nGain.gain.exponentialRampToValueAtTime(0.001, time + 0.17);
-
-        noise.connect(filter);
-        filter.connect(nGain);
-        nGain.connect(this.ctx.destination);
-        noise.start(time);
-
-        // Body tone
         const osc = this.ctx.createOscillator();
-        const oGain = this.ctx.createGain();
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(style === "emorap" ? 240 : 185, time);
-        osc.frequency.exponentialRampToValueAtTime(85, time + 0.09);
-        oGain.gain.setValueAtTime(0.45, time);
-        oGain.gain.exponentialRampToValueAtTime(0.001, time + 0.1);
-        osc.connect(oGain);
-        oGain.connect(this.ctx.destination);
-        osc.start(time);
-        osc.stop(time + 0.11);
-      },
-
-      triggerHat(time, isOpen = false) {
-        const dur = isOpen ? 0.22 : 0.045;
-        const bufferSize = Math.floor(this.ctx.sampleRate * dur);
-        const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
-        const data = buffer.getChannelData(0);
-        for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
-
-        const noise = this.ctx.createBufferSource();
-        noise.buffer = buffer;
-
-        const hp = this.ctx.createBiquadFilter();
-        hp.type = "highpass";
-        hp.frequency.setValueAtTime(7500, time);
-
+        const drive = this.ctx.createWaveShaper();
+        const lp = this.ctx.createBiquadFilter();
         const gain = this.ctx.createGain();
-        gain.gain.setValueAtTime(isOpen ? 0.24 : 0.22, time);
+
+        osc.type = "sine";
+        // Subtle pitch punch at start of 808
+        osc.frequency.setValueAtTime(freq * 1.45, time);
+        osc.frequency.exponentialRampToValueAtTime(freq, time + 0.032);
+
+        // Warm harmonic overdrive so 808 growls on small speakers
+        drive.curve = this.makeDistortionCurve(34);
+        lp.type = "lowpass";
+        lp.frequency.setValueAtTime(240, time);
+
+        const dur = 0.68;
+        gain.gain.setValueAtTime(0.001, time);
+        gain.gain.linearRampToValueAtTime(0.88, time + 0.012);
         gain.gain.exponentialRampToValueAtTime(0.001, time + dur);
 
-        noise.connect(hp);
-        hp.connect(gain);
-        gain.connect(this.ctx.destination);
-        noise.start(time);
+        osc.connect(drive);
+        drive.connect(lp);
+        lp.connect(gain);
+        gain.connect(this.masterInput);
+
+        osc.start(time);
+        osc.stop(time + dur + 0.02);
+        this.active808 = { osc, gain };
+      },
+
+      // Layered Boom Bap Snare (acoustic body + crisp wires) or Trap Snare + Multi-Clap
+      triggerSnare(time, vel = 1.0, isTrap = false) {
+        if (!isTrap) {
+          // 1. Acoustic Snare Drum Shell Body
+          const body = this.ctx.createOscillator();
+          const bodyGain = this.ctx.createGain();
+          body.type = "triangle";
+          body.frequency.setValueAtTime(225, time);
+          body.frequency.exponentialRampToValueAtTime(112, time + 0.085);
+          bodyGain.gain.setValueAtTime(0.62 * vel, time);
+          bodyGain.gain.exponentialRampToValueAtTime(0.001, time + 0.12);
+          body.connect(bodyGain);
+          bodyGain.connect(this.masterInput);
+          body.start(time);
+          body.stop(time + 0.13);
+
+          // 2. Snare Wire Crisp Snap + Dusty Room Tail
+          const wire = this.ctx.createBufferSource();
+          wire.buffer = this.noiseBuffer;
+          const hp = this.ctx.createBiquadFilter();
+          hp.type = "highpass";
+          hp.frequency.setValueAtTime(950, time);
+          const peak = this.ctx.createBiquadFilter();
+          peak.type = "peaking";
+          peak.frequency.setValueAtTime(3200, time);
+          peak.gain.setValueAtTime(6, time);
+
+          const wireGain = this.ctx.createGain();
+          wireGain.gain.setValueAtTime(0.68 * vel, time);
+          wireGain.gain.exponentialRampToValueAtTime(0.001, time + 0.19);
+
+          wire.connect(hp);
+          hp.connect(peak);
+          peak.connect(wireGain);
+          wireGain.connect(this.masterInput);
+          wire.start(time);
+          wire.stop(time + 0.2);
+        } else {
+          // Trap Tight Digital Snare + Staggered 3-Hit Clap
+          const snap = this.ctx.createOscillator();
+          const snapGain = this.ctx.createGain();
+          snap.type = "sine";
+          snap.frequency.setValueAtTime(270, time);
+          snap.frequency.exponentialRampToValueAtTime(125, time + 0.055);
+          snapGain.gain.setValueAtTime(0.55 * vel, time);
+          snapGain.gain.exponentialRampToValueAtTime(0.001, time + 0.075);
+          snap.connect(snapGain);
+          snapGain.connect(this.masterInput);
+          snap.start(time);
+          snap.stop(time + 0.08);
+
+          // 3 staggered clap bursts (0ms, 10ms, 21ms)
+          [0, 0.010, 0.021].forEach((offset, idx) => {
+            const clap = this.ctx.createBufferSource();
+            clap.buffer = this.noiseBuffer;
+            const bp = this.ctx.createBiquadFilter();
+            bp.type = "bandpass";
+            bp.frequency.setValueAtTime(1850, time + offset);
+            bp.Q.setValueAtTime(1.1, time + offset);
+
+            const cGain = this.ctx.createGain();
+            const dur = idx === 2 ? 0.16 : 0.025;
+            cGain.gain.setValueAtTime((idx === 2 ? 0.65 : 0.42) * vel, time + offset);
+            cGain.gain.exponentialRampToValueAtTime(0.001, time + offset + dur);
+
+            clap.connect(bp);
+            bp.connect(cGain);
+            cGain.connect(this.masterInput);
+            clap.start(time + offset);
+            clap.stop(time + offset + dur + 0.01);
+          });
+        }
+      },
+
+      // Metallic 6-Oscillator TR-808 Hi-Hat (Authentic Cymbal Ring instead of white noise hiss)
+      triggerHat(time, vel = 0.7, isOpen = false) {
+        const dur = isOpen ? 0.26 : 0.042;
+        const ratios = [205.3, 304.4, 369.6, 522.7, 540.0, 800.0];
+
+        const bandpass = this.ctx.createBiquadFilter();
+        bandpass.type = "bandpass";
+        bandpass.frequency.setValueAtTime(9200, time);
+        bandpass.Q.setValueAtTime(1.4, time);
+
+        const highpass = this.ctx.createBiquadFilter();
+        highpass.type = "highpass";
+        highpass.frequency.setValueAtTime(6800, time);
+
+        const gain = this.ctx.createGain();
+        gain.gain.setValueAtTime((isOpen ? 0.26 : 0.24) * vel, time);
+        gain.gain.exponentialRampToValueAtTime(0.0008, time + dur);
+
+        bandpass.connect(highpass);
+        highpass.connect(gain);
+        gain.connect(this.masterInput);
+
+        ratios.forEach(freq => {
+          const osc = this.ctx.createOscillator();
+          osc.type = "square";
+          osc.frequency.setValueAtTime(freq, time);
+          osc.connect(bandpass);
+          osc.start(time);
+          osc.stop(time + dur + 0.005);
+        });
       },
 
       scheduleStep(step, time) {
         const style = $("drumStyle").value || "boombap";
         const pat = this.patterns[style] || this.patterns.boombap;
-        const swingOffset = (step % 2 === 1) ? pat.swing : 0;
+        const isTrap = style === "trap";
+
+        const bpm = Number($("drumBpm").value) || pat.defaultBpm;
+        const sixteenth = 60.0 / bpm / 4;
+        const swingOffset = (step % 2 === 1) ? (sixteenth * pat.swingRatio) : 0;
         const t = time + swingOffset;
 
-        if (pat.kick[step]) this.triggerKick(t, style === "trap");
-        if (pat.snare[step]) this.triggerSnare(t, style);
-        if (pat.open[step]) {
-          this.triggerHat(t, true);
-        } else if (pat.hat[step] === 1) {
-          this.triggerHat(t, false);
-        } else if (pat.hat[step] === 2) {
-          const bpm = Number($("drumBpm").value) || 140;
-          const sixteenth = 60 / bpm / 4;
-          this.triggerHat(t, false);
-          this.triggerHat(t + sixteenth * 0.5, false);
+        const kickVel = pat.kick[step];
+        if (kickVel > 0) this.triggerKick(t, kickVel, isTrap);
+
+        if (isTrap && pat.bass808 && pat.bass808[step] > 0) {
+          this.trigger808(t, pat.bass808[step]);
+        }
+
+        const snareVel = pat.snare[step];
+        if (snareVel > 0) this.triggerSnare(t, snareVel, isTrap);
+
+        const openVel = pat.openHat[step];
+        const hatVal = pat.hat[step];
+        if (openVel > 0) {
+          this.triggerHat(t, openVel, true);
+        } else if (hatVal === 2) {
+          // 32nd-note double roll
+          this.triggerHat(t, 0.72, false);
+          this.triggerHat(t + sixteenth * 0.5, 0.55, false);
+        } else if (hatVal === 3) {
+          // Rapid triplet trap roll
+          this.triggerHat(t, 0.65, false);
+          this.triggerHat(t + sixteenth * 0.33, 0.78, false);
+          this.triggerHat(t + sixteenth * 0.66, 0.90, false);
+        } else if (hatVal > 0) {
+          this.triggerHat(t, hatVal, false);
         }
 
         const delayMs = Math.max(0, (t - this.ctx.currentTime) * 1000);
         setTimeout(() => {
           if (!this.isPlaying) return;
+          const ledIdx = step % 16;
+          const barNum = step < 16 ? "BAR 1/2" : "BAR 2/2";
+          const barEl = $("barIndicator");
+          if (barEl) barEl.textContent = barNum;
           for (let i = 0; i < 16; i++) {
             const led = $(`led-${i}`);
-            if (led) led.classList.toggle("active", i === step);
+            if (led) led.classList.toggle("active", i === ledIdx);
           }
         }, delayMs);
       },
@@ -1287,7 +1526,7 @@
         while (this.nextNoteTime < this.ctx.currentTime + 0.1) {
           this.scheduleStep(this.currentStep, this.nextNoteTime);
           this.nextNoteTime += secondsPerStep;
-          this.currentStep = (this.currentStep + 1) % 16;
+          this.currentStep = (this.currentStep + 1) % 32;
         }
       },
 
@@ -1304,6 +1543,7 @@
         this.isPlaying = false;
         clearInterval(this.timerId);
         $("drumToggleBtn").textContent = "▶ PLAY BEAT";
+        if ($("barIndicator")) $("barIndicator").textContent = "BAR 1/2";
         for (let i = 0; i < 16; i++) {
           const led = $(`led-${i}`);
           if (led) led.classList.remove("active");
@@ -1568,7 +1808,7 @@
     }
 
     /* =========================================================================
-       5. PROMPT BUILDER (SHORT LINES + ANTI-AI HUMANIZATION)
+       5. PROMPT BUILDER (SHORT LINES + ANTI-AI HUMANIZATION + KNOWLEDGE.JSON)
     ========================================================================= */
     function getLineBreathSpec(mode) {
       if (mode === "tight") {
@@ -1752,7 +1992,7 @@
           ).join("\n\n")
         : "없음 (기본 국힙 작사 원칙 적용)";
 
-      $("knowledgeView").textContent = `적용된 기본 원칙:\n${principlesText}\n\n적용된 내 학습 DB:\n${corpusText}`;
+      $("knowledgeView").textContent = `적용된 기본 원칙 (${KNOWLEDGE_DB.length}개):\n${principlesText}\n\n적용된 내 학습 DB:\n${corpusText}`;
 
       const humanizeRules = buildHumanizeDirectives(humanizeOn, $("avoid").value);
       const sysPrompt = `너는 한국 힙합 씬의 베테랑 리리시스트다. AI가 쓴 티가 전혀 나지 않는 날것의 한국어 랩 가사만 작성한다.\n${humanizeRules}\n\n[핵심 국힙 작사 원칙 - 최우선 반영]\n${principlesText}`;
@@ -1825,7 +2065,6 @@ ${corpusText}`;
           finalLyrics = await callAI(sysPrompt, directPrompt, abortController.signal);
         }
 
-        // Clean any accidental markdown fences or numbering
         finalLyrics = finalLyrics
           .replace(/^```[\s\S]*?\n|```$/g, "")
           .split(/\r?\n/)
@@ -1945,6 +2184,12 @@ ${corpusText}`;
       document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === `tab-${tabName}`));
     }
 
+    function setDrumBpm(val) {
+      const clamped = Math.min(180, Math.max(60, Number(val) || 90));
+      $("drumBpm").value = clamped;
+      $("bpmLabel").textContent = `${clamped} BPM`;
+    }
+
     document.addEventListener("DOMContentLoaded", async () => {
       DrumMachine.initLeds();
       loadSavedSettings();
@@ -1960,29 +2205,24 @@ ${corpusText}`;
 
       // Drum Machine Events
       safeOn("drumToggleBtn", "click", () => DrumMachine.toggle());
-      safeOn("drumBpm", "input", () => {
-        $("bpmLabel").textContent = `${$("drumBpm").value} BPM`;
-      });
+      safeOn("drumBpm", "input", () => setDrumBpm($("drumBpm").value));
+      safeOn("bpmDownBtn", "click", () => setDrumBpm(Number($("drumBpm").value) - 1));
+      safeOn("bpmUpBtn", "click", () => setDrumBpm(Number($("drumBpm").value) + 1));
+
       safeOn("drumStyle", "change", () => {
         const pat = DrumMachine.patterns[$("drumStyle").value];
-        if (pat) {
-          $("drumBpm").value = pat.defaultBpm;
-          $("bpmLabel").textContent = `${pat.defaultBpm} BPM`;
-        }
+        if (pat) setDrumBpm(pat.defaultBpm);
       });
+
       safeOn("genre", "change", () => {
         const g = $("genre").value;
         if (g.includes("트랩") || g.includes("드릴")) {
           $("drumStyle").value = "trap";
-          $("drumBpm").value = 140;
-        } else if (g.includes("싱잉") || g.includes("이모")) {
-          $("drumStyle").value = "emorap";
-          $("drumBpm").value = 124;
+          setDrumBpm(140);
         } else {
           $("drumStyle").value = "boombap";
-          $("drumBpm").value = 90;
+          setDrumBpm(90);
         }
-        $("bpmLabel").textContent = `${$("drumBpm").value} BPM`;
       });
 
       // Studio Actions
