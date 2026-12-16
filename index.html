@@ -1,0 +1,390 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FREESTYLE AI</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #09090f;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    max-width: 760px;
+    margin: 50px auto;
+    padding: 25px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+h1 {
+    font-size: 42px;
+    letter-spacing: 3px;
+    color: #b69aff;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #999;
+}
+
+.panel {
+    background: #171720;
+    padding: 25px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+    border: 1px solid #30303c;
+}
+
+label {
+    display: block;
+    margin: 18px 0 9px;
+    font-weight: bold;
+}
+
+input, select {
+    width: 100%;
+    padding: 14px;
+    background: #252532;
+    color: white;
+    border: 1px solid #454554;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+button {
+    width: 100%;
+    padding: 16px;
+    margin-top: 20px;
+    background: #8b5cf6;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+button:hover:not(:disabled) {
+    background: #7040db;
+}
+
+#result {
+    white-space: pre-wrap;
+    line-height: 2;
+    font-size: 16px;
+    min-height: 100px;
+}
+
+#status {
+    color: #b69aff;
+    font-size: 13px;
+    margin-top: 15px;
+    line-height: 1.6;
+}
+
+.small {
+    color: #999;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <h1>FREESTYLE AI</h1>
+    <div class="subtitle">
+        KOREAN HIPHOP VERSE GENERATOR
+    </div>
+</header>
+
+<div class="panel">
+
+    <h2>VERSE GENERATOR</h2>
+
+    <label>제시어</label>
+    <input
+        id="keywords"
+        placeholder="예: 우주, 시간, 모순, 성공"
+    >
+
+    <label>힙합 장르</label>
+    <select id="genre">
+        <option>붐뱁</option>
+        <option>트랩</option>
+        <option>드릴</option>
+        <option>실험적 힙합</option>
+        <option>멜로딕 랩</option>
+    </select>
+
+    <label>벌스 길이</label>
+    <select id="length">
+        <option value="4">4마디</option>
+        <option value="8" selected>8마디</option>
+        <option value="16">16마디</option>
+    </select>
+
+    <label>라임 밀도</label>
+    <select id="rhyme">
+        <option>자연스럽게</option>
+        <option selected>높게</option>
+        <option>매우 높게</option>
+    </select>
+
+    <label>작사 방향</label>
+    <select id="mood">
+        <option>자유롭게</option>
+        <option>철학적이고 실험적으로</option>
+        <option>공격적이고 자신감 있게</option>
+        <option>감성적이고 서정적으로</option>
+        <option>재치 있고 유머러스하게</option>
+    </select>
+
+    <button id="loadButton" onclick="loadAI()">
+        AI 모델 불러오기
+    </button>
+
+    <button id="generateButton"
+        onclick="generateVerse()" disabled>
+        벌스 생성하기
+    </button>
+
+    <div id="status">
+        AI 모델을 불러오기 전입니다.
+    </div>
+
+    <p class="small">
+        최초 실행 시 AI 모델 다운로드가 필요합니다.
+        기기의 성능과 인터넷 환경에 따라 시간이 걸릴 수 있습니다.
+    </p>
+
+</div>
+
+<div class="panel">
+
+    <h2>GENERATED VERSE</h2>
+
+    <div id="result">
+        생성된 벌스가 여기에 표시됩니다.
+    </div>
+
+    <button onclick="copyVerse()">
+        벌스 복사하기
+    </button>
+
+</div>
+
+</div>
+
+<script type="module">
+
+import { CreateMLCEngine }
+from "https://esm.run/@mlc-ai/web-llm";
+
+const MODEL_ID =
+"Qwen2.5-0.5B-Instruct-q4f16_1-MLC";
+
+let engine = null;
+
+const status = document.getElementById("status");
+const loadButton = document.getElementById("loadButton");
+const generateButton =
+document.getElementById("generateButton");
+
+async function loadAI() {
+
+    if (!navigator.gpu) {
+        status.textContent =
+        "이 브라우저 또는 기기에서 WebGPU를 사용할 수 없습니다. 다른 지원 기기에서 실행해 주세요.";
+        return;
+    }
+
+    loadButton.disabled = true;
+
+    try {
+
+        status.textContent =
+        "AI 모델을 다운로드하고 있습니다. 잠시 기다려 주세요.";
+
+        engine = await CreateMLCEngine(
+            MODEL_ID,
+            {
+                initProgressCallback: (report) => {
+                    status.textContent =
+                    "AI 준비 중: " + report.text;
+                }
+            }
+        );
+
+        status.textContent =
+        "AI 모델 준비 완료! 벌스를 생성할 수 있습니다.";
+
+        generateButton.disabled = false;
+        loadButton.textContent = "AI 연결 완료";
+
+    } catch (error) {
+
+        status.textContent =
+        "AI 로딩 오류: " + error.message;
+
+        loadButton.disabled = false;
+    }
+}
+
+async function generateVerse() {
+
+    if (!engine) return;
+
+    const keywords =
+    document.getElementById("keywords").value;
+
+    const genre =
+    document.getElementById("genre").value;
+
+    const length =
+    document.getElementById("length").value;
+
+    const rhyme =
+    document.getElementById("rhyme").value;
+
+    const mood =
+    document.getElementById("mood").value;
+
+    if (!keywords.trim()) {
+        alert("제시어를 입력해 주세요.");
+        return;
+    }
+
+    generateButton.disabled = true;
+
+    status.textContent =
+    "AI가 벌스를 작성하고 있습니다.";
+
+    document.getElementById("result").textContent =
+    "작사 중...";
+
+    const systemPrompt = `
+너는 한국어 힙합 전문 작사가다.
+
+특정 실제 래퍼의 문체를 복제하지 않는다.
+한국 힙합 전반에서 나타나는 작사 기술을
+참고하여 독창적인 벌스를 작성한다.
+
+다음 사항을 중요하게 생각한다.
+
+1. 자연스러운 한국어 문장
+2. 의미 있는 제시어 활용
+3. 내부 라임과 각운
+4. 자연스러운 플로우와 호흡
+5. 재치 있는 비유와 펀치라인
+6. 앞뒤 문장의 논리적 연결
+7. 벌스 전체의 통일성
+
+억지로 라임을 끼워 맞추지 않는다.
+의미 없는 단어 나열을 피한다.
+기존 곡의 가사를 복제하지 않는다.
+가사 이외의 설명은 작성하지 않는다.
+`;
+
+    const userPrompt = `
+제시어: ${keywords}
+장르: ${genre}
+마디 수: ${length}
+라임 밀도: ${rhyme}
+작사 방향: ${mood}
+
+요구 사항:
+- 제시어를 자연스럽게 활용한다.
+- 정확히 ${length}개의 행으로 작성한다.
+- 각 행은 실제 랩으로 표현할 수 있도록 구성한다.
+- 전체적인 주제와 문맥을 유지한다.
+- 완성도 높은 독창적인 한국어 벌스를 작성한다.
+`;
+
+    try {
+
+        const response =
+        await engine.chat.completions.create({
+
+            messages: [
+                {
+                    role: "system",
+                    content: systemPrompt
+                },
+                {
+                    role: "user",
+                    content: userPrompt
+                }
+            ],
+
+            temperature: 0.85,
+            top_p: 0.9,
+            max_tokens: Number(length) * 70
+
+        });
+
+        const verse =
+        response.choices[0].message.content;
+
+        document.getElementById("result").textContent =
+        verse;
+
+        status.textContent =
+        "벌스 생성 완료!";
+
+    } catch (error) {
+
+        document.getElementById("result").textContent =
+        "생성 오류: " + error.message;
+
+        status.textContent =
+        "오류가 발생했습니다.";
+
+    } finally {
+
+        generateButton.disabled = false;
+    }
+}
+
+window.loadAI = loadAI;
+window.generateVerse = generateVerse;
+
+window.copyVerse = async function() {
+
+    const text =
+    document.getElementById("result").textContent;
+
+    try {
+        await navigator.clipboard.writeText(text);
+        alert("벌스를 복사했습니다!");
+    } catch (error) {
+        alert("복사할 수 없습니다. 결과를 직접 선택해 복사해 주세요.");
+    }
+};
+
+</script>
+
+</body>
+</html>
