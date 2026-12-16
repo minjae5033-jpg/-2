@@ -1039,12 +1039,12 @@
 
           <div class="field">
             <label for="keywords">KEYWORDS // 제시어 (쉼표 구분)</label>
-            <input id="keywords" type="text" value="새벽, 막차, 이어폰, 녹슨 마이크" placeholder="예: 돈, 쓰레기봉투, 새벽, 편의점" />
+            <input id="keywords" type="text" value="새벽, 막차, 이어폰, 녹슨 마이크" placeholder="예: 돈, 새벽, 질투, 스튜디오" />
           </div>
 
           <div class="field">
             <label for="topic">CONTEXT &amp; NARRATIVE // 주제 및 상황 맥락</label>
-            <textarea id="topic" placeholder="예: 통장에 돈은 쌓이는데 방에 쓰레기만 쌓여가는 공허함과 찝찝한 심정"></textarea>
+            <textarea id="topic" placeholder="예: 주변에서 다들 말릴 때도 묵묵히 내 작업만 밀어붙이는 태도와 여유"></textarea>
           </div>
 
           <div class="field">
@@ -1107,10 +1107,10 @@
             <div class="field">
               <label for="story">STRUCTURE // 전개 방식</label>
               <select id="story">
+                <option value="낮은 텐션 도입 -> 중반 가속 -> 펀치라인 마무리">낮은 텐션 도입 → 중반 가속 → 펀치라인 마무리</option>
                 <option value="장면 묘사 -> 내면 독백 -> 반전 회수">장면 묘사 → 내면 독백 → 반전 회수</option>
                 <option value="과거 회상 -> 현재 갈등 -> 미래 다짐">과거 회상 → 현재 갈등 → 미래 다짐</option>
-                <option value="낮은 텐션 도입 -> 중반 가속 -> 펀치라인 마무리">낮은 텐션 도입 → 중반 가속 → 펀치라인 마무리</option>
-                <option value="일상 사물 은유 -> 확장 -> 한 줄 정리">일상 사물 은유 → 확장 → 한 줄 정리</option>
+                <option value="태도 선언 -> 직설적 뱉기 -> 여유로운 컷">태도 선언 → 직설적 뱉기 → 여유로운 컷</option>
               </select>
             </div>
             <div class="field">
@@ -1124,19 +1124,29 @@
             </div>
           </div>
 
-          <div class="field">
-            <label for="avoid">EXCLUDE // 추가 금지 단어·클리셰</label>
-            <input id="avoid" type="text" placeholder="예: 왕좌, 정상, 플렉스, 억지 영어 (기본 AI 클리셰는 자동 차단됨)" />
+          <div class="field-row">
+            <div class="field">
+              <label for="engMix">ENG MIX // 영어 가사 믹스 비율</label>
+              <select id="engMix">
+                <option value="natural" selected>자연스러운 국힙 믹스 (20~35% · 한영 라임/구절)</option>
+                <option value="heavy">트렌디 영문 하이브리드 (40~55% · 영문 라인 적극 활용)</option>
+                <option value="minimal">한국어 중심 (5~15% · 핵심 영단어 포인트만)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="avoid">EXCLUDE // 추가 금지 단어·클리셰</label>
+              <input id="avoid" type="text" placeholder="예: 왕좌, 정상, 플렉스 (AI 클리셰·갑툭튀 사물 자동 차단)" />
+            </div>
           </div>
 
           <label class="checkbox-row">
             <input id="humanizeMode" type="checkbox" checked />
-            <strong>AI티 완벽 제거 필터</strong> (번역투·감정 설명충·네온/밤공기 등 AI 상투어 차단 + 날것의 구어체 압축)
+            <strong>AI티 완벽 제거 필터 v2</strong> (갑툭튀 지명·고지서/영수증 강박 차단 + 교과서 대구법 제거 + 날것 한영 힙합 톤)
           </label>
 
           <label class="checkbox-row">
             <input id="threeStepMode" type="checkbox" checked />
-            3단계 정밀 프로덕션 모드 (서사 설계 → 초안 → 길이 압축·AI티 퇴고)
+            3단계 정밀 프로덕션 모드 (태도·라임 설계 → 초안 → AI티 검열·호흡 압축 퇴고)
           </label>
 
           <div class="btn-row">
@@ -1165,7 +1175,7 @@
           <div id="verseMeta" class="meta-bar"></div>
 
           <details>
-            <summary>[01] NARRATIVE BLUEPRINT // 서사·맥락 설계 보기</summary>
+            <summary>[01] NARRATIVE BLUEPRINT // 태도·라임 설계 보기</summary>
             <div id="planView" class="detail-body">아직 생성된 설계가 없습니다.</div>
           </details>
 
@@ -1200,7 +1210,7 @@
 
           <div class="field">
             <label for="trainNote">STYLE MEMO // 강조할 특징 메모 (선택)</label>
-            <input id="trainNote" type="text" placeholder="예: 담담한 구어체 유지, 마지막 두 마디에 반전 펀치라인 배치" />
+            <input id="trainNote" type="text" placeholder="예: 담담한 구어체 유지, 한영 라임 섞어서 여유롭게 뱉기" />
           </div>
 
           <div class="field">
@@ -1303,8 +1313,8 @@
           </div>
 
           <div class="field">
-            <label for="temperature">TEMPERATURE // 창의성 (0.2 ~ 1.2, 국힙 권장: 0.85)</label>
-            <input id="temperature" type="number" min="0.2" max="1.2" step="0.05" value="0.85" />
+            <label for="temperature">TEMPERATURE // 창의성 (0.2 ~ 1.2, 국힙 권장: 0.90)</label>
+            <input id="temperature" type="number" min="0.2" max="1.2" step="0.05" value="0.90" />
           </div>
 
           <div class="btn-row">
@@ -1408,36 +1418,37 @@
       }
     };
 
+    // Updated clean fallback knowledge (zero forced prop/location clichés, natural K-hiphop flow & code-switching)
     const FALLBACK_KNOWLEDGE = [
       {
-        id: "fb-1", category: "context", title: "화자와 장면 고정",
-        tags: ["맥락", "화자", "장면", "서사"],
-        knowledge: "모든 벌스는 화자가 누구이며 어느 시간과 공간에 서 있는지 먼저 고정해야 흔들리지 않는다.",
-        application: "1~2마디에서 시간·장소·감각 단서를 제시하고 끝까지 같은 시점으로 전개한다."
+        id: "fb-1", category: "vibe", title: "태도와 바이브 우선",
+        tags: ["태도", "스웩", "바이브", "자연스러움"],
+        knowledge: "진짜 힙합 가사는 소설처럼 상황을 구구절절 설명하지 않고, 화자의 태도와 여유·감정선으로 밀어붙인다.",
+        application: "제시어와 주제에서 벗어난 뜬금없는 장소나 사물을 지어내지 말고, 화자의 시선과 직설적인 말투로 흐름을 잡아라."
       },
       {
-        id: "fb-2", category: "structure", title: "4마디 단위 전개와 수미상관 회수",
-        tags: ["구조", "16마디", "회수", "기승전결"],
-        knowledge: "한국어 랩은 4마디마다 호흡과 시점이 전환될 때 가장 탄탄하게 들린다.",
-        application: "도입에 등장한 사물이나 장면을 마지막 2마디에서 달라진 의미로 회수한다."
+        id: "fb-2", category: "rhythm", title: "짧은 컷과 비대칭 그루브",
+        tags: ["호흡", "구어체", "박자", "짧은줄"],
+        knowledge: "모든 줄이 똑같은 문장 구조(대구법)로 반복되면 AI가 쓴 티가 바로 난다.",
+        application: "한 줄을 짧게 끊어 뱉되, 어떤 줄은 반말 독백으로, 어떤 줄은 짧은 단어나 영어 구절로 던져 리듬을 불규칙하고 살아있게 만들어라."
       },
       {
-        id: "fb-3", category: "writing", title: "짧은 한 호흡과 구어체 컷",
-        tags: ["한국어", "호흡", "구어체", "짧은줄"],
-        knowledge: "한 줄이 산문처럼 길어지면 비트를 타지 못하고 AI 번역투처럼 들린다.",
-        application: "한 줄을 3~4어절(8~13음절) 내외로 끊어 뱉고, 불필요한 조사나 접속사를 과감히 생략한다."
+        id: "fb-3", category: "rhyme", title: "한영 믹스 & 모음 라임 축",
+        tags: ["라임", "모음", "영어믹스", "플로우"],
+        knowledge: "국힙에서는 한국어 모음 라임과 짧은 영어 단어·구절을 끝음절에 자연스럽게 교차할 때 세련된 타격감이 난다.",
+        application: "발음 흐름이 붙는 지점에 짧은 영어 단어·표현을 섞어 한영 모음 라임과 바운스를 살려라."
       },
       {
-        id: "fb-4", category: "imagery", title: "추상 감정 대신 구체적 생활 사물",
-        tags: ["이미지", "묘사", "장면", "구체화"],
-        knowledge: "추상어보다 편의점 형광등, 식은 커피, 쌓인 배달 봉투 같은 사물이 감정을 강하게 전한다.",
-        application: "외롭다·불안하다 같은 감정 단어를 직접 쓰지 말고 물리적 디테일과 행동으로 보여준다."
+        id: "fb-4", category: "structure", title: "4마디 텐션 전환과 여운 컷",
+        tags: ["구조", "전환", "펀치라인"],
+        knowledge: "교훈적이거나 억지 수미상관으로 닫으면 인위적이다. 쿨하고 덤덤한 한 줄이나 반전 펀치라인이 진짜 힙합답다.",
+        application: "4마디마다 흐름의 강약을 조절하고, 마지막 줄은 힘 뺀 펀치라인이나 쿨한 선언으로 깔끔하게 끊어라."
       },
       {
-        id: "fb-5", category: "rhyme", title: "모음 라임 축 유지",
-        tags: ["라임", "모음", "각운", "내부라임"],
-        knowledge: "한국어 랩 라임은 받침보다 중성 모음(ㅏ, ㅓ, ㅗ, ㅜ, ㅣ) 배열이 같을 때 귀에 꽂힌다.",
-        application: "연속된 2~4마디 끝 음절의 모음 축을 통일하되 단어 선택을 억지로 비틀지 않는다."
+        id: "fb-5", category: "diction", title: "메모장 구어체와 조사 생략",
+        tags: ["구어체", "조사생략", "AI티제거"],
+        knowledge: "실제 래퍼가 비트 틀어놓고 핸드폰 메모장에 적은 가사는 문법보다 입에 감기는 발음과 직관적인 표현이 먼저다.",
+        application: "불필요한 조사(은/는/이/가/을/를)와 설명투 어미(~것 같아, ~인 걸까)를 과감히 쳐내고 실제 말하듯 던져라."
       }
     ];
 
@@ -1445,8 +1456,12 @@
       "네온사인", "차가운 도시", "차가운 밤공기", "어둠 속에서", "빛을 향해", "빛을 찾아",
       "현실이라는 벽", "현실의 벽", "꿈을 향해", "꿈을 꾸는", "심장이 뛰어", "시간이 흘러",
       "고독이라는", "외로움이라는", "흔들리는 불빛", "끝없는 터널", "발걸음을 내딛",
+      "미납 고지서", "미납 문자", "편의점 영수증", "식은 캔커피", "삼각김밥", "다 닳은 밑창",
       "~인 것 같아", "~하는 듯해", "~하는 걸까", "~일 뿐이야", "마치 ~처럼"
     ];
+
+    // Legacy knowledge.json IDs that caused forced random objects/stations or blocked English
+    const LEGACY_CLICHE_RULE_IDS = new Set(["kr-imagery-01", "kr-imagery-02", "kr-diction-04"]);
 
     let KNOWLEDGE_DB = [...FALLBACK_KNOWLEDGE];
     let LEARNED_DB = [];
@@ -1521,7 +1536,6 @@
             32: { note: 38, dur: 0.65 }, 39: { note: 38, dur: 0.35 }, 42: { note: 45, dur: 0.45 }, 46: { note: 41, dur: 0.25 },
             48: { note: 36, dur: 0.65 }, 55: { note: 36, dur: 0.35 }, 58: { note: 43, dur: 0.45 }, 62: { note: 40, dur: 0.28 }
           },
-          // 32-step drum groove (repeats twice across 4 bars)
           kick: [
             1.0, 0, 0, 0,   0, 0, 0, 0.78,  0, 0, 0.95, 0,  0, 0, 0, 0.45,
             1.0, 0, 0, 0.5, 0, 0, 0, 0.82,  0, 0.62, 0.95, 0, 0, 0, 0.58, 0
@@ -1644,7 +1658,6 @@
             32: { notes: [49, 53, 56, 60], dur: 1.55, vel: 0.74 },
             48: { notes: [48, 52, 55, 61], dur: 1.55, vel: 0.76 }
           },
-          // Ominous Phrygian / Harmonic minor bell arpeggio
           melody: {
             0:  { note: 65, dur: 0.35, vel: 0.64 }, 4:  { note: 68, dur: 0.35, vel: 0.58 }, 8:  { note: 72, dur: 0.35, vel: 0.62 }, 12: { note: 73, dur: 0.35, vel: 0.68 },
             16: { note: 72, dur: 0.35, vel: 0.62 }, 20: { note: 68, dur: 0.35, vel: 0.58 }, 24: { note: 66, dur: 0.40, vel: 0.66 }, 28: { note: 65, dur: 0.35, vel: 0.60 },
@@ -1726,7 +1739,6 @@
           this.softDriveCurve = this.makeDistortionCurve(14);
           this.hardDriveCurve = this.makeDistortionCurve(38);
 
-          // Master Bus: Saturator -> Compressor -> Master Gain -> Analyser -> Destination
           const saturator = this.ctx.createWaveShaper();
           saturator.curve = this.softDriveCurve;
           saturator.oversample = "2x";
@@ -1752,7 +1764,6 @@
           this.analyser.connect(this.ctx.destination);
           this.masterInput = saturator;
 
-          // Studio Room Reverb Send for Chords & Melody
           const convolver = this.ctx.createConvolver();
           convolver.buffer = this.createRoomImpulse(this.ctx, 1.1, 2.7);
           const revFilter = this.ctx.createBiquadFilter();
@@ -1778,7 +1789,6 @@
         }
       },
 
-      /* --- INSTRUMENT SYNTHESIS VOICES --- */
       triggerChord(time, notes, dur, vel, tone) {
         if (!this.stems.chords || !notes?.length) return;
         const chordBus = this.ctx.createGain();
@@ -1804,7 +1814,6 @@
           chordBus.gain.linearRampToValueAtTime(0.20 * vel, time + 0.04);
           chordBus.gain.exponentialRampToValueAtTime(0.0008, time + dur);
         } else {
-          // dark_bell pad
           filter.frequency.setValueAtTime(1450, time);
           filter.frequency.exponentialRampToValueAtTime(600, time + dur);
           chordBus.gain.setValueAtTime(0.001, time);
@@ -1828,7 +1837,6 @@
           } else {
             osc.type = "sawtooth";
           }
-          // Subtle analog detune for wide warm studio feel
           osc.detune.setValueAtTime((idx - 2) * 4.5, time);
           osc.frequency.setValueAtTime(freq, time);
 
@@ -1839,7 +1847,6 @@
           osc.start(time);
           osc.stop(time + dur + 0.03);
 
-          // Rhodes subtle tine bell shimmer on attack
           if (tone === "rhodes" && idx >= notes.length - 2) {
             const tine = this.ctx.createOscillator();
             const tGain = this.ctx.createGain();
@@ -1922,7 +1929,6 @@
         this.activeBass = null;
       },
 
-      // Warm Boom Bap Electric/Upright Bass
       triggerBoomBapBass(time, midi, dur, dark = false) {
         if (!this.stems.bass) return;
         this.stopActiveBass(time);
@@ -1958,7 +1964,6 @@
         this.activeBass = { osc, subOsc, gain };
       },
 
-      // Tuned Trap 808 Sub Bass with harmonic growl (Bright vs Dark overdrive)
       trigger808(time, midi, dur = 0.65, aggressive = false) {
         if (!this.stems.bass) return;
         this.stopActiveBass(time);
@@ -1991,7 +1996,6 @@
         this.activeBass = { osc, gain };
       },
 
-      // Punchy MPC Kick (Boom Bap) / Tight Transient Kick (Trap)
       triggerKick(time, vel = 1.0, isTrap = false) {
         if (!this.stems.drums) return;
         const osc = this.ctx.createOscillator();
@@ -2014,7 +2018,6 @@
         osc.start(time);
         osc.stop(time + decay + 0.01);
 
-        // Beater transient click
         const clickNoise = this.ctx.createBufferSource();
         clickNoise.buffer = this.noiseBuffer;
         const clickFilter = this.ctx.createBiquadFilter();
@@ -2146,7 +2149,6 @@
         const swingOffset = (step % 2 === 1) ? (sixteenth * preset.swingRatio) : 0;
         const t = time + swingOffset;
 
-        // 1. Chords & Melody (64-step / 4-bar progression)
         const chordEv = preset.chords[step];
         if (chordEv) {
           this.triggerChord(t, chordEv.notes, chordEv.dur * (60 / bpm), chordEv.vel, preset.chordTone);
@@ -2156,7 +2158,6 @@
           this.triggerMelodyNote(t, melEv.note, melEv.dur * (60 / bpm), melEv.vel, preset.chordTone);
         }
 
-        // 2. Bass / 808
         if (isTrap && preset.bass808?.[step]) {
           const b = preset.bass808[step];
           this.trigger808(t, b.note, b.dur * (140 / bpm), this.currentBeat === "dark_trap");
@@ -2165,7 +2166,6 @@
           this.triggerBoomBapBass(t, b.note, b.dur * (90 / bpm), this.currentBeat === "dark_boombap");
         }
 
-        // 3. Drums (32-step pattern looped over 4 bars)
         const kickVel = preset.kick[drumStep];
         if (kickVel > 0) this.triggerKick(t, kickVel, isTrap);
 
@@ -2187,7 +2187,6 @@
           this.triggerHat(t, hatVal, false);
         }
 
-        // 4. UI Step & Chord Readout Sync
         const delayMs = Math.max(0, (t - this.ctx.currentTime) * 1000);
         setTimeout(() => {
           if (!this.isPlaying) return;
@@ -2437,9 +2436,16 @@
       return c;
     }
 
+    function countApproxLineSyllables(str) {
+      const ko = countHangulSyllables(str);
+      const enWords = (str.match(/[A-Za-z]+/g) || []);
+      const enSyl = enWords.reduce((sum, w) => sum + Math.max(1, Math.round(w.length / 3)), 0);
+      return ko + enSyl;
+    }
+
     function analyzeLyricsStructure(rawText, title = "", tags = [], note = "") {
       const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-      const syllableCounts = lines.map(countHangulSyllables).filter(n => n > 0);
+      const syllableCounts = lines.map(countApproxLineSyllables).filter(n => n > 0);
       const avgSyllables = syllableCounts.length
         ? Math.round(syllableCounts.reduce((a, b) => a + b, 0) / syllableCounts.length)
         : 12;
@@ -2505,7 +2511,7 @@
 
       $("studioDbStripText").textContent = LEARNED_DB.length > 0
         ? `내 영구 학습 DB ${LEARNED_DB.length}개 활성됨 · 작사 시 음절 호흡과 어휘 톤 자동 반영`
-        : `내 학습 DB가 비어 있습니다 · [02 // LYRICS TRAINER]에서 좋아하는 가사를 1개 이상 학습시키면 AI티가 훨씬 줄어듭니다.`;
+        : `내 학습 DB가 비어 있습니다 · [02 // LYRICS TRAINER]에서 좋아하는 가사를 1개 이상 학습시키면 스타일 싱크가 올라갑니다.`;
 
       $("dbSummaryText").textContent = `총 ${LEARNED_DB.length}개의 가사 스타일이 영구 저장되어 있습니다. (${cloudActive ? "IndexedDB + Supabase 클라우드 동기화 활성" : "IndexedDB 로컬 영구 저장 활성"})`;
 
@@ -2571,42 +2577,81 @@
     }
 
     /* =========================================================================
-       5. PROMPT BUILDER (SHORT LINES + ANTI-AI HUMANIZATION + KNOWLEDGE.JSON)
+       5. PROMPT BUILDER v2 (ZERO AI-PROP GIMMICK + NATURAL ENG CODE-SWITCHING)
     ========================================================================= */
     function getLineBreathSpec(mode) {
       if (mode === "tight") {
         return {
-          label: "한 줄당 한글 8~13음절 (3~4어절 이내의 짧은 컷)",
-          rule: "절대 한 줄을 긴 문장으로 쓰지 마라. 모든 행은 소리 내어 한 번에 툭 뱉을 수 있도록 한글 기준 8~13음절(공백 포함 15~20자 이내)로 짧게 끊어라. 길어질 것 같으면 다음 마디로 쪼개라."
+          label: "한 줄당 8~13음절 (한 호흡에 툭 뱉는 짧은 컷)",
+          rule: "한 줄을 절대 길게 늘여 쓰지 마라. 모든 행을 한 번에 뱉기 편한 8~13음절(3~4어절) 안팎으로 짧게 끊어라."
         };
       }
       if (mode === "loose") {
         return {
-          label: "한 줄당 한글 14~19음절 (싱잉·서사 호흡)",
-          rule: "각 행을 한글 기준 14~19음절 이내로 유지하고, 불필요한 접속사나 수식어를 줄여 리듬감을 살려라."
+          label: "한 줄당 14~19음절 (여유로운 싱잉·서사 호흡)",
+          rule: "각 행을 14~19음절 이내로 유지하되, 문장이 설명문처럼 늘어지지 않게 리듬 중심으로 끊어라."
         };
       }
       return {
-        label: "한 줄당 한글 11~16음절 (표준 1마디 호흡)",
-        rule: "각 행을 한글 기준 11~16음절(공백 포함 18~24자 이내)로 통일해 비트 위에 정확히 얹히게 작성하라."
+        label: "한 줄당 11~16음절 (표준 1마디 호흡)",
+        rule: "각 행을 11~16음절 내외로 맞춰 비트 위에 딱 떨어지게 작성하라."
       };
     }
 
-    function buildHumanizeDirectives(enabled, extraAvoid) {
+    function getEnglishMixSpec(mode) {
+      if (mode === "heavy") {
+        return {
+          label: "트렌디 한영 하이브리드 (40~55%)",
+          rule: "전체 가사의 40~55% 정도에 자연스러운 영어 구절·짧은 영문 라인·힙합 슬랭을 적극 섞어라. (예: 짧은 영어 훅/끝라임, 한 줄 전체 영문 컷, 한영 라임 매칭). 단, 번역기 돌린 듯한 문어체 영어는 피하고 실제 래퍼들이 쓰는 짧고 감각적인 구어체 영어만 써라."
+        };
+      }
+      if (mode === "minimal") {
+        return {
+          label: "한국어 중심 (5~15% 포인트 영어)",
+          rule: "한국어 중심으로 쓰되, 라임이나 리듬이 확 살아나는 포인트에만 짧은 영어 단어 2~4개를 자연스럽게 섞어라."
+        };
+      }
+      return {
+        label: "자연스러운 국힙 믹스 (20~35%)",
+        rule: "실제 한국 힙합 곡처럼 전체 가사의 20~35% 비중으로 영어를 자연스럽게 섞어라. 2~3마디마다 한 번 이상은 짧은 영어 구절이나 영단어를 줄 끝 라임·펀치라인에 배치해 한국어와 영어의 모음 라임과 바운스를 붙여라. (예: 짧은 영어 리액션, 2~4단어 영어 컷, 한영 라임 연결 — 단, 문어체·교과서 영어 금지)."
+      };
+    }
+
+    function sanitizeKnowledgeForPrompt(kbList) {
+      return (kbList || []).filter(item => {
+        if (!item) return false;
+        if (LEGACY_CLICHE_RULE_IDS.has(item.id)) return false;
+        const txt = `${item.title || ""} ${item.application || ""}`;
+        // Automatically filter out legacy prop/subway-station/anti-English traps from older knowledge.json files
+        if (/미납|영수증|캔커피|삼각김밥|김밥|2호선|억지 영어/.test(txt)) return false;
+        return true;
+      });
+    }
+
+    function buildHumanizeDirectives(enabled, extraAvoid, engSpec) {
       const userAvoid = extraAvoid ? extraAvoid.split(",").map(s => s.trim()).filter(Boolean) : [];
       const banned = [...AI_CLICHE_BLACKLIST, ...userAvoid];
 
       if (!enabled) {
-        return banned.length ? `금지 표현: ${banned.join(", ")}` : "";
+        return `${engSpec.rule}\n${banned.length ? `금지 표현: ${banned.join(", ")}` : ""}`;
       }
 
       return `
-[AI티 제거 및 한국어 실제 래퍼 화법 규칙 - 최우선 준수]
-1. 금지 상투어(절대 사용 금지): ${banned.join(", ")}
-2. 설명충 금지: "나는 ~해서 슬프다", "~하는 것 같아", "~인 걸까", "~하는 듯해" 같은 해설·추측형 어미를 절대 쓰지 마라.
-3. 구어체 압축: 실제 한국인이 녹음 부스에서 마이크에 대고 말하듯 조사(은/는/이/가/을/를)를 자연스럽게 생략하고, 짧은 명사구·동사 어간·반말 구어체로 툭툭 던져라.
-4. 날것의 디테일: 거창한 비유 대신 편의점 영수증, 식은 캔커피, 다 닳은 밑창, 충전기 선, 미납 문자 같은 손에 잡히는 사물과 행동만 써라.
-5. 출력 형식: 제목, [Verse 1], 설명, 괄호 지문, 마디 번호 없이 오직 가사 본문 줄바꿈만 출력하라.`;
+[AI티 완전 제거 · 실제 국힙 래퍼 메모장 톤 규칙 - 최우선 준수]
+1. 갑툭튀 사물·지명·숫자 강박 절대 금지:
+   - 사용자가 제시어·주제에 쓰지 않은 뜬금없는 지명(영등포역, 홍대, 강남, 신촌, 2호선 등), 고지서·미납 문자·편의점 영수증·식은 캔커피·삼각김밥·다 닳은 신발·반지하·배달 봉투 같은 'AI가 리얼한 척하려고 억지로 던지는 구질구질한 소품/지명'을 절대 넣지 마라.
+   - 갑자기 시간(새벽 3시 12분)이나 금액(3,800원)을 뜬금없이 끼워 넣지 마라. 오직 사용자가 준 제시어와 주제 맥락 안에서 자연스럽게 이어지는 말만 써라.
+2. AI 특유의 '시인/작문/대구법' 말투 금지:
+   - 모든 두 줄을 "A는 ~하고, B는 ~해" 식의 교과서 대구법이나 정갈한 비유로 맞추지 마라.
+   - "나는 ~해서 지쳐", "~인 것 같아", "~하는 걸까", "~일 뿐이야" 같은 감정 해설·일기장 어미를 금지한다.
+   - 마지막에 억지로 교훈을 주거나 뻔하게 희망을 외치며 끝내지 마라.
+3. 실제 녹음 부스 화법 (Attitude & Flow):
+   - 글짓기가 아니라 비트 틀어놓고 핸드폰 메모장에 뱉듯 써라. 조사(은/는/이/가/을/를)를 말하듯 자연스럽게 빼고, 짧은 단정문·반말 구어체·가벼운 호응어와 직설적인 태도로 리듬을 굴려라.
+   - 줄마다 호흡과 문장 구조에 살짝 변주를 줘서 기계처럼 균일해 보이지 않게 만들어라.
+4. 영어 가사 코드스위칭:
+   - ${engSpec.rule}
+5. 금지 상투어: ${banned.join(", ")}
+6. 출력 형식: 제목, [Verse 1], 마디 번호, 괄호 지문, 설명 없이 오직 순수 가사 본문만 출력하라.`;
     }
 
     function selectRelevantCorpus(keywords, topic) {
@@ -2631,7 +2676,7 @@
     ========================================================================= */
     async function callAI(systemPrompt, userPrompt, signal) {
       const provider = $("provider").value;
-      const temp = Math.min(1.2, Math.max(0.2, Number($("temperature").value) || 0.85));
+      const temp = Math.min(1.2, Math.max(0.2, Number($("temperature").value) || 0.90));
 
       if (provider === "gemini") {
         const apiKey = $("geminiKey").value.trim();
@@ -2710,7 +2755,7 @@
     }
 
     /* =========================================================================
-       7. 3-STEP VERSE PRODUCTION PIPELINE
+       7. 3-STEP VERSE PRODUCTION PIPELINE (ANTI-AI AUDIT v2)
     ========================================================================= */
     function showProgress(msg) {
       const box = $("progressBox");
@@ -2744,21 +2789,27 @@
       const rhyme = $("rhyme").value;
       const bars = Number($("length").value) || 16;
       const breathSpec = getLineBreathSpec($("lineBreath").value);
+      const engSpec = getEnglishMixSpec($("engMix").value);
       const humanizeOn = $("humanizeMode").checked;
       const threeStep = $("threeStepMode").checked && $("provider").value !== "webllm";
 
+      const currentBeatPreset = AutoBeatMachine.presets[AutoBeatMachine.currentBeat];
+      const currentBpm = Number($("drumBpm").value) || 92;
+      const beatContext = `${currentBeatPreset ? currentBeatPreset.name : "붐뱁"} / ${currentBpm} BPM`;
+
       const matchedCorpus = selectRelevantCorpus(keywords, topic);
-      const principlesText = KNOWLEDGE_DB.map(k => `- [${k.title}] ${k.application}`).join("\n");
+      const cleanPrinciples = sanitizeKnowledgeForPrompt(KNOWLEDGE_DB);
+      const principlesText = cleanPrinciples.map(k => `- [${k.title}] ${k.application}`).join("\n");
       const corpusText = matchedCorpus.length
         ? matchedCorpus.map(c =>
-            `[참고 스타일: ${c.title} / 평균 ${c.avgSyllables}음절 / 모음축: ${(c.topVowelAxes || []).join(",")}]\n예시 구절:\n${(c.sampleLines || []).slice(0, 5).join("\n")}`
+            `[참고 스타일: ${c.title} / 평균 ${c.avgSyllables}음절 / 모음축: ${(c.topVowelAxes || []).join(",")}${c.note ? ` / 메모: ${c.note}` : ""}]\n말투·호흡 참고(구절 베끼지 말고 어투와 리듬만 흡수):\n${(c.sampleLines || []).slice(0, 6).join("\n")}`
           ).join("\n\n")
-        : "없음 (기본 국힙 작사 원칙 적용)";
+        : "없음 (현역 국힙 스튜디오 톤 적용)";
 
-      $("knowledgeView").textContent = `적용된 기본 원칙 (${KNOWLEDGE_DB.length}개):\n${principlesText}\n\n적용된 내 학습 DB:\n${corpusText}`;
+      $("knowledgeView").textContent = `적용된 원칙 (${cleanPrinciples.length}개 · 구식 사물/지명 클리셰 규칙 자동 필터링됨):\n${principlesText}\n\n적용된 영어 믹스: ${engSpec.label}\n연동 비트 템포: ${beatContext}\n\n적용된 내 학습 DB:\n${corpusText}`;
 
-      const humanizeRules = buildHumanizeDirectives(humanizeOn, $("avoid").value);
-      const sysPrompt = `너는 한국 힙합 씬의 베테랑 리리시스트다. AI가 쓴 티가 전혀 나지 않는 날것의 한국어 랩 가사만 작성한다.\n${humanizeRules}\n\n[핵심 국힙 작사 원칙 - 최우선 반영]\n${principlesText}`;
+      const humanizeRules = buildHumanizeDirectives(humanizeOn, $("avoid").value, engSpec);
+      const sysPrompt = `너는 한국 힙합 씬에서 실제로 비트 위에 가사를 쓰는 현역 래퍼이자 고스트라이터다. 작문이나 시가 아니라, 실제 마이크 앞에서 뱉었을 때 가장 쿨하고 자연스럽게 꽂히는 날것의 국힙 가사만 쓴다.\n${humanizeRules}\n\n[핵심 작사 원칙]\n${principlesText}`;
 
       abortController = new AbortController();
       $("generateBtn").disabled = true;
@@ -2769,58 +2820,64 @@
         let finalLyrics = "";
 
         if (threeStep) {
-          showProgress("[1/3] 서사·장면 및 음절 호흡 설계 중...");
+          showProgress("[1/3] 화자 태도·한영 라임 축 및 플로우 설계 중...");
           const step1Prompt = `
-다음 조건으로 ${bars}마디 한국어 랩 벌스의 4마디 단위 전개 설계표만 간결히 작성해라.
+다음 조건으로 ${bars}마디 국힙 벌스의 핵심 방향(화자 태도, 메인 한·영 라임 축 3~4개, 4마디별 텐션 변화)만 짧게 메모해라.
+주의: 제시어와 주제에 없는 뜬금없는 지명·고지서·편의점 소품 등은 절대 기획하지 마라.
 - 제시어: ${keywords || "자유"}
-- 주제/상황: ${topic || "제시어 기반 현실 묘사"}
+- 주제/상황: ${topic || "제시어 기반 태도와 바이브"}
 - 장르/분위기: ${genre} / ${mood}
+- 현재 재생 비트 기준: ${beatContext}
 - 전개 방식: ${story}
-- 한 줄 길이 기준: ${breathSpec.label}
+- 영어 믹스: ${engSpec.label}
+- 한 줄 호흡: ${breathSpec.label}
 - 참고 학습 DB:\n${corpusText}`;
           blueprint = await callAI(sysPrompt, step1Prompt, abortController.signal);
           $("planView").textContent = blueprint;
 
-          showProgress("[2/3] 초안 벌스 작성 중 (짧은 한 호흡 · 구어체 적용)...");
+          showProgress("[2/3] 초안 벌스 작성 중 (메모장 구어체 · 한영 믹스 적용)...");
           const step2Prompt = `
-아래 설계표를 바탕으로 정확히 ${bars}줄(${bars}마디)의 한국어 랩 벌스 초안을 작성해라.
+아래 메모를 바탕으로 ${beatContext} 비트 위에 바로 뱉을 수 있는 정확히 ${bars}줄(${bars}마디)의 국힙 벌스 초안을 작성해라.
 [필수 규칙]
 1. ${breathSpec.rule}
-2. 라임 밀도: ${rhyme}
-3. 제시어(${keywords})를 억지스럽지 않게 장면 속에 녹여라.
-4. 4마디마다 빈 줄(엔터 1번)로 연을 구분해 총 ${bars}줄을 맞춰라.
-5. 가사 외 어떤 설명이나 제목, 마디 번호도 쓰지 마라.
+2. ${engSpec.rule}
+3. 라임 밀도: ${rhyme}
+4. 제시어(${keywords})는 자연스럽게 녹이되, 주제와 무관한 뜬금없는 역 이름·고지서·영수증·사물 나열은 절대 금지.
+5. 4마디마다 빈 줄(엔터 1번)로 연을 구분해 총 ${bars}줄을 맞춰라.
+6. 가사 본문 외 어떤 제목, 설명, 번호도 쓰지 마라.
 
-[서사 설계]
+[태도·라임 메모]
 ${blueprint}
 
 [참고 스타일]
 ${corpusText}`;
           const draft = await callAI(sysPrompt, step2Prompt, abortController.signal);
 
-          showProgress("[3/3] 긴 줄 압축 및 AI티 제거 최종 퇴고 중...");
+          showProgress("[3/3] AI티 정밀 검열 · 갑툭튀 사물 제거 · 한영 라임 최종 튜닝 중...");
           const step3Prompt = `
-아래 랩 가사 초안을 최종 퇴고해라.
-[퇴고 체크리스트]
-1. 길이 압축: ${breathSpec.rule} 한 줄이라도 길게 늘어진 문장이 있으면 핵심 단어만 남기고 짧게 잘라라.
-2. AI티 제거: 시적인 상투어, 설명투 어미(~것 같아, ~듯해, ~걸까), 어색한 번역투를 전부 실제 한국인이 말하는 구어체 컷으로 고쳐라.
-3. 라임 & 리듬: 각 줄 끝 모음 라임이 비트에 꽂히도록 다듬고, 정확히 ${bars}줄을 유지해라.
-4. 오직 최종 가사 본문만 출력해라.
+너는 프로듀서이자 까다로운 A&R이다. 아래 초안을 실제 래퍼가 쓴 것처럼 들리도록 싹 뜯어고쳐라.
+[최종 검열 체크리스트]
+1. 갑툭튀 사물/지명 제거: 주제와 상관없이 갑자기 튀어나온 지명(역 이름 등), 미납 고지서, 영수증, 식은 커피, 억지 숫자 같은 AI식 찌질한 디테일이 단 하나라도 있으면 즉시 삭제하고 화자의 태도·감정·움직임으로 바꿔라.
+2. AI 말투/대구법 파괴: 문어체, 번역투, 일기장 설명충(~것 같아, ~듯해, ~걸까), 기계적으로 똑같은 문장 구조 반복을 전부 실제 구어체 컷과 쿨한 어투로 교체해라.
+3. 영어 믹스 점검: ${engSpec.rule} 영어가 아예 없거나 너무 적다면, 흐름과 라임이 딱 붙는 자리에 세련된 짧은 영어 구절·단어를 자연스럽게 섞어라.
+4. 길이·호흡 압축: ${breathSpec.rule} 정확히 ${bars}줄(4마디마다 빈 줄)을 유지하고 오직 최종 가사만 출력해라.
 
 [초안]
 ${draft}`;
           finalLyrics = await callAI(sysPrompt, step3Prompt, abortController.signal);
         } else {
-          showProgress("벌스 생성 중 (짧은 한 호흡 · AI티 제거 필터 적용)...");
-          $("planView").textContent = "단일 패스 모드 사용됨 (3단계 모드 체크 시 상세 설계 생성)";
+          showProgress("벌스 생성 중 (AI티 제거 v2 · 한영 믹스 적용)...");
+          $("planView").textContent = "단일 패스 모드 사용됨 (3단계 모드 체크 시 태도·라임 설계 + AI티 검열 퇴고 적용)";
           const directPrompt = `
-다음 조건으로 정확히 ${bars}줄(${bars}마디)의 한국어 랩 벌스를 작성해라.
+${beatContext} 비트 위에 뱉을 정확히 ${bars}줄(${bars}마디)의 국힙 벌스를 작성해라.
 - 제시어: ${keywords || "자유"}
-- 주제/맥락: ${topic || "제시어 기반 현실 묘사"}
+- 주제/맥락: ${topic || "제시어 기반 태도와 바이브"}
 - 장르/분위기: ${genre} / ${mood}
 - 전개 방식: ${story}
 - 라임 밀도: ${rhyme}
 - 길이 제한: ${breathSpec.rule}
+- 영어 믹스: ${engSpec.rule}
+- 주제에 없는 뜬금없는 역 이름·고지서·영수증·생활 소품 억지 나열 금지.
 - 4마디마다 빈 줄로 구분하고, 가사 본문 외 어떤 말도 출력하지 마라.
 
 [참고 스타일]
@@ -2842,10 +2899,11 @@ ${corpusText}`;
 
         const actualLines = finalLyrics.split(/\r?\n/).filter(Boolean);
         const avgSyl = actualLines.length
-          ? Math.round(actualLines.map(countHangulSyllables).reduce((a, b) => a + b, 0) / actualLines.length)
+          ? Math.round(actualLines.map(countApproxLineSyllables).reduce((a, b) => a + b, 0) / actualLines.length)
           : 0;
+        const engLineCount = actualLines.filter(l => /[A-Za-z]{2,}/.test(l)).length;
 
-        $("verseMeta").textContent = `LINES: ${actualLines.length} BARS // AVG BREATH: ${avgSyl}음절/줄 // GENRE: ${genre}`;
+        $("verseMeta").textContent = `LINES: ${actualLines.length} BARS // AVG BREATH: ${avgSyl}음절/줄 // ENG LINES: ${engLineCount}/${actualLines.length} // BEAT: ${currentBpm} BPM`;
         $("learnFromOutputBtn").disabled = false;
       } catch (err) {
         if (err.name === "AbortError") {
@@ -2907,7 +2965,7 @@ ${corpusText}`;
       $("openaiBaseUrl").value = safeStorage.get("gs_openai_url") || "https://api.openai.com/v1/chat/completions";
       $("openaiKey").value = safeStorage.get("gs_openai_key") || "";
       $("openaiModel").value = safeStorage.get("gs_openai_model") || "gpt-4o-mini";
-      $("temperature").value = safeStorage.get("gs_temp") || "0.85";
+      $("temperature").value = safeStorage.get("gs_temp") || "0.90";
 
       $("sbUrl").value = safeStorage.get("gs_sb_url") || DEFAULT_SUPABASE_URL;
       $("sbKey").value = safeStorage.get("gs_sb_key") || DEFAULT_SUPABASE_ANON_KEY;
@@ -2936,10 +2994,11 @@ ${corpusText}`;
           }
         }
       } catch (_) {}
+      const cleanCount = sanitizeKnowledgeForPrompt(KNOWLEDGE_DB).length;
       const kbBadge = $("kbBadge");
       kbBadge.className = "badge ok";
-      kbBadge.innerHTML = `<span class="dot"></span>PRINCIPLES: ${KNOWLEDGE_DB.length}`;
-      $("kbDetailStatus").textContent = `현재 ${KNOWLEDGE_DB.length}개의 작사 원칙이 로드되어 있습니다.`;
+      kbBadge.innerHTML = `<span class="dot"></span>PRINCIPLES: ${cleanCount}`;
+      $("kbDetailStatus").textContent = `전체 ${KNOWLEDGE_DB.length}개 중 클리셰 유발 항목을 제외한 ${cleanCount}개 핵심 원칙이 활성 상태입니다.`;
     }
 
     function switchTab(tabName) {
@@ -3200,8 +3259,9 @@ ${corpusText}`;
             const parsed = JSON.parse(String(reader.result || "[]"));
             if (Array.isArray(parsed) && parsed.length) {
               KNOWLEDGE_DB = parsed;
-              $("kbBadge").innerHTML = `<span class="dot"></span>PRINCIPLES: ${KNOWLEDGE_DB.length}`;
-              $("kbDetailStatus").textContent = `사용자 knowledge.json (${KNOWLEDGE_DB.length}개 항목) 로드 완료.`;
+              const cleanCount = sanitizeKnowledgeForPrompt(KNOWLEDGE_DB).length;
+              $("kbBadge").innerHTML = `<span class="dot"></span>PRINCIPLES: ${cleanCount}`;
+              $("kbDetailStatus").textContent = `사용자 knowledge.json (${cleanCount}개 활성 원칙) 로드 완료.`;
             }
           } catch (_) {
             alert("JSON 형식이 올바르지 않습니다.");
