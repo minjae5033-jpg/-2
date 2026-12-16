@@ -193,72 +193,164 @@
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
 
-    /* STUDIO DRUM MACHINE BAR */
-    .drum-deck {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
-      padding: 14px 18px;
+    /* =====================================================================
+       PRO HARDWARE RACK: AUTO BEAT MACHINE // 오토비트머신
+    ===================================================================== */
+    .abm-rack {
+      background: linear-gradient(180deg, rgba(13, 15, 21, 0.84) 0%, rgba(8, 9, 13, 0.88) 100%);
+      border: 1px solid var(--border-strong);
+      border-top: 2px solid var(--accent);
       margin-bottom: 18px;
-      backdrop-filter: blur(3px);
+      backdrop-filter: blur(5px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .abm-top {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(5, 6, 9, 0.55);
     }
 
-    .drum-controls {
+    .abm-brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .abm-title-block {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .abm-kicker {
+      font-family: var(--futura);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .abm-title {
+      font-family: var(--futura);
+      font-size: 1.02rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .abm-live-dot {
+      width: 8px;
+      height: 8px;
+      background: #475569;
+      display: inline-block;
+      transition: background 0.15s, box-shadow 0.15s;
+    }
+
+    .abm-live-dot.playing {
+      background: var(--ok);
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.85);
+    }
+
+    .abm-viz-box {
+      border: 1px solid var(--border);
+      background: #050608;
+      padding: 3px 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #abmVisualizer {
+      display: block;
+      width: 150px;
+      height: 28px;
+    }
+
+    .abm-chord-readout {
+      font-family: var(--futura);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      min-width: 58px;
+      text-align: center;
+      border-left: 1px solid var(--border);
+      padding-left: 8px;
+    }
+
+    .abm-transport {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 10px;
     }
 
-    .drum-title {
+    .abm-play-btn {
+      background: var(--accent);
+      color: var(--accent-text);
+      border: 1px solid var(--accent);
+      padding: 10px 18px;
       font-family: var(--futura);
       font-size: 0.84rem;
       font-weight: 800;
       letter-spacing: 0.12em;
-      color: var(--accent);
+      text-transform: uppercase;
+      min-width: 132px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .abm-play-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .abm-play-btn.active {
+      background: rgba(239, 68, 68, 0.22);
+      color: #fecaca;
+      border-color: var(--err);
+    }
+
+    .abm-play-btn.active:hover {
+      background: rgba(239, 68, 68, 0.35);
+    }
+
+    .abm-control-unit {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(14, 16, 22, 0.9);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+    }
+
+    .abm-unit-label {
+      font-family: var(--futura);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--muted);
       text-transform: uppercase;
     }
 
-    .drum-select {
-      width: auto !important;
-      padding: 7px 11px !important;
-      font-size: 0.82rem !important;
-      font-family: var(--futura) !important;
-      font-weight: 700;
-    }
-
-    .bpm-box {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      padding: 4px 8px;
-    }
-
-    .bpm-box span {
-      font-family: var(--futura);
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--accent);
-      min-width: 58px;
-      text-align: center;
-    }
-
     .bpm-nudge {
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.06);
       border: 1px solid var(--border);
       color: var(--text);
       font-family: var(--futura);
       font-weight: 800;
-      font-size: 0.8rem;
-      width: 22px;
-      height: 22px;
+      font-size: 0.82rem;
+      width: 24px;
+      height: 24px;
       padding: 0;
       line-height: 1;
     }
@@ -268,42 +360,176 @@
       color: var(--accent);
     }
 
-    .led-wrap {
+    .abm-bpm-display {
+      font-family: var(--futura);
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      min-width: 64px;
+      text-align: center;
+      background: #050608;
+      border: 1px solid rgba(229, 169, 60, 0.35);
+      padding: 2px 6px;
+    }
+
+    .abm-pads {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (max-width: 780px) {
+      .abm-pads { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .abm-pad {
+      position: relative;
       display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      padding: 11px 13px;
+      background: rgba(18, 20, 27, 0.78);
+      border: 1px solid var(--border);
+      border-left: 3px solid rgba(140, 148, 170, 0.45);
+      color: var(--text);
+      text-align: left;
+      transition: border-color 0.15s, background 0.15s, transform 0.08s;
+    }
+
+    .abm-pad:hover {
+      background: rgba(28, 32, 42, 0.92);
+      border-color: var(--border-strong);
+    }
+
+    .abm-pad.active {
+      background: rgba(229, 169, 60, 0.14);
+      border-color: var(--accent);
+      border-left: 4px solid var(--accent);
+      box-shadow: inset 0 0 16px rgba(229, 169, 60, 0.12);
+    }
+
+    .abm-pad-head {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--futura);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+    }
+
+    .abm-pad.active .abm-pad-head {
+      color: var(--accent);
+    }
+
+    .abm-pad-name {
+      font-size: 0.96rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: var(--text);
+    }
+
+    .abm-pad-desc {
+      font-size: 0.73rem;
+      color: var(--muted);
+      letter-spacing: 0.01em;
+    }
+
+    .abm-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 18px;
+      background: rgba(6, 7, 10, 0.65);
+    }
+
+    .abm-mixer {
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 8px;
     }
 
-    .bar-tag {
+    .abm-stem-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
       font-family: var(--futura);
       font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      min-width: 44px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: rgba(229, 169, 60, 0.12);
+      border: 1px solid rgba(229, 169, 60, 0.65);
+      color: #fde68a;
+    }
+
+    .abm-stem-btn .stem-led {
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      box-shadow: 0 0 6px rgba(229, 169, 60, 0.8);
+    }
+
+    .abm-stem-btn.muted {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: var(--border);
+      color: #64748b;
+    }
+
+    .abm-stem-btn.muted .stem-led {
+      background: #475569;
+      box-shadow: none;
+    }
+
+    .led-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      max-width: 440px;
+      min-width: 240px;
+    }
+
+    .bar-tag {
+      font-family: var(--futura);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      min-width: 56px;
     }
 
     .step-leds {
       display: grid;
       grid-template-columns: repeat(16, 1fr);
       gap: 3px;
-      min-width: 200px;
+      flex: 1;
     }
 
     .step-led {
-      height: 12px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid var(--border);
+      height: 14px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(90, 96, 114, 0.5);
     }
 
     .step-led.beat-mark {
-      border-top: 2px solid rgba(229, 169, 60, 0.65);
+      border-top: 2px solid rgba(229, 169, 60, 0.75);
     }
 
     .step-led.active {
       background: var(--accent);
       border-color: var(--accent);
-      box-shadow: 0 0 8px rgba(229, 169, 60, 0.75);
+      box-shadow: 0 0 9px rgba(229, 169, 60, 0.85);
     }
 
     .grid-2 {
@@ -708,25 +934,97 @@
 
     <!-- TAB 1: VERSE STUDIO -->
     <section id="tab-studio" class="tab-panel active">
-      <!-- PRO STUDIO DRUM MACHINE -->
-      <div class="drum-deck">
-        <div class="drum-controls">
-          <span class="drum-title">BEAT MACHINE // 드럼머신</span>
-          <select id="drumStyle" class="drum-select" aria-label="드럼 스타일">
-            <option value="boombap">붐뱁 (BOOM BAP · MPC)</option>
-            <option value="trap">트랩 (TRAP · 808)</option>
-          </select>
-          <div class="bpm-box">
-            <button type="button" id="bpmDownBtn" class="bpm-nudge" title="-1 BPM">-</button>
-            <span id="bpmLabel">90 BPM</span>
-            <button type="button" id="bpmUpBtn" class="bpm-nudge" title="+1 BPM">+</button>
-            <input id="drumBpm" type="range" min="60" max="180" step="1" value="90" style="width:105px;" />
+      <!-- PRO STUDIO RACK: AUTO BEAT MACHINE // 오토비트머신 -->
+      <div class="abm-rack" aria-label="오토비트머신">
+        <div class="abm-top">
+          <div class="abm-brand-wrap">
+            <div class="abm-title-block">
+              <span class="abm-kicker">STUDIO INSTRUMENTAL ENGINE // 4-BAR FULL LOOP</span>
+              <span class="abm-title">
+                <span id="abmLiveDot" class="abm-live-dot"></span>
+                AUTO BEAT MACHINE // 오토비트머신
+              </span>
+            </div>
+            <div class="abm-viz-box" title="실시간 오디오 레벨 및 현재 코드">
+              <canvas id="abmVisualizer" width="150" height="28"></canvas>
+              <span id="abmChordReadout" class="abm-chord-readout">Fmaj9</span>
+            </div>
           </div>
-          <button type="button" id="drumToggleBtn" class="primary" style="padding:7px 14px; font-size:0.78rem;">▶ PLAY BEAT</button>
+
+          <div class="abm-transport">
+            <button type="button" id="drumToggleBtn" class="abm-play-btn">▶ PLAY BEAT</button>
+
+            <div class="abm-control-unit">
+              <span class="abm-unit-label">TEMPO</span>
+              <button type="button" id="bpmDownBtn" class="bpm-nudge" title="-1 BPM">-</button>
+              <span id="bpmLabel" class="abm-bpm-display">92 BPM</span>
+              <button type="button" id="bpmUpBtn" class="bpm-nudge" title="+1 BPM">+</button>
+              <input id="drumBpm" type="range" min="60" max="180" step="1" value="92" style="width:92px;" aria-label="BPM 조절" />
+            </div>
+
+            <div class="abm-control-unit">
+              <span class="abm-unit-label">VOL</span>
+              <input id="abmVolume" type="range" min="0" max="100" step="1" value="85" style="width:68px;" aria-label="마스터 볼륨" />
+            </div>
+          </div>
         </div>
-        <div class="led-wrap">
-          <span id="barIndicator" class="bar-tag">BAR 1/2</span>
-          <div id="stepLeds" class="step-leds" title="16-Step Beat Monitor"></div>
+
+        <div class="abm-pads" role="radiogroup" aria-label="비트 스타일 선택">
+          <button type="button" class="abm-pad active" data-beat="bright_boombap">
+            <div class="abm-pad-head">
+              <span>BEAT 01 // 92 BPM</span>
+              <span>C MAJ · JAZZ</span>
+            </div>
+            <div class="abm-pad-name">밝은 붐뱁</div>
+            <div class="abm-pad-desc">재즈 로즈 코드 · 그루브 베이스 · MPC 스윙</div>
+          </button>
+
+          <button type="button" class="abm-pad" data-beat="dark_boombap">
+            <div class="abm-pad-head">
+              <span>BEAT 02 // 86 BPM</span>
+              <span>C MIN · GRITTY</span>
+            </div>
+            <div class="abm-pad-name">어두운 붐뱁</div>
+            <div class="abm-pad-desc">마이너 로파이 건반 · 묵직한 베이스 · 하드 스네어</div>
+          </button>
+
+          <button type="button" class="abm-pad" data-beat="bright_trap">
+            <div class="abm-pad-head">
+              <span>BEAT 03 // 138 BPM</span>
+              <span>F MAJ · PLUGG</span>
+            </div>
+            <div class="abm-pad-name">밝은 트랩</div>
+            <div class="abm-pad-desc">멜로딕 플럭 &amp; 패드 · 바운스 808 · 하이햇 롤</div>
+          </button>
+
+          <button type="button" class="abm-pad" data-beat="dark_trap">
+            <div class="abm-pad-head">
+              <span>BEAT 04 // 142 BPM</span>
+              <span>F MIN · DARK 808</span>
+            </div>
+            <div class="abm-pad-name">다크 트랩</div>
+            <div class="abm-pad-desc">다크 벨 아르페지오 · 디스토션 808 · 트리플렛 롤</div>
+          </button>
+        </div>
+
+        <div class="abm-bottom">
+          <div class="abm-mixer">
+            <span class="abm-unit-label" style="margin-right:4px;">CHANNELS</span>
+            <button type="button" class="abm-stem-btn" data-stem="drums" title="드럼 켜기/끄기">
+              <span class="stem-led"></span>DRUMS
+            </button>
+            <button type="button" class="abm-stem-btn" data-stem="bass" title="베이스/808 켜기/끄기">
+              <span class="stem-led"></span>BASS / 808
+            </button>
+            <button type="button" class="abm-stem-btn" data-stem="chords" title="코드 및 멜로디 켜기/끄기">
+              <span class="stem-led"></span>CHORDS &amp; MEL
+            </button>
+          </div>
+
+          <div class="led-wrap">
+            <span id="barIndicator" class="bar-tag">BAR 1/4</span>
+            <div id="stepLeds" class="step-leds" title="16-Step Beat Monitor"></div>
+          </div>
         </div>
       </div>
 
@@ -862,7 +1160,7 @@
           <div id="studioInfoBox" class="info-box"></div>
 
           <div id="verseOutput" class="verse-output empty">제시어와 맥락을 입력하고 [GENERATE VERSE]를 누르세요.
-상단 'BEAT MACHINE'에서 붐뱁(MPC) 또는 트랩(808) 비트를 틀어놓고 바로 랩을 뱉어보며 길이를 체크할 수 있습니다.</div>
+상단 '오토비트머신'에서 밝은 붐뱁 · 어두운 붐뱁 · 밝은 트랩 · 다크 트랩 풀 비트를 틀어놓고 바로 랩을 뱉어볼 수 있습니다.</div>
 
           <div id="verseMeta" class="meta-bar"></div>
 
@@ -1157,67 +1455,223 @@
     let currentWebllmModel = "";
 
     /* =========================================================================
-       1. STUDIO-GRADE WEB AUDIO DRUM ENGINE (MPC BOOM BAP & 808 TRAP · 32-STEP)
+       1. AUTO BEAT MACHINE // 오토비트머신 (4 FULL MUSICAL HIP-HOP BEATS · 64-STEP)
+          - Bright Boom Bap (Jazz Rhodes + Groovy Bass + Swung MPC Drums)
+          - Dark Boom Bap   (Gritty Minor Keys + Eerie Motif + Deep Bass + Hard Drums)
+          - Bright Trap     (Plugg Synth & Pad + Bouncy 808 + Crisp Trap Drums)
+          - Dark Trap       (Phrygian Dark Bell Arp + Distorted 808 + Aggressive Rolls)
     ========================================================================= */
-    const DrumMachine = {
+    function midiToFreq(midi) {
+      return 440 * Math.pow(2, (midi - 69) / 12);
+    }
+
+    const AutoBeatMachine = {
       ctx: null,
       masterInput: null,
+      masterGain: null,
+      reverbInput: null,
+      analyser: null,
       noiseBuffer: null,
-      active808: null,
+      softDriveCurve: null,
+      hardDriveCurve: null,
+      activeBass: null,
       isPlaying: false,
+      currentBeat: "bright_boombap",
       currentStep: 0,
       timerId: null,
+      vizFrameId: null,
       nextNoteTime: 0,
+      stems: {
+        drums: true,
+        bass: true,
+        chords: true
+      },
 
-      // 32-step (2-bar) authentic producer patterns with velocity & pitch
-      patterns: {
-        boombap: {
-          defaultBpm: 90,
-          swingRatio: 0.24, // Classic MPC 58% swing feel on odd 16th steps
-          // Bar 1 (0..15) + Bar 2 (16..31)
+      presets: {
+        bright_boombap: {
+          name: "밝은 붐뱁",
+          isTrap: false,
+          defaultBpm: 92,
+          swingRatio: 0.24,
+          chordTone: "rhodes",
+          chordNames: ["Fmaj9", "Em7", "Dm9", "Cmaj9"],
+          chords: {
+            0:  { notes: [53, 57, 60, 64, 67], dur: 1.7, vel: 0.85 },
+            10: { notes: [53, 57, 60, 64, 67], dur: 0.65, vel: 0.62 },
+            16: { notes: [52, 55, 59, 62, 67], dur: 1.7, vel: 0.85 },
+            26: { notes: [52, 55, 59, 62, 67], dur: 0.65, vel: 0.62 },
+            32: { notes: [50, 53, 57, 60, 64], dur: 1.7, vel: 0.85 },
+            42: { notes: [50, 53, 57, 60, 64], dur: 0.65, vel: 0.64 },
+            48: { notes: [48, 52, 55, 59, 62], dur: 1.25, vel: 0.85 },
+            58: { notes: [55, 59, 62, 65, 69], dur: 0.75, vel: 0.72 }
+          },
+          melody: {
+            6:  { note: 72, dur: 0.45, vel: 0.42 },
+            14: { note: 74, dur: 0.35, vel: 0.38 },
+            22: { note: 71, dur: 0.45, vel: 0.42 },
+            30: { note: 69, dur: 0.35, vel: 0.38 },
+            38: { note: 67, dur: 0.45, vel: 0.40 },
+            46: { note: 72, dur: 0.35, vel: 0.42 },
+            54: { note: 71, dur: 0.45, vel: 0.44 },
+            60: { note: 67, dur: 0.45, vel: 0.40 }
+          },
+          bass: {
+            0:  { note: 41, dur: 0.65 }, 7:  { note: 41, dur: 0.35 }, 10: { note: 45, dur: 0.45 }, 14: { note: 43, dur: 0.25 },
+            16: { note: 40, dur: 0.65 }, 23: { note: 40, dur: 0.35 }, 26: { note: 43, dur: 0.45 }, 30: { note: 40, dur: 0.25 },
+            32: { note: 38, dur: 0.65 }, 39: { note: 38, dur: 0.35 }, 42: { note: 45, dur: 0.45 }, 46: { note: 41, dur: 0.25 },
+            48: { note: 36, dur: 0.65 }, 55: { note: 36, dur: 0.35 }, 58: { note: 43, dur: 0.45 }, 62: { note: 40, dur: 0.28 }
+          },
+          // 32-step drum groove (repeats twice across 4 bars)
           kick: [
-            1.0, 0,   0,   0,    0,   0,   0,   0.78, 0,   0,   0.95, 0,   0,   0,   0,   0.45,
-            1.0, 0,   0,   0.52, 0,   0,   0,   0.82, 0,   0.65, 0.95, 0,  0,   0,   0.6, 0
+            1.0, 0, 0, 0,   0, 0, 0, 0.78,  0, 0, 0.95, 0,  0, 0, 0, 0.45,
+            1.0, 0, 0, 0.5, 0, 0, 0, 0.82,  0, 0.62, 0.95, 0, 0, 0, 0.58, 0
           ],
           snare: [
-            0,   0,   0,   0,    1.0, 0,   0,   0,    0,   0,   0,    0,   1.0, 0,   0,   0,
-            0,   0,   0,   0,    1.0, 0,   0,   0,    0,   0,   0,    0,   1.0, 0,   0,   0.38
+            0, 0, 0, 0,  1.0, 0, 0, 0,  0, 0, 0, 0,  1.0, 0, 0, 0,
+            0, 0, 0, 0,  1.0, 0, 0, 0,  0, 0, 0, 0,  1.0, 0, 0, 0.42
           ],
           hat: [
-            0.85, 0,  0.55, 0,   0.9, 0,   0.5, 0,    0.85, 0,  0.55, 0,   0.9, 0,   0,   0.48,
-            0.85, 0,  0.55, 0,   0.9, 0,   0.5, 0.42, 0.85, 0,  0.55, 0,   0.9, 0,   0.6, 0.52
+            0.85, 0, 0.52, 0,  0.9, 0, 0.48, 0,    0.85, 0, 0.52, 0,  0.9, 0, 0, 0.48,
+            0.85, 0, 0.52, 0,  0.9, 0, 0.48, 0.42, 0.85, 0, 0.52, 0,  0.9, 0, 0.58, 0.5
           ],
           openHat: [
-            0,   0,   0,   0,    0,   0,   0,   0,    0,   0,   0,    0,   0,   0,   0.75, 0,
-            0,   0,   0,   0,    0,   0,   0,   0,    0,   0,   0,    0,   0,   0,   0,    0
-          ],
-          bass808: null
+            0, 0, 0, 0,  0, 0, 0, 0,  0, 0, 0, 0,  0, 0, 0.72, 0,
+            0, 0, 0, 0,  0, 0, 0, 0,  0, 0, 0, 0,  0, 0, 0, 0
+          ]
         },
-        trap: {
-          defaultBpm: 140,
-          swingRatio: 0,
-          // Punchy top-kick layered with tuned 808 sub
+
+        dark_boombap: {
+          name: "어두운 붐뱁",
+          isTrap: false,
+          defaultBpm: 86,
+          swingRatio: 0.28,
+          chordTone: "dark_keys",
+          chordNames: ["Cm9", "Fm7", "Abmaj7", "G7b9"],
+          chords: {
+            0:  { notes: [48, 51, 55, 58, 62], dur: 2.1, vel: 0.9 },
+            16: { notes: [41, 48, 51, 53, 56], dur: 2.1, vel: 0.88 },
+            32: { notes: [44, 48, 51, 55, 58], dur: 2.1, vel: 0.88 },
+            48: { notes: [43, 47, 50, 53, 56], dur: 1.75, vel: 0.92 }
+          },
+          melody: {
+            4:  { note: 67, dur: 0.65, vel: 0.55 },
+            10: { note: 68, dur: 0.55, vel: 0.52 },
+            14: { note: 67, dur: 0.45, vel: 0.45 },
+            20: { note: 63, dur: 0.70, vel: 0.54 },
+            28: { note: 62, dur: 0.60, vel: 0.48 },
+            36: { note: 67, dur: 0.65, vel: 0.55 },
+            44: { note: 63, dur: 0.55, vel: 0.50 },
+            52: { note: 62, dur: 0.75, vel: 0.58 },
+            60: { note: 59, dur: 0.60, vel: 0.52 }
+          },
+          bass: {
+            0:  { note: 36, dur: 0.85 }, 8:  { note: 36, dur: 0.45 }, 11: { note: 43, dur: 0.45 },
+            16: { note: 41, dur: 0.85 }, 24: { note: 39, dur: 0.45 }, 27: { note: 36, dur: 0.45 },
+            32: { note: 44, dur: 0.85 }, 40: { note: 43, dur: 0.45 }, 43: { note: 41, dur: 0.45 },
+            48: { note: 43, dur: 0.85 }, 56: { note: 38, dur: 0.45 }, 60: { note: 43, dur: 0.40 }
+          },
           kick: [
-            1.0, 0,   0,   0,    0,   0,   0.92, 0,   0,   0,   0,   0.88, 0,   0,   0,   0,
-            1.0, 0,   0,   0.75, 0,   0,   0.95, 0,   0,   0,   0.9, 0,    0,   0,   0.82, 0
-          ],
-          // 1 = normal 16th, 2 = 32nd double roll, 3 = rapid triplet roll
-          hat: [
-            0.85, 0.45, 0.72, 0.45,  0.85, 0.45, 2,    0.55,  0.85, 0.45, 0.72, 0.45,  0.85, 0.45, 0.72, 0.5,
-            0.85, 0.45, 0.72, 0.45,  3,    0.5,  0.75, 0.45,  0.85, 0.45, 2,    0.55,  0.85, 2,    2,    0.65
+            1.0, 0, 0, 0,    0, 0, 0, 0.85,  0, 0, 1.0, 0,   0, 0, 0, 0,
+            1.0, 0, 0, 0.58, 0, 0, 0, 0.88,  0, 0, 0.95, 0.62, 0, 0, 0, 0.45
           ],
           snare: [
-            0,   0,   0,   0,    0,   0,   0,   0,    1.0, 0,   0,   0,    0,   0,   0,   0,
-            0,   0,   0,   0,    0,   0,   0,   0,    1.0, 0,   0,   0,    0,   0,   0.45, 0
+            0, 0, 0, 0,  1.0, 0, 0, 0,  0, 0, 0, 0,  1.0, 0, 0, 0,
+            0, 0, 0, 0,  1.0, 0, 0, 0,  0, 0, 0, 0,  1.0, 0, 0.45, 0
+          ],
+          hat: [
+            0.8, 0, 0.42, 0,  0.85, 0, 0.45, 0,  0.8, 0, 0.42, 0,  0.85, 0, 0.48, 0,
+            0.8, 0, 0.42, 0,  0.85, 0, 0.45, 0,  0.8, 0, 0.42, 0,  0.85, 0, 0, 0.5
           ],
           openHat: [
-            0,   0,   0,   0,    0,   0,   0.65, 0,   0,   0,   0,   0,    0,   0,   0.65, 0,
-            0,   0,   0,   0,    0,   0,   0.65, 0,   0,   0,   0,   0,    0,   0,   0,    0
+            0, 0, 0, 0,  0, 0, 0, 0,  0, 0, 0, 0,  0, 0, 0, 0,
+            0, 0, 0, 0,  0, 0, 0, 0,  0, 0, 0, 0,  0, 0, 0.7, 0
+          ]
+        },
+
+        bright_trap: {
+          name: "밝은 트랩",
+          isTrap: true,
+          defaultBpm: 138,
+          swingRatio: 0,
+          chordTone: "bright_plugg",
+          chordNames: ["Bbmaj7", "Am7", "Gm9", "C9"],
+          chords: {
+            0:  { notes: [58, 62, 65, 69], dur: 1.55, vel: 0.72 },
+            16: { notes: [57, 60, 64, 67], dur: 1.55, vel: 0.72 },
+            32: { notes: [55, 58, 62, 65, 69], dur: 1.55, vel: 0.72 },
+            48: { notes: [60, 64, 67, 70, 74], dur: 1.55, vel: 0.72 }
+          },
+          melody: {
+            0:  { note: 74, dur: 0.25, vel: 0.55 }, 3:  { note: 77, dur: 0.25, vel: 0.50 }, 6:  { note: 81, dur: 0.35, vel: 0.58 }, 12: { note: 79, dur: 0.30, vel: 0.50 },
+            16: { note: 72, dur: 0.25, vel: 0.55 }, 19: { note: 76, dur: 0.25, vel: 0.50 }, 22: { note: 79, dur: 0.35, vel: 0.58 }, 28: { note: 76, dur: 0.30, vel: 0.48 },
+            32: { note: 74, dur: 0.25, vel: 0.55 }, 35: { note: 77, dur: 0.25, vel: 0.50 }, 38: { note: 81, dur: 0.35, vel: 0.58 }, 44: { note: 77, dur: 0.30, vel: 0.50 },
+            48: { note: 76, dur: 0.25, vel: 0.55 }, 51: { note: 79, dur: 0.25, vel: 0.52 }, 54: { note: 82, dur: 0.35, vel: 0.60 }, 60: { note: 79, dur: 0.30, vel: 0.52 }
+          },
+          bass808: {
+            0:  { note: 34, dur: 0.55 }, 6:  { note: 34, dur: 0.45 }, 11: { note: 41, dur: 0.40 },
+            16: { note: 33, dur: 0.55 }, 22: { note: 33, dur: 0.45 }, 27: { note: 40, dur: 0.40 },
+            32: { note: 31, dur: 0.55 }, 38: { note: 31, dur: 0.45 }, 43: { note: 38, dur: 0.40 },
+            48: { note: 36, dur: 0.55 }, 54: { note: 36, dur: 0.45 }, 58: { note: 43, dur: 0.35 }, 62: { note: 40, dur: 0.30 }
+          },
+          kick: [
+            1.0, 0, 0, 0,  0, 0, 0.9, 0,   0, 0, 0, 0.85,  0, 0, 0, 0,
+            1.0, 0, 0, 0,  0, 0, 0.92, 0,  0, 0, 0.85, 0,  0, 0, 0.78, 0
           ],
-          // Tuned 808 notes in Hz (F1=43.65, G#1=51.91, C2=65.41, C#2=69.30)
-          bass808: [
-            43.65, 0, 0,   0,    0,   0,   43.65, 0,  0,   0,   0,   51.91, 0,   0,   0,   0,
-            43.65, 0, 0,   43.65, 0,  0,   65.41, 0,  0,   0,   69.30, 0,  0,   0,   51.91, 0
+          snare: [
+            0, 0, 0, 0,  0, 0, 0, 0,  1.0, 0, 0, 0,  0, 0, 0, 0,
+            0, 0, 0, 0,  0, 0, 0, 0,  1.0, 0, 0, 0,  0, 0, 0.42, 0
+          ],
+          hat: [
+            0.82, 0.42, 0.68, 0.42,  0.82, 0.42, 2, 0.52,  0.82, 0.42, 0.68, 0.42,  0.82, 0.42, 0.68, 0.48,
+            0.82, 0.42, 0.68, 0.42,  0.82, 2, 0.7, 0.45,   0.82, 0.42, 0.68, 0.42,  0.82, 2, 2, 0.6
+          ],
+          openHat: [
+            0, 0, 0, 0,  0, 0, 0.6, 0,  0, 0, 0, 0,  0, 0, 0.6, 0,
+            0, 0, 0, 0,  0, 0, 0.6, 0,  0, 0, 0, 0,  0, 0, 0, 0
+          ]
+        },
+
+        dark_trap: {
+          name: "다크 트랩",
+          isTrap: true,
+          defaultBpm: 142,
+          swingRatio: 0,
+          chordTone: "dark_bell",
+          chordNames: ["Fm", "Fm(b9)", "Dbmaj7", "C7b9"],
+          chords: {
+            0:  { notes: [53, 56, 60], dur: 1.55, vel: 0.74 },
+            16: { notes: [53, 56, 61], dur: 1.55, vel: 0.74 },
+            32: { notes: [49, 53, 56, 60], dur: 1.55, vel: 0.74 },
+            48: { notes: [48, 52, 55, 61], dur: 1.55, vel: 0.76 }
+          },
+          // Ominous Phrygian / Harmonic minor bell arpeggio
+          melody: {
+            0:  { note: 65, dur: 0.35, vel: 0.64 }, 4:  { note: 68, dur: 0.35, vel: 0.58 }, 8:  { note: 72, dur: 0.35, vel: 0.62 }, 12: { note: 73, dur: 0.35, vel: 0.68 },
+            16: { note: 72, dur: 0.35, vel: 0.62 }, 20: { note: 68, dur: 0.35, vel: 0.58 }, 24: { note: 66, dur: 0.40, vel: 0.66 }, 28: { note: 65, dur: 0.35, vel: 0.60 },
+            32: { note: 65, dur: 0.35, vel: 0.64 }, 36: { note: 68, dur: 0.35, vel: 0.58 }, 40: { note: 73, dur: 0.35, vel: 0.66 }, 44: { note: 72, dur: 0.35, vel: 0.62 },
+            48: { note: 72, dur: 0.35, vel: 0.65 }, 52: { note: 67, dur: 0.35, vel: 0.60 }, 56: { note: 66, dur: 0.38, vel: 0.68 }, 60: { note: 64, dur: 0.40, vel: 0.64 }
+          },
+          bass808: {
+            0:  { note: 29, dur: 0.62 }, 6:  { note: 29, dur: 0.50 }, 11: { note: 32, dur: 0.45 },
+            16: { note: 29, dur: 0.58 }, 19: { note: 29, dur: 0.38 }, 22: { note: 30, dur: 0.52 }, 28: { note: 29, dur: 0.40 },
+            32: { note: 37, dur: 0.62 }, 38: { note: 37, dur: 0.50 }, 43: { note: 36, dur: 0.45 },
+            48: { note: 36, dur: 0.58 }, 54: { note: 32, dur: 0.48 }, 58: { note: 31, dur: 0.42 }, 62: { note: 30, dur: 0.35 }
+          },
+          kick: [
+            1.0, 0, 0, 0,    0, 0, 0.94, 0,  0, 0, 0, 0.9,  0, 0, 0, 0,
+            1.0, 0, 0, 0.78, 0, 0, 0.95, 0,  0, 0, 0.92, 0, 0, 0, 0.85, 0
+          ],
+          snare: [
+            0, 0, 0, 0,  0, 0, 0, 0,  1.0, 0, 0, 0,  0, 0, 0, 0,
+            0, 0, 0, 0,  0, 0, 0, 0,  1.0, 0, 0, 0,  0, 0, 0.48, 0
+          ],
+          hat: [
+            0.88, 0.46, 0.74, 0.46,  0.88, 0.46, 2, 0.58,  0.88, 0.46, 0.74, 0.46,  0.88, 0.46, 0.74, 0.52,
+            0.88, 0.46, 0.74, 0.46,  3, 0.52, 0.78, 0.46,  0.88, 0.46, 2, 0.58,     0.88, 2, 3, 0.68
+          ],
+          openHat: [
+            0, 0, 0, 0,  0, 0, 0.68, 0,  0, 0, 0, 0,  0, 0, 0.68, 0,
+            0, 0, 0, 0,  0, 0, 0.68, 0,  0, 0, 0, 0,  0, 0, 0, 0
           ]
         }
       },
@@ -1232,10 +1686,11 @@
           d.id = `led-${i}`;
           wrap.appendChild(d);
         }
+        this.drawIdleVisualizer();
       },
 
       makeDistortionCurve(amount = 18) {
-        const samples = 44100;
+        const samples = 2048;
         const curve = new Float32Array(samples);
         const deg = Math.PI / 180;
         for (let i = 0; i < samples; ++i) {
@@ -1245,112 +1700,285 @@
         return curve;
       },
 
+      createRoomImpulse(ctx, seconds = 1.05, decay = 2.6) {
+        const len = Math.floor(ctx.sampleRate * seconds);
+        const impulse = ctx.createBuffer(2, len, ctx.sampleRate);
+        for (let ch = 0; ch < 2; ch++) {
+          const data = impulse.getChannelData(ch);
+          for (let i = 0; i < len; i++) {
+            const env = Math.pow(1 - i / len, decay);
+            data[i] = (Math.random() * 2 - 1) * env;
+          }
+        }
+        return impulse;
+      },
+
       ensureAudio() {
         if (!this.ctx) {
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
           this.ctx = new AudioCtx();
 
-          // Reusable 1-second noise buffer
           const len = this.ctx.sampleRate;
           this.noiseBuffer = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
           const data = this.noiseBuffer.getChannelData(0);
           for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
 
-          // Master saturation + bus compressor so drums hit hard like an MPC/limiter
+          this.softDriveCurve = this.makeDistortionCurve(14);
+          this.hardDriveCurve = this.makeDistortionCurve(38);
+
+          // Master Bus: Saturator -> Compressor -> Master Gain -> Analyser -> Destination
           const saturator = this.ctx.createWaveShaper();
-          saturator.curve = this.makeDistortionCurve(14);
+          saturator.curve = this.softDriveCurve;
           saturator.oversample = "2x";
 
           const comp = this.ctx.createDynamicsCompressor();
-          comp.threshold.setValueAtTime(-12, this.ctx.currentTime);
+          comp.threshold.setValueAtTime(-13, this.ctx.currentTime);
           comp.knee.setValueAtTime(10, this.ctx.currentTime);
-          comp.ratio.setValueAtTime(4.5, this.ctx.currentTime);
-          comp.attack.setValueAtTime(0.003, this.ctx.currentTime);
-          comp.release.setValueAtTime(0.12, this.ctx.currentTime);
+          comp.ratio.setValueAtTime(4.2, this.ctx.currentTime);
+          comp.attack.setValueAtTime(0.004, this.ctx.currentTime);
+          comp.release.setValueAtTime(0.14, this.ctx.currentTime);
 
-          const masterGain = this.ctx.createGain();
-          masterGain.gain.setValueAtTime(0.92, this.ctx.currentTime);
+          this.masterGain = this.ctx.createGain();
+          const vol = (Number($("abmVolume")?.value ?? 85) / 100) * 0.92;
+          this.masterGain.gain.setValueAtTime(vol, this.ctx.currentTime);
+
+          this.analyser = this.ctx.createAnalyser();
+          this.analyser.fftSize = 64;
+          this.analyser.smoothingTimeConstant = 0.78;
 
           saturator.connect(comp);
-          comp.connect(masterGain);
-          masterGain.connect(this.ctx.destination);
+          comp.connect(this.masterGain);
+          this.masterGain.connect(this.analyser);
+          this.analyser.connect(this.ctx.destination);
           this.masterInput = saturator;
+
+          // Studio Room Reverb Send for Chords & Melody
+          const convolver = this.ctx.createConvolver();
+          convolver.buffer = this.createRoomImpulse(this.ctx, 1.1, 2.7);
+          const revFilter = this.ctx.createBiquadFilter();
+          revFilter.type = "lowpass";
+          revFilter.frequency.setValueAtTime(3400, this.ctx.currentTime);
+          const revGain = this.ctx.createGain();
+          revGain.gain.setValueAtTime(0.32, this.ctx.currentTime);
+
+          this.reverbInput = convolver;
+          convolver.connect(revFilter);
+          revFilter.connect(revGain);
+          revGain.connect(this.masterInput);
         }
         if (this.ctx.state === "suspended") {
           this.ctx.resume();
         }
       },
 
-      // Punchy acoustic MPC kick (Boom Bap) or tight transient kick (Trap)
-      triggerKick(time, vel = 1.0, isTrap = false) {
-        const osc = this.ctx.createOscillator();
-        const gain = this.ctx.createGain();
-        osc.type = "sine";
-
-        const startFreq = isTrap ? 165 : 148;
-        const endFreq = isTrap ? 52 : 47;
-        const decay = isTrap ? 0.14 : 0.24;
-
-        osc.frequency.setValueAtTime(startFreq, time);
-        osc.frequency.exponentialRampToValueAtTime(endFreq, time + 0.055);
-        osc.frequency.exponentialRampToValueAtTime(34, time + decay);
-
-        gain.gain.setValueAtTime(1.05 * vel, time);
-        gain.gain.exponentialRampToValueAtTime(0.001, time + decay);
-
-        osc.connect(gain);
-        gain.connect(this.masterInput);
-        osc.start(time);
-        osc.stop(time + decay + 0.01);
-
-        // Beater / Vinyl click transient for realistic punch
-        const clickNoise = this.ctx.createBufferSource();
-        clickNoise.buffer = this.noiseBuffer;
-        const clickFilter = this.ctx.createBiquadFilter();
-        clickFilter.type = "bandpass";
-        clickFilter.frequency.setValueAtTime(isTrap ? 2400 : 1450, time);
-        clickFilter.Q.setValueAtTime(1.8, time);
-
-        const clickGain = this.ctx.createGain();
-        clickGain.gain.setValueAtTime(0.32 * vel, time);
-        clickGain.gain.exponentialRampToValueAtTime(0.001, time + 0.018);
-
-        clickNoise.connect(clickFilter);
-        clickFilter.connect(clickGain);
-        clickGain.connect(this.masterInput);
-        clickNoise.start(time);
-        clickNoise.stop(time + 0.02);
+      setVolume(percent) {
+        if (this.masterGain && this.ctx) {
+          const val = Math.max(0, Math.min(1, Number(percent) / 100)) * 0.92;
+          this.masterGain.gain.setTargetAtTime(val, this.ctx.currentTime, 0.02);
+        }
       },
 
-      // Tuned 808 Sub Bass with harmonic saturation (audible on iPad/mobile speakers too)
-      trigger808(time, freq) {
-        if (this.active808) {
-          try {
-            this.active808.gain.gain.cancelScheduledValues(time);
-            this.active808.gain.gain.setValueAtTime(this.active808.gain.gain.value || 0.01, time);
-            this.active808.gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.015);
-            this.active808.osc.stop(time + 0.02);
-          } catch (_) {}
+      /* --- INSTRUMENT SYNTHESIS VOICES --- */
+      triggerChord(time, notes, dur, vel, tone) {
+        if (!this.stems.chords || !notes?.length) return;
+        const chordBus = this.ctx.createGain();
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = "lowpass";
+
+        if (tone === "rhodes") {
+          filter.frequency.setValueAtTime(2400, time);
+          filter.frequency.exponentialRampToValueAtTime(950, time + dur);
+          chordBus.gain.setValueAtTime(0.001, time);
+          chordBus.gain.linearRampToValueAtTime(0.24 * vel, time + 0.015);
+          chordBus.gain.exponentialRampToValueAtTime(0.0008, time + dur);
+        } else if (tone === "dark_keys") {
+          filter.frequency.setValueAtTime(1180, time);
+          filter.frequency.exponentialRampToValueAtTime(520, time + dur);
+          chordBus.gain.setValueAtTime(0.001, time);
+          chordBus.gain.linearRampToValueAtTime(0.26 * vel, time + 0.025);
+          chordBus.gain.exponentialRampToValueAtTime(0.0008, time + dur);
+        } else if (tone === "bright_plugg") {
+          filter.frequency.setValueAtTime(3200, time);
+          filter.frequency.exponentialRampToValueAtTime(1400, time + dur);
+          chordBus.gain.setValueAtTime(0.001, time);
+          chordBus.gain.linearRampToValueAtTime(0.20 * vel, time + 0.04);
+          chordBus.gain.exponentialRampToValueAtTime(0.0008, time + dur);
+        } else {
+          // dark_bell pad
+          filter.frequency.setValueAtTime(1450, time);
+          filter.frequency.exponentialRampToValueAtTime(600, time + dur);
+          chordBus.gain.setValueAtTime(0.001, time);
+          chordBus.gain.linearRampToValueAtTime(0.21 * vel, time + 0.05);
+          chordBus.gain.exponentialRampToValueAtTime(0.0008, time + dur);
         }
 
+        filter.connect(chordBus);
+        chordBus.connect(this.masterInput);
+        chordBus.connect(this.reverbInput);
+
+        notes.forEach((midi, idx) => {
+          const freq = midiToFreq(midi);
+          const osc = this.ctx.createOscillator();
+          if (tone === "rhodes") {
+            osc.type = idx % 2 === 0 ? "triangle" : "sine";
+          } else if (tone === "dark_keys") {
+            osc.type = idx === 0 ? "triangle" : "sawtooth";
+          } else if (tone === "bright_plugg") {
+            osc.type = "triangle";
+          } else {
+            osc.type = "sawtooth";
+          }
+          // Subtle analog detune for wide warm studio feel
+          osc.detune.setValueAtTime((idx - 2) * 4.5, time);
+          osc.frequency.setValueAtTime(freq, time);
+
+          const voiceGain = this.ctx.createGain();
+          voiceGain.gain.setValueAtTime(1 / Math.sqrt(notes.length), time);
+          osc.connect(voiceGain);
+          voiceGain.connect(filter);
+          osc.start(time);
+          osc.stop(time + dur + 0.03);
+
+          // Rhodes subtle tine bell shimmer on attack
+          if (tone === "rhodes" && idx >= notes.length - 2) {
+            const tine = this.ctx.createOscillator();
+            const tGain = this.ctx.createGain();
+            tine.type = "sine";
+            tine.frequency.setValueAtTime(freq * 4, time);
+            tGain.gain.setValueAtTime(0.04 * vel, time);
+            tGain.gain.exponentialRampToValueAtTime(0.0001, time + 0.09);
+            tine.connect(tGain);
+            tGain.connect(this.masterInput);
+            tine.start(time);
+            tine.stop(time + 0.1);
+          }
+        });
+      },
+
+      triggerMelodyNote(time, midi, dur, vel, tone) {
+        if (!this.stems.chords) return;
+        const freq = midiToFreq(midi);
+        const osc = this.ctx.createOscillator();
+        const overtone = this.ctx.createOscillator();
+        const filter = this.ctx.createBiquadFilter();
+        const gain = this.ctx.createGain();
+
+        filter.type = "lowpass";
+        if (tone === "dark_bell") {
+          osc.type = "triangle";
+          overtone.type = "sine";
+          overtone.frequency.setValueAtTime(freq * 3, time);
+          filter.frequency.setValueAtTime(2600, time);
+          filter.frequency.exponentialRampToValueAtTime(700, time + dur);
+        } else if (tone === "bright_plugg") {
+          osc.type = "triangle";
+          overtone.type = "sine";
+          overtone.frequency.setValueAtTime(freq * 2, time);
+          filter.frequency.setValueAtTime(4200, time);
+          filter.frequency.exponentialRampToValueAtTime(1200, time + dur);
+        } else if (tone === "dark_keys") {
+          osc.type = "triangle";
+          overtone.type = "triangle";
+          overtone.frequency.setValueAtTime(freq * 2, time);
+          filter.frequency.setValueAtTime(1400, time);
+        } else {
+          osc.type = "sine";
+          overtone.type = "triangle";
+          overtone.frequency.setValueAtTime(freq * 2, time);
+          filter.frequency.setValueAtTime(2800, time);
+        }
+
+        osc.frequency.setValueAtTime(freq, time);
+        const overGain = this.ctx.createGain();
+        overGain.gain.setValueAtTime(0.24, time);
+
+        gain.gain.setValueAtTime(0.001, time);
+        gain.gain.linearRampToValueAtTime(0.22 * vel, time + 0.008);
+        gain.gain.exponentialRampToValueAtTime(0.0008, time + dur);
+
+        osc.connect(filter);
+        overtone.connect(overGain);
+        overGain.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.masterInput);
+        gain.connect(this.reverbInput);
+
+        osc.start(time);
+        overtone.start(time);
+        osc.stop(time + dur + 0.03);
+        overtone.stop(time + dur + 0.03);
+      },
+
+      stopActiveBass(time) {
+        if (!this.activeBass) return;
+        try {
+          const g = this.activeBass.gain.gain;
+          g.cancelScheduledValues(time);
+          g.setValueAtTime(Math.max(0.0005, g.value || 0.01), time);
+          g.exponentialRampToValueAtTime(0.0001, time + 0.015);
+          this.activeBass.osc.stop(time + 0.02);
+          if (this.activeBass.subOsc) this.activeBass.subOsc.stop(time + 0.02);
+        } catch (_) {}
+        this.activeBass = null;
+      },
+
+      // Warm Boom Bap Electric/Upright Bass
+      triggerBoomBapBass(time, midi, dur, dark = false) {
+        if (!this.stems.bass) return;
+        this.stopActiveBass(time);
+
+        const freq = midiToFreq(midi);
+        const osc = this.ctx.createOscillator();
+        const subOsc = this.ctx.createOscillator();
+        const filter = this.ctx.createBiquadFilter();
+        const gain = this.ctx.createGain();
+
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, time);
+        subOsc.type = "sine";
+        subOsc.frequency.setValueAtTime(freq, time);
+
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(dark ? 340 : 480, time);
+        filter.frequency.exponentialRampToValueAtTime(190, time + dur);
+
+        gain.gain.setValueAtTime(0.001, time);
+        gain.gain.linearRampToValueAtTime(0.72, time + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.001, time + dur);
+
+        osc.connect(filter);
+        subOsc.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.masterInput);
+
+        osc.start(time);
+        subOsc.start(time);
+        osc.stop(time + dur + 0.02);
+        subOsc.stop(time + dur + 0.02);
+        this.activeBass = { osc, subOsc, gain };
+      },
+
+      // Tuned Trap 808 Sub Bass with harmonic growl (Bright vs Dark overdrive)
+      trigger808(time, midi, dur = 0.65, aggressive = false) {
+        if (!this.stems.bass) return;
+        this.stopActiveBass(time);
+
+        const freq = midiToFreq(midi);
         const osc = this.ctx.createOscillator();
         const drive = this.ctx.createWaveShaper();
         const lp = this.ctx.createBiquadFilter();
         const gain = this.ctx.createGain();
 
         osc.type = "sine";
-        // Subtle pitch punch at start of 808
-        osc.frequency.setValueAtTime(freq * 1.45, time);
+        osc.frequency.setValueAtTime(freq * (aggressive ? 1.55 : 1.38), time);
         osc.frequency.exponentialRampToValueAtTime(freq, time + 0.032);
 
-        // Warm harmonic overdrive so 808 growls on small speakers
-        drive.curve = this.makeDistortionCurve(34);
+        drive.curve = aggressive ? this.hardDriveCurve : this.softDriveCurve;
         lp.type = "lowpass";
-        lp.frequency.setValueAtTime(240, time);
+        lp.frequency.setValueAtTime(aggressive ? 290 : 220, time);
 
-        const dur = 0.68;
         gain.gain.setValueAtTime(0.001, time);
-        gain.gain.linearRampToValueAtTime(0.88, time + 0.012);
+        gain.gain.linearRampToValueAtTime(aggressive ? 0.90 : 0.82, time + 0.010);
         gain.gain.exponentialRampToValueAtTime(0.001, time + dur);
 
         osc.connect(drive);
@@ -1360,61 +1988,100 @@
 
         osc.start(time);
         osc.stop(time + dur + 0.02);
-        this.active808 = { osc, gain };
+        this.activeBass = { osc, gain };
       },
 
-      // Layered Boom Bap Snare (acoustic body + crisp wires) or Trap Snare + Multi-Clap
+      // Punchy MPC Kick (Boom Bap) / Tight Transient Kick (Trap)
+      triggerKick(time, vel = 1.0, isTrap = false) {
+        if (!this.stems.drums) return;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = "sine";
+
+        const startFreq = isTrap ? 168 : 148;
+        const endFreq = isTrap ? 52 : 46;
+        const decay = isTrap ? 0.14 : 0.24;
+
+        osc.frequency.setValueAtTime(startFreq, time);
+        osc.frequency.exponentialRampToValueAtTime(endFreq, time + 0.052);
+        osc.frequency.exponentialRampToValueAtTime(34, time + decay);
+
+        gain.gain.setValueAtTime(1.0 * vel, time);
+        gain.gain.exponentialRampToValueAtTime(0.001, time + decay);
+
+        osc.connect(gain);
+        gain.connect(this.masterInput);
+        osc.start(time);
+        osc.stop(time + decay + 0.01);
+
+        // Beater transient click
+        const clickNoise = this.ctx.createBufferSource();
+        clickNoise.buffer = this.noiseBuffer;
+        const clickFilter = this.ctx.createBiquadFilter();
+        clickFilter.type = "bandpass";
+        clickFilter.frequency.setValueAtTime(isTrap ? 2500 : 1450, time);
+        clickFilter.Q.setValueAtTime(1.8, time);
+
+        const clickGain = this.ctx.createGain();
+        clickGain.gain.setValueAtTime(0.30 * vel, time);
+        clickGain.gain.exponentialRampToValueAtTime(0.001, time + 0.018);
+
+        clickNoise.connect(clickFilter);
+        clickFilter.connect(clickGain);
+        clickGain.connect(this.masterInput);
+        clickNoise.start(time);
+        clickNoise.stop(time + 0.02);
+      },
+
       triggerSnare(time, vel = 1.0, isTrap = false) {
+        if (!this.stems.drums) return;
         if (!isTrap) {
-          // 1. Acoustic Snare Drum Shell Body
           const body = this.ctx.createOscillator();
           const bodyGain = this.ctx.createGain();
           body.type = "triangle";
-          body.frequency.setValueAtTime(225, time);
-          body.frequency.exponentialRampToValueAtTime(112, time + 0.085);
-          bodyGain.gain.setValueAtTime(0.62 * vel, time);
+          body.frequency.setValueAtTime(222, time);
+          body.frequency.exponentialRampToValueAtTime(110, time + 0.085);
+          bodyGain.gain.setValueAtTime(0.58 * vel, time);
           bodyGain.gain.exponentialRampToValueAtTime(0.001, time + 0.12);
           body.connect(bodyGain);
           bodyGain.connect(this.masterInput);
           body.start(time);
           body.stop(time + 0.13);
 
-          // 2. Snare Wire Crisp Snap + Dusty Room Tail
           const wire = this.ctx.createBufferSource();
           wire.buffer = this.noiseBuffer;
           const hp = this.ctx.createBiquadFilter();
           hp.type = "highpass";
-          hp.frequency.setValueAtTime(950, time);
+          hp.frequency.setValueAtTime(980, time);
           const peak = this.ctx.createBiquadFilter();
           peak.type = "peaking";
           peak.frequency.setValueAtTime(3200, time);
           peak.gain.setValueAtTime(6, time);
 
           const wireGain = this.ctx.createGain();
-          wireGain.gain.setValueAtTime(0.68 * vel, time);
+          wireGain.gain.setValueAtTime(0.64 * vel, time);
           wireGain.gain.exponentialRampToValueAtTime(0.001, time + 0.19);
 
           wire.connect(hp);
           hp.connect(peak);
           peak.connect(wireGain);
           wireGain.connect(this.masterInput);
+          wireGain.connect(this.reverbInput);
           wire.start(time);
           wire.stop(time + 0.2);
         } else {
-          // Trap Tight Digital Snare + Staggered 3-Hit Clap
           const snap = this.ctx.createOscillator();
           const snapGain = this.ctx.createGain();
           snap.type = "sine";
-          snap.frequency.setValueAtTime(270, time);
+          snap.frequency.setValueAtTime(275, time);
           snap.frequency.exponentialRampToValueAtTime(125, time + 0.055);
-          snapGain.gain.setValueAtTime(0.55 * vel, time);
+          snapGain.gain.setValueAtTime(0.50 * vel, time);
           snapGain.gain.exponentialRampToValueAtTime(0.001, time + 0.075);
           snap.connect(snapGain);
           snapGain.connect(this.masterInput);
           snap.start(time);
           snap.stop(time + 0.08);
 
-          // 3 staggered clap bursts (0ms, 10ms, 21ms)
           [0, 0.010, 0.021].forEach((offset, idx) => {
             const clap = this.ctx.createBufferSource();
             clap.buffer = this.noiseBuffer;
@@ -1425,7 +2092,7 @@
 
             const cGain = this.ctx.createGain();
             const dur = idx === 2 ? 0.16 : 0.025;
-            cGain.gain.setValueAtTime((idx === 2 ? 0.65 : 0.42) * vel, time + offset);
+            cGain.gain.setValueAtTime((idx === 2 ? 0.60 : 0.38) * vel, time + offset);
             cGain.gain.exponentialRampToValueAtTime(0.001, time + offset + dur);
 
             clap.connect(bp);
@@ -1437,9 +2104,9 @@
         }
       },
 
-      // Metallic 6-Oscillator TR-808 Hi-Hat (Authentic Cymbal Ring instead of white noise hiss)
       triggerHat(time, vel = 0.7, isOpen = false) {
-        const dur = isOpen ? 0.26 : 0.042;
+        if (!this.stems.drums) return;
+        const dur = isOpen ? 0.24 : 0.04;
         const ratios = [205.3, 304.4, 369.6, 522.7, 540.0, 800.0];
 
         const bandpass = this.ctx.createBiquadFilter();
@@ -1452,7 +2119,7 @@
         highpass.frequency.setValueAtTime(6800, time);
 
         const gain = this.ctx.createGain();
-        gain.gain.setValueAtTime((isOpen ? 0.26 : 0.24) * vel, time);
+        gain.gain.setValueAtTime((isOpen ? 0.23 : 0.21) * vel, time);
         gain.gain.exponentialRampToValueAtTime(0.0008, time + dur);
 
         bandpass.connect(highpass);
@@ -1470,49 +2137,68 @@
       },
 
       scheduleStep(step, time) {
-        const style = $("drumStyle").value || "boombap";
-        const pat = this.patterns[style] || this.patterns.boombap;
-        const isTrap = style === "trap";
+        const preset = this.presets[this.currentBeat] || this.presets.bright_boombap;
+        const isTrap = preset.isTrap;
+        const drumStep = step % 32;
 
-        const bpm = Number($("drumBpm").value) || pat.defaultBpm;
+        const bpm = Number($("drumBpm").value) || preset.defaultBpm;
         const sixteenth = 60.0 / bpm / 4;
-        const swingOffset = (step % 2 === 1) ? (sixteenth * pat.swingRatio) : 0;
+        const swingOffset = (step % 2 === 1) ? (sixteenth * preset.swingRatio) : 0;
         const t = time + swingOffset;
 
-        const kickVel = pat.kick[step];
-        if (kickVel > 0) this.triggerKick(t, kickVel, isTrap);
-
-        if (isTrap && pat.bass808 && pat.bass808[step] > 0) {
-          this.trigger808(t, pat.bass808[step]);
+        // 1. Chords & Melody (64-step / 4-bar progression)
+        const chordEv = preset.chords[step];
+        if (chordEv) {
+          this.triggerChord(t, chordEv.notes, chordEv.dur * (60 / bpm), chordEv.vel, preset.chordTone);
+        }
+        const melEv = preset.melody?.[step];
+        if (melEv) {
+          this.triggerMelodyNote(t, melEv.note, melEv.dur * (60 / bpm), melEv.vel, preset.chordTone);
         }
 
-        const snareVel = pat.snare[step];
+        // 2. Bass / 808
+        if (isTrap && preset.bass808?.[step]) {
+          const b = preset.bass808[step];
+          this.trigger808(t, b.note, b.dur * (140 / bpm), this.currentBeat === "dark_trap");
+        } else if (!isTrap && preset.bass?.[step]) {
+          const b = preset.bass[step];
+          this.triggerBoomBapBass(t, b.note, b.dur * (90 / bpm), this.currentBeat === "dark_boombap");
+        }
+
+        // 3. Drums (32-step pattern looped over 4 bars)
+        const kickVel = preset.kick[drumStep];
+        if (kickVel > 0) this.triggerKick(t, kickVel, isTrap);
+
+        const snareVel = preset.snare[drumStep];
         if (snareVel > 0) this.triggerSnare(t, snareVel, isTrap);
 
-        const openVel = pat.openHat[step];
-        const hatVal = pat.hat[step];
+        const openVel = preset.openHat[drumStep];
+        const hatVal = preset.hat[drumStep];
         if (openVel > 0) {
           this.triggerHat(t, openVel, true);
         } else if (hatVal === 2) {
-          // 32nd-note double roll
           this.triggerHat(t, 0.72, false);
-          this.triggerHat(t + sixteenth * 0.5, 0.55, false);
+          this.triggerHat(t + sixteenth * 0.5, 0.54, false);
         } else if (hatVal === 3) {
-          // Rapid triplet trap roll
-          this.triggerHat(t, 0.65, false);
+          this.triggerHat(t, 0.64, false);
           this.triggerHat(t + sixteenth * 0.33, 0.78, false);
           this.triggerHat(t + sixteenth * 0.66, 0.90, false);
         } else if (hatVal > 0) {
           this.triggerHat(t, hatVal, false);
         }
 
+        // 4. UI Step & Chord Readout Sync
         const delayMs = Math.max(0, (t - this.ctx.currentTime) * 1000);
         setTimeout(() => {
           if (!this.isPlaying) return;
           const ledIdx = step % 16;
-          const barNum = step < 16 ? "BAR 1/2" : "BAR 2/2";
+          const barIdx = Math.floor(step / 16);
           const barEl = $("barIndicator");
-          if (barEl) barEl.textContent = barNum;
+          if (barEl) barEl.textContent = `BAR ${barIdx + 1}/4`;
+          const chordEl = $("abmChordReadout");
+          if (chordEl && preset.chordNames[barIdx]) {
+            chordEl.textContent = preset.chordNames[barIdx];
+          }
           for (let i = 0; i < 16; i++) {
             const led = $(`led-${i}`);
             if (led) led.classList.toggle("active", i === ledIdx);
@@ -1521,12 +2207,77 @@
       },
 
       scheduler() {
-        const bpm = Number($("drumBpm").value) || 90;
+        const preset = this.presets[this.currentBeat] || this.presets.bright_boombap;
+        const bpm = Number($("drumBpm").value) || preset.defaultBpm;
         const secondsPerStep = 60.0 / bpm / 4;
         while (this.nextNoteTime < this.ctx.currentTime + 0.1) {
           this.scheduleStep(this.currentStep, this.nextNoteTime);
           this.nextNoteTime += secondsPerStep;
-          this.currentStep = (this.currentStep + 1) % 32;
+          this.currentStep = (this.currentStep + 1) % 64;
+        }
+      },
+
+      drawIdleVisualizer() {
+        const canvas = $("abmVisualizer");
+        if (!canvas) return;
+        const c = canvas.getContext("2d");
+        c.clearRect(0, 0, canvas.width, canvas.height);
+        const bars = 18;
+        const bw = 5;
+        const gap = 3;
+        c.fillStyle = "rgba(229, 169, 60, 0.22)";
+        for (let i = 0; i < bars; i++) {
+          c.fillRect(i * (bw + gap) + 3, canvas.height - 3, bw, 3);
+        }
+      },
+
+      renderVisualizer() {
+        if (!this.isPlaying || !this.analyser) {
+          this.drawIdleVisualizer();
+          return;
+        }
+        const canvas = $("abmVisualizer");
+        if (!canvas) return;
+        const c = canvas.getContext("2d");
+        const data = new Uint8Array(this.analyser.frequencyBinCount);
+        this.analyser.getByteFrequencyData(data);
+
+        c.clearRect(0, 0, canvas.width, canvas.height);
+        const bars = 18;
+        const bw = 5;
+        const gap = 3;
+
+        for (let i = 0; i < bars; i++) {
+          const val = data[i] || 0;
+          const h = Math.max(2, Math.round((val / 255) * (canvas.height - 2)));
+          c.fillStyle = val > 185 ? "#f8fafc" : "#e5a93c";
+          c.fillRect(i * (bw + gap) + 3, canvas.height - h, bw, h);
+        }
+        this.vizFrameId = requestAnimationFrame(() => this.renderVisualizer());
+      },
+
+      selectBeat(beatKey, updateBpm = true) {
+        if (!this.presets[beatKey]) return;
+        this.currentBeat = beatKey;
+        document.querySelectorAll(".abm-pad").forEach(pad => {
+          pad.classList.toggle("active", pad.dataset.beat === beatKey);
+        });
+        const preset = this.presets[beatKey];
+        if (updateBpm) setDrumBpm(preset.defaultBpm);
+        const chordEl = $("abmChordReadout");
+        if (chordEl) chordEl.textContent = preset.chordNames[0];
+        if (this.isPlaying && this.ctx) {
+          this.stopActiveBass(this.ctx.currentTime);
+        }
+      },
+
+      toggleStem(stemKey) {
+        if (!(stemKey in this.stems)) return;
+        this.stems[stemKey] = !this.stems[stemKey];
+        const btn = document.querySelector(`.abm-stem-btn[data-stem="${stemKey}"]`);
+        if (btn) btn.classList.toggle("muted", !this.stems[stemKey]);
+        if (stemKey === "bass" && !this.stems.bass && this.ctx) {
+          this.stopActiveBass(this.ctx.currentTime);
         }
       },
 
@@ -1535,19 +2286,31 @@
         this.isPlaying = true;
         this.currentStep = 0;
         this.nextNoteTime = this.ctx.currentTime + 0.03;
-        $("drumToggleBtn").textContent = "■ STOP BEAT";
+        const btn = $("drumToggleBtn");
+        btn.textContent = "■ STOP BEAT";
+        btn.classList.add("active");
+        $("abmLiveDot")?.classList.add("playing");
         this.timerId = setInterval(() => this.scheduler(), 25);
+        this.renderVisualizer();
       },
 
       stop() {
         this.isPlaying = false;
         clearInterval(this.timerId);
-        $("drumToggleBtn").textContent = "▶ PLAY BEAT";
-        if ($("barIndicator")) $("barIndicator").textContent = "BAR 1/2";
+        cancelAnimationFrame(this.vizFrameId);
+        if (this.ctx) this.stopActiveBass(this.ctx.currentTime);
+        const btn = $("drumToggleBtn");
+        btn.textContent = "▶ PLAY BEAT";
+        btn.classList.remove("active");
+        $("abmLiveDot")?.classList.remove("playing");
+        if ($("barIndicator")) $("barIndicator").textContent = "BAR 1/4";
+        const preset = this.presets[this.currentBeat];
+        if ($("abmChordReadout") && preset) $("abmChordReadout").textContent = preset.chordNames[0];
         for (let i = 0; i < 16; i++) {
           const led = $(`led-${i}`);
           if (led) led.classList.remove("active");
         }
+        this.drawIdleVisualizer();
       },
 
       toggle() {
@@ -2185,13 +2948,25 @@ ${corpusText}`;
     }
 
     function setDrumBpm(val) {
-      const clamped = Math.min(180, Math.max(60, Number(val) || 90));
+      const clamped = Math.min(180, Math.max(60, Number(val) || 92));
       $("drumBpm").value = clamped;
       $("bpmLabel").textContent = `${clamped} BPM`;
     }
 
+    function syncBeatToFormIfIdle() {
+      if (AutoBeatMachine.isPlaying) return;
+      const g = $("genre").value || "";
+      const m = $("mood").value || "";
+      const isDark = m.includes("거칠") || m.includes("쓸쓸") || m.includes("냉소");
+      if (g.includes("트랩") || g.includes("드릴")) {
+        AutoBeatMachine.selectBeat(isDark ? "dark_trap" : "bright_trap", true);
+      } else {
+        AutoBeatMachine.selectBeat(isDark ? "dark_boombap" : "bright_boombap", true);
+      }
+    }
+
     document.addEventListener("DOMContentLoaded", async () => {
-      DrumMachine.initLeds();
+      AutoBeatMachine.initLeds();
       loadSavedSettings();
       await loadKnowledgeFile();
       await refreshLearnedDB();
@@ -2203,27 +2978,23 @@ ${corpusText}`;
       safeOn("jumpTrainerBtn", "click", () => switchTab("trainer"));
       safeOn("studioOpenTrainerBtn", "click", () => switchTab("trainer"));
 
-      // Drum Machine Events
-      safeOn("drumToggleBtn", "click", () => DrumMachine.toggle());
+      // Auto Beat Machine Events
+      safeOn("drumToggleBtn", "click", () => AutoBeatMachine.toggle());
       safeOn("drumBpm", "input", () => setDrumBpm($("drumBpm").value));
       safeOn("bpmDownBtn", "click", () => setDrumBpm(Number($("drumBpm").value) - 1));
       safeOn("bpmUpBtn", "click", () => setDrumBpm(Number($("drumBpm").value) + 1));
+      safeOn("abmVolume", "input", () => AutoBeatMachine.setVolume($("abmVolume").value));
 
-      safeOn("drumStyle", "change", () => {
-        const pat = DrumMachine.patterns[$("drumStyle").value];
-        if (pat) setDrumBpm(pat.defaultBpm);
+      document.querySelectorAll(".abm-pad").forEach(pad => {
+        pad.addEventListener("click", () => AutoBeatMachine.selectBeat(pad.dataset.beat, true));
       });
 
-      safeOn("genre", "change", () => {
-        const g = $("genre").value;
-        if (g.includes("트랩") || g.includes("드릴")) {
-          $("drumStyle").value = "trap";
-          setDrumBpm(140);
-        } else {
-          $("drumStyle").value = "boombap";
-          setDrumBpm(90);
-        }
+      document.querySelectorAll(".abm-stem-btn").forEach(btn => {
+        btn.addEventListener("click", () => AutoBeatMachine.toggleStem(btn.dataset.stem));
       });
+
+      safeOn("genre", "change", syncBeatToFormIfIdle);
+      safeOn("mood", "change", syncBeatToFormIfIdle);
 
       // Studio Actions
       safeOn("generateBtn", "click", generateVerse);
