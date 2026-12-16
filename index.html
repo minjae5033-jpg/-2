@@ -3,54 +3,114 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>K-HIPHOP VERSE STUDIO | 국힙 벌스 생성기</title>
+  <title>K-HIPHOP VERSE STUDIO // PRO LYRIC ENGINE</title>
   <style>
     :root {
-      --bg: #0c0d11;
-      --panel: #151720;
-      --panel-2: #1c1f2b;
-      --border: #2a2f42;
-      --text: #eef1f8;
-      --muted: #98a2b8;
-      --accent: #7c5cff;
-      --accent-hover: #6a48f5;
-      --accent-soft: rgba(124, 92, 255, 0.16);
+      --bg: #08090b;
+      --panel: rgba(11, 12, 16, 0.84);
+      --panel-2: rgba(18, 20, 26, 0.9);
+      --border: #323642;
+      --border-strong: #5a6072;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #e5a93c;
+      --accent-hover: #f2b94e;
+      --accent-text: #090a0d;
       --ok: #22c55e;
-      --warn: #f59e0b;
+      --warn: #e5a93c;
       --err: #ef4444;
-      --radius: 14px;
+      --mono: "JetBrains Mono", "Fira Code", Consolas, monospace;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+      border-radius: 0 !important;
+    }
 
     body {
       margin: 0;
       font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
-      background: radial-gradient(circle at top right, #1a1533 0%, var(--bg) 45%);
+      background-color: var(--bg);
       color: var(--text);
       line-height: 1.55;
       min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* 흑백 스눕독 흡연 배경 레이어 (IMG_0072.jpeg 자동 흑백·고대비 변환) */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-color: #09090b;
+      background-image: var(
+        --bg-image,
+        url("./IMG_0072.jpeg"),
+        url("./snoop-bg.jpg")
+      );
+      background-size: cover;
+      background-position: center 22%;
+      background-repeat: no-repeat;
+      filter: grayscale(100%) contrast(130%) brightness(38%);
+      transform: scale(1.02);
+    }
+
+    /* 비네팅 & 스튜디오 오버레이 */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 75% 25%, rgba(0, 0, 0, 0.15) 0%, rgba(5, 6, 8, 0.82) 85%),
+        linear-gradient(to bottom, rgba(8, 9, 11, 0.45), rgba(8, 9, 11, 0.88));
+      pointer-events: none;
     }
 
     .container {
-      max-width: 1160px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 24px 18px 60px;
+      padding: 26px 18px 64px;
     }
 
     header {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 22px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--border);
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding: 18px 20px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      backdrop-filter: blur(6px);
     }
 
-    .brand h1 { margin: 0; font-size: 1.5rem; letter-spacing: -0.02em; }
-    .brand p { margin: 4px 0 0; color: var(--muted); font-size: 0.9rem; }
+    .brand .kicker {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .brand p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
 
     .header-actions {
       display: flex;
@@ -62,41 +122,56 @@
     .badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 11px;
-      border-radius: 999px;
-      font-size: 0.78rem;
+      gap: 7px;
+      padding: 6px 12px;
+      font-family: var(--mono);
+      font-size: 0.76rem;
       background: var(--panel-2);
       border: 1px solid var(--border);
       color: var(--muted);
+      text-transform: uppercase;
     }
 
-    .badge .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--warn); }
+    .badge .dot {
+      width: 7px;
+      height: 7px;
+      background: var(--warn);
+    }
+
     .badge.ok .dot { background: var(--ok); }
     .badge.err .dot { background: var(--err); }
 
     .tabs {
       display: flex;
-      gap: 8px;
+      gap: 0;
       margin-bottom: 18px;
-      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
     }
 
     .tab-btn {
-      padding: 10px 16px;
-      border-radius: 10px;
+      padding: 11px 20px;
       border: 1px solid var(--border);
-      background: var(--panel);
+      border-bottom: none;
+      margin-right: -1px;
+      background: rgba(12, 13, 17, 0.78);
       color: var(--muted);
-      font-size: 0.92rem;
-      font-weight: 600;
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
       cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      background: rgba(24, 27, 35, 0.9);
     }
 
     .tab-btn.active {
-      background: var(--accent-soft);
+      background: var(--accent);
       border-color: var(--accent);
-      color: var(--text);
+      color: var(--accent-text);
     }
 
     .tab-panel { display: none; }
@@ -115,13 +190,18 @@
     .card {
       background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
+      padding: 22px;
+      backdrop-filter: blur(6px);
     }
 
     .card h2 {
       margin: 0 0 14px;
-      font-size: 1.08rem;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -129,8 +209,13 @@
       flex-wrap: wrap;
     }
 
-    .small { font-size: 0.84rem; color: var(--muted); margin: 0 0 12px; }
-    .field { margin-bottom: 13px; }
+    .small {
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+
+    .field { margin-bottom: 14px; }
 
     .field-row {
       display: grid;
@@ -144,10 +229,13 @@
 
     label {
       display: block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: #cbd5e1;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: #d1d5db;
       margin-bottom: 6px;
+      text-transform: uppercase;
     }
 
     input[type="text"],
@@ -158,109 +246,136 @@
     textarea {
       width: 100%;
       padding: 10px 12px;
-      border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--panel-2);
       color: var(--text);
-      font-size: 0.92rem;
+      font-size: 0.91rem;
       font-family: inherit;
       outline: none;
     }
 
-    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
-    textarea { resize: vertical; min-height: 82px; }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      background: rgba(24, 27, 36, 0.96);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 82px;
+    }
 
     .btn-row {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-top: 10px;
+      margin-top: 12px;
       align-items: center;
     }
 
     button {
       cursor: pointer;
-      font-family: inherit;
+      font-family: var(--mono);
+      letter-spacing: 0.03em;
     }
 
     button.primary {
       background: var(--accent);
-      color: #fff;
-      border: none;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-size: 0.92rem;
-      font-weight: 700;
+      color: var(--accent-text);
+      border: 1px solid var(--accent);
+      padding: 11px 18px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      text-transform: uppercase;
     }
 
-    button.primary:hover:not(:disabled) { background: var(--accent-hover); }
-    button.primary:disabled { opacity: 0.55; cursor: not-allowed; }
+    button.primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    button.primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
 
     button.secondary {
       background: var(--panel-2);
       color: var(--text);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       padding: 9px 14px;
-      border-radius: 10px;
-      font-size: 0.86rem;
-      font-weight: 600;
+      font-size: 0.82rem;
+      font-weight: 700;
     }
 
-    button.secondary:hover:not(:disabled) { border-color: var(--accent); }
+    button.secondary:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
 
     .progress-box, .error-box {
       display: none;
       margin-bottom: 14px;
       padding: 12px 14px;
-      border-radius: 10px;
-      font-size: 0.88rem;
+      font-family: var(--mono);
+      font-size: 0.83rem;
       white-space: pre-wrap;
     }
 
     .progress-box {
-      background: var(--accent-soft);
-      border: 1px solid rgba(124, 92, 255, 0.4);
+      background: rgba(229, 169, 60, 0.12);
+      border: 1px solid var(--accent);
+      color: #fde68a;
     }
 
     .error-box {
-      background: rgba(239, 68, 68, 0.15);
-      border: 1px solid rgba(239, 68, 68, 0.45);
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid var(--err);
       color: #fecaca;
     }
 
     .progress-box.show, .error-box.show { display: block; }
 
     .verse-output {
-      min-height: 290px;
-      padding: 18px;
-      border-radius: 12px;
-      background: #0f1118;
-      border: 1px solid var(--border);
+      min-height: 300px;
+      padding: 20px;
+      background: rgba(7, 8, 11, 0.9);
+      border: 1px solid var(--border-strong);
+      border-left: 3px solid var(--accent);
       white-space: pre-wrap;
-      font-size: 1rem;
-      line-height: 1.85;
+      font-size: 1.02rem;
+      line-height: 1.9;
     }
 
-    .verse-output.empty { color: var(--muted); font-size: 0.92rem; }
+    .verse-output.empty {
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-left-color: var(--border);
+    }
 
     .meta-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
       margin-top: 10px;
-      font-size: 0.82rem;
-      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--accent);
     }
 
     details {
       margin-top: 12px;
       border: 1px solid var(--border);
-      border-radius: 10px;
       background: var(--panel-2);
       padding: 10px 14px;
     }
 
-    summary { cursor: pointer; font-size: 0.86rem; font-weight: 600; color: #cbd5e1; }
+    summary {
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 0.81rem;
+      font-weight: 700;
+      color: #d1d5db;
+    }
 
     .detail-body {
       margin-top: 10px;
@@ -275,53 +390,56 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      margin: 8px 0 12px;
-      font-size: 0.88rem;
-      color: #cbd5e1;
+      margin: 10px 0 14px;
+      font-size: 0.86rem;
+      color: #d1d5db;
       cursor: pointer;
+      text-transform: none;
+      font-family: inherit;
     }
 
-    .checkbox-row input { width: auto; }
+    .checkbox-row input { width: auto; accent-color: var(--accent); }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
       <div class="brand">
+        <div class="kicker">PRO LYRIC ENGINE // MONOCHROME EDITION</div>
         <h1>K-HIPHOP VERSE STUDIO</h1>
-        <p>제시어와 맥락을 입력해 한국어 랩 벌스를 작성합니다.</p>
+        <p>제시어와 서사 맥락을 설계해 한국어 랩 벌스를 작성합니다.</p>
       </div>
       <div class="header-actions">
-        <span id="kbBadge" class="badge"><span class="dot"></span>작사 원칙 로딩 중...</span>
-        <span id="engineBadge" class="badge"><span class="dot"></span>AI 설정 필요</span>
+        <span id="kbBadge" class="badge"><span class="dot"></span>PRINCIPLES: LOADING</span>
+        <span id="engineBadge" class="badge"><span class="dot"></span>ENGINE: NOT SET</span>
       </div>
     </header>
 
     <div class="tabs">
-      <button type="button" class="tab-btn active" data-tab="studio">1. 벌스 생성 스튜디오</button>
-      <button type="button" class="tab-btn" data-tab="settings">2. AI 모델 연결 설정</button>
+      <button type="button" class="tab-btn active" data-tab="studio">01 // VERSE STUDIO</button>
+      <button type="button" class="tab-btn" data-tab="settings">02 // ENGINE &amp; THEME SETUP</button>
     </div>
 
     <!-- TAB 1: VERSE STUDIO -->
     <section id="tab-studio" class="tab-panel active">
       <div class="grid-2">
         <div class="card">
-          <h2>벌스 작성 조건</h2>
-          <p class="small">제시어와 상황 설명을 입력한 뒤 아래 '벌스 생성하기' 버튼을 누르세요.</p>
+          <h2>INPUT PARAMETERS // 작성 조건</h2>
+          <p class="small">제시어와 상황 설명을 입력한 뒤 [GENERATE VERSE]를 실행하세요.</p>
 
           <div class="field">
-            <label for="keywords">제시어 (쉼표로 구분)</label>
+            <label for="keywords">KEYWORDS // 제시어 (쉼표 구분)</label>
             <input id="keywords" type="text" value="새벽, 막차, 이어폰, 녹슨 마이크" placeholder="예: 새벽, 막차, 편의점, 이어폰" />
           </div>
 
           <div class="field">
-            <label for="topic">주제 및 상황 설명 (맥락)</label>
+            <label for="topic">CONTEXT &amp; NARRATIVE // 주제 및 상황 맥락</label>
             <textarea id="topic" placeholder="예: 작업실에서 밤새 녹음하고 첫차 기다리며 느끼는 불안과 확신"></textarea>
           </div>
 
           <div class="field-row">
             <div class="field">
-              <label for="genre">국힙 서브장르</label>
+              <label for="genre">SUB-GENRE // 국힙 서브장르</label>
               <select id="genre">
                 <option value="붐뱁 (Boom Bap)">붐뱁 (Boom Bap)</option>
                 <option value="트랩 (Trap)">트랩 (Trap)</option>
@@ -332,7 +450,7 @@
               </select>
             </div>
             <div class="field">
-              <label for="mood">분위기</label>
+              <label for="mood">MOOD // 분위기</label>
               <select id="mood">
                 <option value="덤덤하고 사실적인">덤덤하고 사실적인</option>
                 <option value="거칠고 공격적인">거칠고 공격적인</option>
@@ -346,7 +464,7 @@
 
           <div class="field-row">
             <div class="field">
-              <label for="story">전개 방식</label>
+              <label for="story">STRUCTURE // 전개 방식</label>
               <select id="story">
                 <option value="장면 묘사 -> 내면 독백 -> 반전 회수">장면 묘사 → 내면 독백 → 반전 회수</option>
                 <option value="과거 회상 -> 현재 갈등 -> 미래 다짐">과거 회상 → 현재 갈등 → 미래 다짐</option>
@@ -355,7 +473,7 @@
               </select>
             </div>
             <div class="field">
-              <label for="rhyme">라임 밀도</label>
+              <label for="rhyme">RHYME DENSITY // 라임 밀도</label>
               <select id="rhyme">
                 <option value="자연스러운 중밀도 (모음 라임 중심, 의미 우선)">자연스러운 중밀도 (의미 우선)</option>
                 <option value="고밀도 다음절 라임 (내부 라임 포함)">고밀도 다음절 라임</option>
@@ -366,72 +484,72 @@
 
           <div class="field-row">
             <div class="field">
-              <label for="length">벌스 길이 (마디 / 행 수)</label>
+              <label for="length">BARS // 벌스 길이 (마디 수)</label>
               <select id="length">
-                <option value="8">8마디</option>
-                <option value="12">12마디</option>
-                <option value="16" selected>16마디 (표준 1벌스)</option>
-                <option value="24">24마디</option>
+                <option value="8">8 BARS (8마디)</option>
+                <option value="12">12 BARS (12마디)</option>
+                <option value="16" selected>16 BARS (표준 1벌스)</option>
+                <option value="24">24 BARS (24마디)</option>
               </select>
             </div>
             <div class="field">
-              <label for="avoid">피할 표현 / 클리셰</label>
+              <label for="avoid">EXCLUDE // 피할 표현·클리셰</label>
               <input id="avoid" type="text" placeholder="예: 왕좌, 정상, 플렉스, 억지 영어" />
             </div>
           </div>
 
           <label class="checkbox-row">
             <input id="threeStepMode" type="checkbox" checked />
-            3단계 정밀 생성 사용 (설계 → 초안 → 퇴고)
+            3단계 정밀 프로덕션 모드 (서사 설계 → 초안 → 한국어·라임 퇴고)
           </label>
 
           <div class="btn-row">
-            <button type="button" id="generateBtn" class="primary">벌스 생성하기</button>
-            <button type="button" id="stopBtn" class="secondary" disabled>중단</button>
+            <button type="button" id="generateBtn" class="primary">GENERATE VERSE // 벌스 생성</button>
+            <button type="button" id="stopBtn" class="secondary" disabled>ABORT // 중단</button>
           </div>
         </div>
 
         <div class="card">
           <h2>
-            <span>생성 결과</span>
-            <div style="display:flex; gap:8px;">
-              <button type="button" id="copyBtn" class="secondary" style="padding:6px 10px; font-size:0.8rem;">복사</button>
-              <button type="button" id="clearBtn" class="secondary" style="padding:6px 10px; font-size:0.8rem;">초기화</button>
+            <span>OUTPUT MONITOR // 생성 결과</span>
+            <div style="display:flex; gap:6px;">
+              <button type="button" id="copyBtn" class="secondary" style="padding:5px 10px; font-size:0.76rem;">COPY</button>
+              <button type="button" id="clearBtn" class="secondary" style="padding:5px 10px; font-size:0.76rem;">RESET</button>
             </div>
           </h2>
 
           <div id="progressBox" class="progress-box"></div>
           <div id="errorBox" class="error-box"></div>
 
-          <div id="verseOutput" class="verse-output empty">제시어와 맥락을 입력하고 '벌스 생성하기'를 누르세요.
-(먼저 상단 '2. AI 모델 연결 설정' 탭에서 API 키를 입력하거나 WebLLM을 선택해 주세요.)</div>
+          <div id="verseOutput" class="verse-output empty">제시어와 맥락을 입력하고 [GENERATE VERSE]를 누르세요.
+(처음 사용 시 상단 '02 // ENGINE & THEME SETUP' 탭에서 AI API 키 또는 WebLLM을 선택해 주세요.)</div>
 
           <div id="verseMeta" class="meta-bar"></div>
 
           <details>
-            <summary>1단계 서사·맥락 설계 보기</summary>
+            <summary>[01] NARRATIVE BLUEPRINT // 서사·맥락 설계 보기</summary>
             <div id="planView" class="detail-body">아직 생성된 설계가 없습니다.</div>
           </details>
 
           <details>
-            <summary>반영된 작사 원칙 보기</summary>
+            <summary>[02] APPLIED PRINCIPLES // 반영된 작사 원칙 보기</summary>
             <div id="knowledgeView" class="detail-body">아직 검색된 데이터가 없습니다.</div>
           </details>
         </div>
       </div>
     </section>
 
-    <!-- TAB 2: AI ENGINE SETTINGS -->
+    <!-- TAB 2: AI ENGINE & BACKGROUND SETTINGS -->
     <section id="tab-settings" class="tab-panel">
       <div class="grid-2">
         <div class="card">
-          <h2>AI 모델 연결 설정</h2>
-          <p class="small">사용할 AI 엔진을 선택하고 '설정 저장'을 누르세요.</p>
+          <h2>AI ENGINE SETUP // 모델 연결 설정</h2>
+          <p class="small">사용할 AI 엔진을 선택하고 [SAVE CONFIG]를 누르세요.</p>
 
           <div class="field">
-            <label for="provider">AI 엔진 선택</label>
+            <label for="provider">PROVIDER // AI 엔진 선택</label>
             <select id="provider">
-              <option value="gemini">Google Gemini API (추천 · 빠르고 한국어 우수)</option>
+              <option value="gemini">Google Gemini API (추천 · 한국어 우수)</option>
               <option value="openai">OpenAI 호환 API (OpenAI / Groq / OpenRouter / 로컬 Ollama)</option>
               <option value="webllm">WebLLM 브라우저 내장 AI (API 키 불필요 · PC WebGPU)</option>
             </select>
@@ -439,33 +557,33 @@
 
           <div id="geminiFields">
             <div class="field">
-              <label for="geminiKey">Gemini API Key</label>
+              <label for="geminiKey">GEMINI API KEY</label>
               <input id="geminiKey" type="password" placeholder="AIza..." />
             </div>
             <div class="field">
-              <label for="geminiModel">Gemini 모델명</label>
+              <label for="geminiModel">MODEL ID</label>
               <input id="geminiModel" type="text" value="gemini-4-hydrogen" />
             </div>
           </div>
 
           <div id="openaiFields" style="display:none;">
             <div class="field">
-              <label for="openaiBaseUrl">Endpoint URL</label>
+              <label for="openaiBaseUrl">ENDPOINT URL</label>
               <input id="openaiBaseUrl" type="url" value="https://api.openai.com/v1/chat/completions" />
             </div>
             <div class="field">
-              <label for="openaiKey">API Key</label>
+              <label for="openaiKey">API KEY</label>
               <input id="openaiKey" type="password" placeholder="sk-..." />
             </div>
             <div class="field">
-              <label for="openaiModel">모델명</label>
+              <label for="openaiModel">MODEL ID</label>
               <input id="openaiModel" type="text" value="gpt-4o-mini" />
             </div>
           </div>
 
           <div id="webllmFields" style="display:none;">
             <div class="field">
-              <label for="webllmModel">내장 모델 선택</label>
+              <label for="webllmModel">EMBEDDED MODEL</label>
               <select id="webllmModel">
                 <option value="Qwen2.5-3B-Instruct-q4f16_1-MLC">Qwen2.5 3B Instruct (권장)</option>
                 <option value="Qwen2.5-1.5B-Instruct-q4f16_1-MLC">Qwen2.5 1.5B Instruct (경량)</option>
@@ -475,36 +593,54 @@
           </div>
 
           <div class="field">
-            <label for="temperature">창의성 (Temperature: 0.2 ~ 1.2)</label>
+            <label for="temperature">TEMPERATURE // 창의성 (0.2 ~ 1.2)</label>
             <input id="temperature" type="number" min="0.2" max="1.2" step="0.05" value="0.8" />
           </div>
 
           <div class="btn-row">
-            <button type="button" id="saveEngineBtn" class="primary">설정 저장</button>
+            <button type="button" id="saveEngineBtn" class="primary">SAVE CONFIG // 설정 저장</button>
           </div>
           <div id="engineSaveMsg" class="small" style="margin-top:8px; color:#86efac;"></div>
         </div>
 
         <div class="card">
-          <h2>작사 원칙 DB (`knowledge.json`)</h2>
-          <p class="small">같은 폴더의 <code>knowledge.json</code>을 자동으로 불러옵니다. 파일이 없어도 내장 기본 원칙으로 정상 작동합니다.</p>
+          <h2>BACKGROUND &amp; KNOWLEDGE // 배경 이미지 및 DB</h2>
+          <p class="small">
+            기본 배경은 같은 폴더의 <code>IMG_0072.jpeg</code>를 자동으로 흑백 변환해 표시합니다.
+            다른 사진으로 바꾸려면 아래에 이미지 URL을 입력하거나 로컬 파일을 선택하세요.
+          </p>
+
+          <div class="field">
+            <label for="bgUrlInput">CUSTOM BACKGROUND URL // 배경 이미지 주소</label>
+            <input id="bgUrlInput" type="url" placeholder="https://... (비워두면 ./IMG_0072.jpeg 기본 사용)" />
+          </div>
+
+          <div class="btn-row" style="margin-bottom:18px;">
+            <button type="button" id="applyBgBtn" class="primary">APPLY BG // 배경 적용</button>
+            <label class="secondary" style="display:inline-flex; align-items:center; cursor:pointer; margin:0;">
+              LOCAL PHOTO // 내 사진 선택
+              <input id="bgFileUpload" type="file" accept="image/*" style="display:none;" />
+            </label>
+            <button type="button" id="resetBgBtn" class="secondary">DEFAULT</button>
+          </div>
+
+          <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
+
+          <label>KNOWLEDGE.JSON // 작사 원칙 DB</label>
           <div class="btn-row">
             <label class="secondary" style="display:inline-flex; align-items:center; cursor:pointer; margin:0;">
-              knowledge.json 수동 선택
+              LOAD KNOWLEDGE.JSON
               <input id="kbManualUpload" type="file" accept=".json" style="display:none;" />
             </label>
-            <button type="button" id="reloadKbBtn" class="secondary">다시 불러오기</button>
+            <button type="button" id="reloadKbBtn" class="secondary">RELOAD</button>
           </div>
-          <div id="kbDetailStatus" class="small" style="margin-top:12px;"></div>
+          <div id="kbDetailStatus" class="small" style="margin-top:10px;"></div>
         </div>
       </div>
     </section>
   </div>
 
   <script>
-    // =========================================================
-    // 1. 안전한 DOM / Storage 헬퍼 (환경 차이로 인한 스크립트 중단 방지)
-    // =========================================================
     const $ = (id) => document.getElementById(id);
 
     function safeOn(id, event, handler) {
@@ -518,6 +654,9 @@
       },
       set(key, val) {
         try { localStorage.setItem(key, val); } catch (_) {}
+      },
+      remove(key) {
+        try { localStorage.removeItem(key); } catch (_) {}
       }
     };
 
@@ -554,12 +693,27 @@
       }
     ];
 
-    const ENGINE_STORAGE_KEY = "khiphop_studio_engine_v3";
+    const ENGINE_STORAGE_KEY = "khiphop_studio_engine_v4";
+    const BG_STORAGE_KEY = "khiphop_studio_bg_v1";
+
     let knowledgeEntries = [...FALLBACK_KNOWLEDGE];
     let knowledgeLoaded = true;
     let abortController = null;
     let webllmEngine = null;
     let loadedWebllmModel = null;
+
+    // =========================================================
+    // 1. 배경 이미지 적용 (흑백 필터는 CSS body::before에서 자동 처리)
+    // =========================================================
+    function applyCustomBackground(src) {
+      const clean = String(src || "").trim();
+      if (!clean) {
+        document.documentElement.style.removeProperty("--bg-image");
+        return;
+      }
+      const safeCssUrl = clean.replace(/"/g, '\\"');
+      document.documentElement.style.setProperty("--bg-image", `url("${safeCssUrl}")`);
+    }
 
     // =========================================================
     // 2. 한국어 토큰화 및 지식 검색
@@ -741,7 +895,7 @@ ${knowledgeText}
       if (cfg.provider === "gemini") {
         if (!cfg.geminiKey) {
           switchTab("settings");
-          throw new Error("Gemini API Key가 입력되지 않았습니다. '2. AI 모델 연결 설정'에서 API 키를 입력하거나 WebLLM을 선택해 주세요.");
+          throw new Error("Gemini API Key가 입력되지 않았습니다. '02 // ENGINE & THEME SETUP'에서 API 키를 입력하거나 WebLLM을 선택해 주세요.");
         }
         const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cfg.geminiModel)}:generateContent?key=${encodeURIComponent(cfg.geminiKey)}`;
         const res = await fetch(url, {
@@ -861,7 +1015,7 @@ ${knowledgeText}
       try {
         let finalLyrics = "";
         if (useThreeStep) {
-          setProgress("1/3 단계: 화자·장면·서사 맥락 설계 중...");
+          setProgress("[STEP 1/3] 화자·장면·서사 맥락 설계 중...");
           const planPrompt =
             `${settings.length}행 한국어 랩 벌스를 쓰기 전에 설계하라. ` +
             `1) 화자의 구체적 상황과 장소 2) 제시어 연상 이미지 3) 인과관계·대조 ` +
@@ -871,14 +1025,14 @@ ${knowledgeText}
             .replace(/<think>[\s\S]*?<\/think>/gi, "").trim();
           $("planView").textContent = planText;
 
-          setProgress("2/3 단계: 설계 기반 벌스 초안 작성 중...");
+          setProgress("[STEP 2/3] 설계 기반 벌스 초안 작성 중...");
           const draftPrompt =
             `아래 설계를 바탕으로 정확히 ${settings.length}행의 한국어 랩 벌스를 작성하라. 행 번호 없이 줄바꿈으로 구분한다.\n` +
             `[설계]\n${planText}\n\n` +
             `조건: 자연스러운 구어체 문장, 앞뒤 행의 의미 연결, 구체적 장면 중심 전개, 마지막 행 회수, 모음 라임 활용. 가사만 출력한다.`;
           const draft = cleanOutput(await askModel(systemPrompt, draftPrompt, abortController.signal));
 
-          setProgress("3/3 단계: 한국어 자연스러움·인과 연결·라임 퇴고 중...");
+          setProgress("[STEP 3/3] 한국어 자연스러움·인과 연결·라임 퇴고 중...");
           const revisePrompt =
             `아래 랩 벌스 초안을 검수하고 개선하라.\n` +
             `- 번역투·어색한 조사·모호한 문장 제거\n` +
@@ -887,7 +1041,7 @@ ${knowledgeText}
             `정확히 ${settings.length}행을 목표로 번호나 해설 없이 가사만 출력한다.\n[초안]\n${draft}`;
           finalLyrics = cleanOutput(await askModel(systemPrompt, revisePrompt, abortController.signal));
         } else {
-          setProgress("빠른 생성 모드: 벌스 작성 중...");
+          setProgress("[FAST MODE] 벌스 작성 중...");
           $("planView").textContent = "빠른 생성 모드에서는 별도 설계 출력을 생략합니다.";
           const quickPrompt =
             `설정에 맞춰 정확히 ${settings.length}행의 한국어 랩 벌스를 작성하라. ` +
@@ -906,9 +1060,9 @@ ${knowledgeText}
           const lines = finalLyrics.split("\n").filter(Boolean);
           const avgSyl = Math.round(lines.reduce((a, l) => a + countKoreanSyllables(l), 0) / (lines.length || 1));
           $("verseMeta").innerHTML =
-            `<span>총 <strong>${lines.length}마디</strong></span>` +
-            `<span>· 평균 <strong>${avgSyl}음절/마디</strong></span>` +
-            `<span>· 전체 ${finalLyrics.length}자</span>`;
+            `<span>TOTAL: <strong>${lines.length} BARS</strong></span>` +
+            `<span>// AVG: <strong>${avgSyl} SYLLABLES/BAR</strong></span>` +
+            `<span>// CHARS: ${finalLyrics.length}</span>`;
         }
       } catch (err) {
         setError(err.name === "AbortError" ? "생성이 중단되었습니다." : (err.message || "생성 중 오류가 발생했습니다."));
@@ -921,7 +1075,7 @@ ${knowledgeText}
     }
 
     // =========================================================
-    // 6. 탭 전환 & UI 상태 관리 (가장 먼저 즉시 바인딩)
+    // 6. 탭 전환 & UI 상태 관리
     // =========================================================
     function switchTab(tabName) {
       document.querySelectorAll(".tab-btn").forEach(b => {
@@ -943,7 +1097,7 @@ ${knowledgeText}
       const kbBadge = $("kbBadge");
       if (kbBadge) {
         kbBadge.className = "badge ok";
-        kbBadge.innerHTML = `<span class="dot"></span>작사 원칙: ${knowledgeEntries.length}개`;
+        kbBadge.innerHTML = `<span class="dot"></span>PRINCIPLES: ${knowledgeEntries.length}`;
       }
 
       const cfg = getEngineConfig();
@@ -955,11 +1109,11 @@ ${knowledgeText}
           cfg.provider === "webllm";
         engBadge.className = ready ? "badge ok" : "badge";
         const labelMap = {
-          gemini: cfg.geminiKey ? `Gemini (${cfg.geminiModel})` : "Gemini API 키 미입력",
-          openai: `OpenAI 호환 (${cfg.openaiModel})`,
-          webllm: "WebLLM 내장 AI"
+          gemini: cfg.geminiKey ? `GEMINI // ${cfg.geminiModel}` : "GEMINI // KEY REQUIRED",
+          openai: `API // ${cfg.openaiModel}`,
+          webllm: "WEBLLM // LOCAL"
         };
-        engBadge.innerHTML = `<span class="dot"></span>${labelMap[cfg.provider] || "AI 미설정"}`;
+        engBadge.innerHTML = `<span class="dot"></span>${labelMap[cfg.provider] || "ENGINE NOT SET"}`;
       }
     }
 
@@ -977,9 +1131,34 @@ ${knowledgeText}
       updateStatusBadges();
       const msg = $("engineSaveMsg");
       if (msg) {
-        msg.textContent = "설정이 저장되었습니다. 이제 '1. 벌스 생성 스튜디오'에서 생성할 수 있습니다.";
+        msg.textContent = "설정이 저장되었습니다. '01 // VERSE STUDIO'에서 바로 생성할 수 있습니다.";
         setTimeout(() => { msg.textContent = ""; }, 3000);
       }
+    });
+
+    safeOn("applyBgBtn", "click", () => {
+      const url = $("bgUrlInput").value.trim();
+      safeStorage.set(BG_STORAGE_KEY, url);
+      applyCustomBackground(url);
+    });
+
+    safeOn("bgFileUpload", "change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = String(reader.result || "");
+        applyCustomBackground(dataUrl);
+        safeStorage.set(BG_STORAGE_KEY, dataUrl);
+      };
+      reader.readAsDataURL(file);
+      e.target.value = "";
+    });
+
+    safeOn("resetBgBtn", "click", () => {
+      $("bgUrlInput").value = "";
+      safeStorage.remove(BG_STORAGE_KEY);
+      applyCustomBackground("");
     });
 
     safeOn("generateBtn", "click", generateVerse);
@@ -990,8 +1169,8 @@ ${knowledgeText}
       if (!box || box.classList.contains("empty")) return;
       try {
         await navigator.clipboard.writeText(box.textContent);
-        $("copyBtn").textContent = "복사됨!";
-        setTimeout(() => { $("copyBtn").textContent = "복사"; }, 1500);
+        $("copyBtn").textContent = "COPIED";
+        setTimeout(() => { $("copyBtn").textContent = "COPY"; }, 1500);
       } catch (_) {
         setError("클립보드 복사가 차단된 환경입니다. 텍스트를 직접 드래그해 복사해 주세요.");
       }
@@ -1044,7 +1223,6 @@ ${knowledgeText}
       updateStatusBadges();
     }
 
-    // 초기화
     (function init() {
       try {
         const saved = JSON.parse(safeStorage.get(ENGINE_STORAGE_KEY) || "{}");
@@ -1057,6 +1235,12 @@ ${knowledgeText}
         if (saved.webllmModel) $("webllmModel").value = saved.webllmModel;
         if (saved.temperature) $("temperature").value = saved.temperature;
       } catch (_) {}
+
+      const savedBg = safeStorage.get(BG_STORAGE_KEY);
+      if (savedBg) {
+        if (!savedBg.startsWith("data:")) $("bgUrlInput").value = savedBg;
+        applyCustomBackground(savedBg);
+      }
 
       toggleProviderFields();
       updateStatusBadges();
