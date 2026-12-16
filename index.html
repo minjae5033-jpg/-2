@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GANGSTER LAB // PRO LYRIC CONSOLE</title>
+  <title>GANGSTER LAB // ANALOG LYRIC &amp; BEAT CONSOLE</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -14,18 +14,18 @@
       --bg-brightness: 72%;
       --panel-alpha: 0.68;
       --panel-2-alpha: 0.80;
-      --surface: rgba(11, 12, 16, var(--panel-alpha));
-      --surface-elevated: rgba(17, 19, 24, var(--panel-2-alpha));
-      --surface-well: rgba(5, 6, 8, 0.84);
+      --surface: rgba(13, 15, 19, var(--panel-alpha));
+      --surface-elevated: rgba(20, 23, 29, var(--panel-2-alpha));
+      --surface-well: rgba(6, 7, 10, 0.88);
       --line: rgba(255, 255, 255, 0.13);
       --line-strong: rgba(255, 255, 255, 0.24);
       --text: #f4f5f7;
       --text-dim: #9aa3b2;
-      --text-mute: #616b7c;
+      --text-mute: #646e80;
       --accent: #e5a93c;
-      --accent-bright: #f4be58;
+      --accent-bright: #f7c766;
       --accent-dim: rgba(229, 169, 60, 0.14);
-      --accent-ink: #08090b;
+      --accent-ink: #0a0907;
       --ok: #22c55e;
       --err: #ef4444;
       --cloud: #38bdf8;
@@ -35,22 +35,12 @@
       --lyric-size: 1.04rem;
     }
 
-    * {
-      box-sizing: border-box;
-      border-radius: 0 !important;
-    }
+    * { box-sizing: border-box; }
 
-    html {
-      margin: 0;
-      padding: 0;
-      min-height: 100vh;
-      background-color: var(--bg);
-    }
+    html { margin: 0; padding: 0; min-height: 100vh; background-color: var(--bg); }
 
     body {
-      margin: 0;
-      padding: 0;
-      min-height: 100vh;
+      margin: 0; padding: 0; min-height: 100vh;
       background-color: transparent;
       color: var(--text);
       font-family: var(--font-sans);
@@ -62,18 +52,9 @@
     /* Monochrome Studio Backdrop (Fixed Layer 0) */
     body::before {
       content: "";
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
       background-color: #08090b;
-      background-image: var(
-        --bg-image,
-        url("./IMG_0072.jpeg"),
-        url("./IMG_0072.JPEG"),
-        url("./IMG_0072.jpg"),
-        url("./snoop-bg.jpg")
-      );
+      background-image: var(--bg-image, url("./IMG_0072.jpeg"), url("./IMG_0072.JPEG"), url("./IMG_0072.jpg"), url("./snoop-bg.jpg"));
       background-size: cover;
       background-position: center 20%;
       background-repeat: no-repeat;
@@ -84,159 +65,206 @@
 
     body::after {
       content: "";
-      position: fixed;
-      inset: 0;
-      z-index: 0;
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
       background:
         radial-gradient(circle at 62% 24%, rgba(0, 0, 0, 0.04) 0%, rgba(5, 6, 8, 0.56) 88%),
         linear-gradient(to bottom, rgba(7, 8, 10, 0.18), rgba(7, 8, 10, 0.58));
-      pointer-events: none;
     }
 
-    .shell {
-      position: relative;
-      z-index: 1;
-      max-width: 1220px;
-      margin: 0 auto;
-      padding: 20px 16px 56px;
-    }
+    .shell { position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: 20px 16px 56px; }
 
     /* =====================================================================
-       CONSOLE HEADER BAR (PRECISION HARDWARE CHASSIS)
+       ANALOG HARDWARE BUTTONS & TACTILE SWITCHES
+    ===================================================================== */
+    button, label.btn-ghost { font-family: var(--font-mono); user-select: none; -webkit-tap-highlight-color: transparent; }
+
+    .btn-ghost, label.btn-ghost {
+      position: relative;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 6px 11px; border-radius: 3px;
+      border: 1px solid #090a0d;
+      background: linear-gradient(180deg, #2d323c 0%, #1c2028 55%, #14171e 100%);
+      color: #d3d9e3;
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), inset 0 -1px 0 rgba(0,0,0,0.75), 0 3px 0 #07080a, 0 4px 6px rgba(0,0,0,0.55);
+      transition: transform 0.06s ease, box-shadow 0.06s ease, color 0.12s;
+    }
+    .btn-ghost:hover:not(:disabled), label.btn-ghost:hover {
+      background: linear-gradient(180deg, #383f4c 0%, #242933 60%, #191d25 100%);
+      color: var(--accent-bright);
+    }
+    .btn-ghost:active:not(:disabled), label.btn-ghost:active {
+      transform: translateY(2px);
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.8), 0 1px 0 #07080a;
+    }
+    .btn-ghost.active {
+      background: linear-gradient(180deg, #f5c362 0%, #d49427 65%, #b57a16 100%);
+      color: var(--accent-ink); border-color: #231806; transform: translateY(1px);
+      box-shadow: inset 0 1px 0 rgba(255,250,220,0.6), 0 2px 0 #08090b, 0 0 12px rgba(229,169,60,0.45);
+    }
+    .btn-ghost:disabled { opacity: 0.36; cursor: not-allowed; box-shadow: 0 1px 0 #07080a; }
+
+    .btn-primary {
+      position: relative;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 18px; border-radius: 3px;
+      border: 1px solid #1b1204;
+      background: linear-gradient(180deg, #f8cb6f 0%, #e1a232 52%, #bd8018 100%);
+      color: #0d0a04;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+      text-shadow: 0 1px 0 rgba(255,240,190,0.45);
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255,250,220,0.72), inset 0 -2px 0 rgba(95,58,6,0.75), 0 4px 0 #08090b, 0 6px 14px rgba(0,0,0,0.65), 0 0 14px rgba(229,169,60,0.25);
+      transition: transform 0.06s ease, box-shadow 0.06s ease, filter 0.12s;
+    }
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.07);
+      box-shadow: inset 0 1px 0 rgba(255,250,220,0.82), inset 0 -2px 0 rgba(95,58,6,0.75), 0 4px 0 #08090b, 0 6px 14px rgba(0,0,0,0.65), 0 0 20px rgba(229,169,60,0.42);
+    }
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: inset 0 2px 5px rgba(70,40,0,0.65), 0 1px 0 #08090b;
+    }
+    .btn-primary:disabled { opacity: 0.42; cursor: not-allowed; filter: grayscale(40%); box-shadow: 0 2px 0 #08090b; }
+
+    .btn-danger {
+      border-radius: 3px; border: 1px solid #1e0808;
+      background: linear-gradient(180deg, #542024 0%, #381417 60%, #260d0f 100%);
+      color: #fecaca; padding: 4px 9px;
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255,175,175,0.24), 0 2px 0 #08090b, 0 3px 5px rgba(0,0,0,0.55);
+      transition: transform 0.06s ease, box-shadow 0.06s ease;
+    }
+    .btn-danger:hover { background: linear-gradient(180deg, #74282d 0%, #4d191d 60%, #341013 100%); color: #fff; }
+    .btn-danger:active { transform: translateY(2px); box-shadow: inset 0 2px 4px rgba(0,0,0,0.75), 0 0 0 #08090b; }
+
+    /* =====================================================================
+       ANALOG ROTARY KNOBS (DRAG / WHEEL / DOUBLE-CLICK RESET)
+    ===================================================================== */
+    .knob-rack { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .knob-unit {
+      display: flex; align-items: center; gap: 10px;
+      padding: 6px 11px; border-radius: 3px;
+      background: rgba(6, 7, 10, 0.78);
+      border: 1px solid var(--line);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.75);
+    }
+
+    .knob-unit.stack { flex-direction: column; gap: 6px; padding: 10px 14px; min-width: 112px; }
+
+    .analog-knob {
+      position: relative; width: 42px; height: 42px; border-radius: 50%;
+      cursor: ns-resize; display: flex; align-items: center; justify-content: center;
+      touch-action: none; outline: none; flex-shrink: 0;
+    }
+    .analog-knob.lg { width: 52px; height: 52px; }
+
+    .knob-ticks {
+      position: absolute; inset: -4px; border-radius: 50%; pointer-events: none;
+      background: repeating-conic-gradient(from -135deg, rgba(229, 169, 60, 0.62) 0deg 2.2deg, transparent 2.2deg 27deg);
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+      mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+      opacity: 0.78;
+    }
+
+    .knob-cap {
+      position: relative; width: 34px; height: 34px; border-radius: 50%;
+      background: radial-gradient(circle at 34% 28%, #4d5564 0%, #232832 48%, #0f1116 100%);
+      border: 2px solid #090a0d;
+      box-shadow: inset 0 1px 2px rgba(255,255,255,0.28), inset 0 -2px 4px rgba(0,0,0,0.85), 0 4px 8px rgba(0,0,0,0.82), 0 0 0 1px rgba(255,255,255,0.1);
+      transform: rotate(0deg);
+      transition: box-shadow 0.12s ease;
+    }
+    .analog-knob.lg .knob-cap { width: 42px; height: 42px; }
+
+    .analog-knob:hover .knob-cap,
+    .analog-knob:focus-visible .knob-cap,
+    .analog-knob.dragging .knob-cap {
+      box-shadow: inset 0 1px 2px rgba(255,255,255,0.36), inset 0 -2px 4px rgba(0,0,0,0.85), 0 4px 10px rgba(0,0,0,0.88), 0 0 0 1px var(--accent), 0 0 11px rgba(229,169,60,0.38);
+    }
+
+    .knob-pointer {
+      position: absolute; top: 3px; left: 50%; width: 3px; height: 11px; margin-left: -1.5px;
+      border-radius: 1px; background: var(--accent-bright);
+      box-shadow: 0 0 6px rgba(229, 169, 60, 0.95);
+    }
+    .analog-knob.lg .knob-pointer { height: 14px; }
+
+    .knob-meta { display: flex; flex-direction: column; gap: 1px; }
+    .knob-unit.stack .knob-meta { align-items: center; }
+    .knob-label { font-family: var(--font-mono); font-size: 0.6rem; font-weight: 700; letter-spacing: 0.14em; color: var(--text-mute); text-transform: uppercase; }
+    .knob-val { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.05em; color: var(--accent-bright); text-shadow: 0 0 8px rgba(229,169,60,0.32); }
+    .knob-nudge-row { display: flex; align-items: center; gap: 4px; margin-top: 2px; }
+
+    .bpm-nudge {
+      border-radius: 2px; border: 1px solid #08090b;
+      background: linear-gradient(180deg, #2d323c 0%, #171a22 100%);
+      color: #d6dce6; font-family: var(--font-mono); font-weight: 700; font-size: 0.78rem;
+      width: 22px; height: 20px; padding: 0; line-height: 1; cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), 0 2px 0 #07080a;
+    }
+    .bpm-nudge:hover { color: var(--accent-bright); }
+    .bpm-nudge:active { transform: translateY(1.5px); box-shadow: inset 0 1px 3px rgba(0,0,0,0.8), 0 0 0 #07080a; }
+
+    /* =====================================================================
+       CONSOLE HEADER BAR
     ===================================================================== */
     .console-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: stretch;
-      justify-content: space-between;
-      background: var(--surface);
-      border: 1px solid var(--line-strong);
-      border-top: 2px solid var(--accent);
-      backdrop-filter: blur(5px);
-      margin-bottom: 14px;
+      display: flex; flex-wrap: wrap; align-items: stretch; justify-content: space-between;
+      background: var(--surface); border: 1px solid var(--line-strong); border-top: 2px solid var(--accent);
+      backdrop-filter: blur(5px); margin-bottom: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
     }
 
-    .brand-unit {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 12px 18px;
-      border-right: 1px solid var(--line);
-    }
+    .brand-unit { display: flex; align-items: center; gap: 14px; padding: 12px 18px; border-right: 1px solid var(--line); }
+    .brand-mark { width: 10px; height: 26px; background: linear-gradient(180deg, #f8cb6f 0%, #c7861a 100%); box-shadow: 0 0 10px rgba(229,169,60,0.45); flex-shrink: 0; }
+    .brand-titles { display: flex; flex-direction: column; gap: 1px; }
+    .brand-titles h1 { margin: 0; font-family: var(--font-display); font-size: 1.32rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; line-height: 1.1; }
+    .brand-sub { font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.2em; color: var(--text-dim); text-transform: uppercase; }
 
-    .brand-mark {
-      width: 10px;
-      height: 26px;
-      background: var(--accent);
-      flex-shrink: 0;
-    }
-
-    .brand-titles {
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-    }
-
-    .brand-titles h1 {
-      margin: 0;
-      font-family: var(--font-display);
-      font-size: 1.32rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      line-height: 1.1;
-    }
-
-    .brand-sub {
-      font-family: var(--font-mono);
-      font-size: 0.64rem;
-      letter-spacing: 0.2em;
-      color: var(--text-dim);
-      text-transform: uppercase;
-    }
-
-    .nav-modes {
-      display: flex;
-      align-items: stretch;
-      flex: 1;
-    }
+    .nav-modes { display: flex; align-items: center; gap: 6px; padding: 8px 12px; flex: 1; }
 
     .tab-btn {
-      padding: 0 20px;
-      min-height: 50px;
-      border: none;
-      border-right: 1px solid var(--line);
-      background: transparent;
-      color: var(--text-dim);
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: background 0.12s, color 0.12s;
+      position: relative; padding: 9px 15px; border-radius: 3px; border: 1px solid #08090b;
+      background: linear-gradient(180deg, #2a2f39 0%, #191d24 58%, #12151b 100%);
+      color: var(--text-dim); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 3px 0 #07080a, 0 4px 7px rgba(0,0,0,0.5);
+      transition: transform 0.06s ease, box-shadow 0.06s ease, color 0.12s;
     }
-
-    .tab-btn .tab-idx {
-      color: var(--text-mute);
-      font-size: 0.66rem;
+    .tab-btn::before {
+      content: ""; width: 6px; height: 6px; border-radius: 50%;
+      background: #272d38; border: 1px solid #090a0d; box-shadow: inset 0 1px 2px rgba(0,0,0,0.85);
     }
-
-    .tab-btn:hover {
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--text);
-    }
-
+    .tab-btn .tab-idx { color: var(--text-mute); font-size: 0.64rem; }
+    .tab-btn:hover { color: var(--text); background: linear-gradient(180deg, #333945 0%, #20252e 60%, #161a21 100%); }
+    .tab-btn:active { transform: translateY(2px); box-shadow: inset 0 2px 4px rgba(0,0,0,0.78), 0 1px 0 #07080a; }
     .tab-btn.active {
-      background: var(--accent);
-      color: var(--accent-ink);
+      background: linear-gradient(180deg, #2b2720 0%, #1d1912 60%, #14110b 100%);
+      color: var(--accent-bright); border-color: rgba(229,169,60,0.55); transform: translateY(1px);
+      box-shadow: inset 0 2px 5px rgba(0,0,0,0.7), 0 2px 0 #07080a, 0 0 12px rgba(229,169,60,0.22);
     }
+    .tab-btn.active::before { background: var(--accent-bright); border-color: #3a2304; box-shadow: 0 0 8px rgba(247,199,102,0.95); }
+    .tab-btn.active .tab-idx { color: rgba(247, 199, 102, 0.72); }
 
-    .tab-btn.active .tab-idx {
-      color: rgba(8, 9, 11, 0.65);
-    }
-
-    .telemetry-strip {
-      display: flex;
-      align-items: center;
-      gap: 0;
-      margin-left: auto;
-    }
-
+    .telemetry-strip { display: flex; align-items: center; margin-left: auto; }
     .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      height: 100%;
-      padding: 8px 13px;
-      font-family: var(--font-mono);
-      font-size: 0.67rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      color: var(--text-dim);
-      border-left: 1px solid var(--line);
-      text-transform: uppercase;
-      white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 7px; height: 100%; padding: 8px 13px;
+      font-family: var(--font-mono); font-size: 0.67rem; font-weight: 600; letter-spacing: 0.08em;
+      color: var(--text-dim); border-left: 1px solid var(--line); text-transform: uppercase; white-space: nowrap;
     }
-
-    .badge .dot {
-      width: 6px;
-      height: 6px;
-      background: var(--accent);
-      flex-shrink: 0;
-    }
-
-    .badge.ok .dot { background: var(--ok); box-shadow: 0 0 6px rgba(34, 197, 94, 0.75); }
-    .badge.cloud .dot { background: var(--cloud); box-shadow: 0 0 6px rgba(56, 189, 248, 0.75); }
-    .badge.err .dot { background: var(--err); box-shadow: 0 0 6px rgba(239, 68, 68, 0.75); }
+    .badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+    .badge.ok .dot { background: var(--ok); box-shadow: 0 0 7px rgba(34,197,94,0.85); }
+    .badge.cloud .dot { background: var(--cloud); box-shadow: 0 0 7px rgba(56,189,248,0.85); }
+    .badge.err .dot { background: var(--err); box-shadow: 0 0 7px rgba(239,68,68,0.85); }
 
     @media (max-width: 980px) {
       .brand-unit { width: 100%; border-right: none; border-bottom: 1px solid var(--line); }
       .nav-modes { width: 100%; border-bottom: 1px solid var(--line); }
-      .tab-btn { flex: 1; justify-content: center; padding: 12px 10px; min-height: 42px; }
+      .tab-btn { flex: 1; justify-content: center; padding: 10px 8px; }
       .telemetry-strip { width: 100%; justify-content: flex-end; flex-wrap: wrap; }
       .badge { flex: 1; justify-content: center; border-left: none; border-right: 1px solid var(--line); }
       .badge:last-child { border-right: none; }
@@ -246,1033 +274,293 @@
     .tab-panel.active { display: block; }
 
     /* =====================================================================
-       HARDWARE MODULE: AUTO BEAT MACHINE // 오토비트머신
+       HARDWARE MODULE: AUTO BEAT MACHINE
     ===================================================================== */
     .abm-rack {
-      background: var(--surface);
-      border: 1px solid var(--line-strong);
-      backdrop-filter: blur(5px);
-      margin-bottom: 14px;
+      background: var(--surface); border: 1px solid var(--line-strong);
+      backdrop-filter: blur(5px); margin-bottom: 14px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.52);
     }
 
     .abm-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 16px;
-      border-bottom: 1px solid var(--line);
-      background: rgba(6, 7, 10, 0.52);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 16px; border-bottom: 1px solid var(--line); background: rgba(6, 7, 10, 0.58);
     }
 
-    .abm-brand-wrap {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
+    .abm-brand-wrap { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .abm-title-block { display: flex; flex-direction: column; gap: 2px; }
+    .abm-kicker { font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.2em; color: var(--text-mute); text-transform: uppercase; }
+    .abm-title { font-family: var(--font-display); font-size: 1rem; font-weight: 700; letter-spacing: 0.16em; color: var(--text); text-transform: uppercase; display: flex; align-items: center; gap: 8px; }
+    .abm-live-dot { width: 8px; height: 8px; border-radius: 50%; background: #262d38; border: 1px solid #090a0d; box-shadow: inset 0 1px 2px rgba(0,0,0,0.85); }
+    .abm-live-dot.playing { background: var(--ok); box-shadow: 0 0 10px rgba(34,197,94,0.95); }
 
-    .abm-title-block {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .abm-kicker {
-      font-family: var(--font-mono);
-      font-size: 0.6rem;
-      letter-spacing: 0.2em;
-      color: var(--text-mute);
-      text-transform: uppercase;
-    }
-
-    .abm-title {
-      font-family: var(--font-display);
-      font-size: 0.92rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      color: var(--text);
-      text-transform: uppercase;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .abm-live-dot {
-      width: 7px;
-      height: 7px;
-      background: #334155;
-      display: inline-block;
-    }
-
-    .abm-live-dot.playing {
-      background: var(--ok);
-      box-shadow: 0 0 8px rgba(34, 197, 94, 0.9);
-    }
-
-    /* Recessed OLED Readout */
     .abm-oled {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--surface-well);
-      border: 1px solid var(--line);
-      padding: 4px 10px;
+      display: flex; align-items: center; gap: 10px;
+      background: #050608; border: 1px solid var(--line); border-radius: 2px;
+      padding: 5px 10px; box-shadow: inset 0 2px 8px rgba(0,0,0,0.92);
     }
-
-    #abmVisualizer {
-      display: block;
-      width: 132px;
-      height: 24px;
-    }
-
+    #abmVisualizer { display: block; width: 136px; height: 26px; }
     .abm-chord-readout {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      color: var(--accent);
-      min-width: 58px;
-      text-align: center;
-      border-left: 1px solid var(--line);
-      padding-left: 10px;
+      font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.06em;
+      color: var(--accent-bright); min-width: 68px; text-align: center;
+      border-left: 1px solid var(--line); padding-left: 10px;
     }
 
-    .abm-transport {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
+    .abm-transport { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 
+    /* Heavy Illuminated Analog Transport Button */
     .abm-play-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: var(--accent);
-      color: var(--accent-ink);
-      border: 1px solid var(--accent);
-      padding: 8px 16px;
-      min-width: 118px;
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-width: 118px; height: 48px; padding: 0 18px; border-radius: 3px;
+      border: 1px solid #1b1204;
+      background: linear-gradient(180deg, #f8cb6f 0%, #e1a232 52%, #bd8018 100%);
+      color: #0c0904; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
       cursor: pointer;
-      transition: background 0.12s;
+      box-shadow: inset 0 1px 0 rgba(255,250,220,0.75), inset 0 -2px 0 rgba(95,58,6,0.75), 0 4px 0 #07080a, 0 6px 12px rgba(0,0,0,0.65), 0 0 14px rgba(229,169,60,0.28);
+      transition: transform 0.06s ease, box-shadow 0.06s ease;
     }
-
-    .abm-play-btn:hover { background: var(--accent-bright); }
-
+    .abm-play-btn:hover { filter: brightness(1.07); }
+    .abm-play-btn:active { transform: translateY(3px); box-shadow: inset 0 2px 5px rgba(0,0,0,0.65), 0 1px 0 #07080a; }
     .abm-play-btn.active {
-      background: rgba(239, 68, 68, 0.18);
-      color: #fca5a5;
-      border-color: var(--err);
+      background: linear-gradient(180deg, #dc4c4c 0%, #a52424 58%, #7d1717 100%);
+      color: #fff5f5; border-color: #260707;
+      box-shadow: inset 0 1px 0 rgba(255,190,190,0.45), inset 0 -2px 0 rgba(55,8,8,0.8), 0 3px 0 #07080a, 0 0 18px rgba(239,68,68,0.5);
     }
 
-    .abm-play-btn.active:hover { background: rgba(239, 68, 68, 0.3); }
-
-    .abm-control-unit {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      background: var(--surface-well);
-      border: 1px solid var(--line);
-      padding: 5px 10px;
-      height: 34px;
-    }
-
-    .abm-unit-label {
-      font-family: var(--font-mono);
-      font-size: 0.62rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      color: var(--text-mute);
-      text-transform: uppercase;
-    }
-
-    .bpm-nudge {
-      background: transparent;
-      border: 1px solid var(--line);
-      color: var(--text-dim);
-      font-family: var(--font-mono);
-      font-weight: 700;
-      font-size: 0.78rem;
-      width: 22px;
-      height: 22px;
-      padding: 0;
-      line-height: 1;
-      cursor: pointer;
-    }
-
-    .bpm-nudge:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .abm-bpm-display {
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      color: var(--accent);
-      min-width: 62px;
-      text-align: center;
-    }
-
-    /* Akai MPC-Style Flush Pad Grid */
+    /* Akai MPC-Style Tactile Rubber Drum Pads */
     .abm-pads {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1px;
-      background: var(--line);
-      border-bottom: 1px solid var(--line);
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+      padding: 12px 16px; background: rgba(7, 8, 11, 0.72); border-bottom: 1px solid var(--line);
     }
-
-    @media (max-width: 760px) {
-      .abm-pads { grid-template-columns: repeat(2, 1fr); }
-    }
+    @media (max-width: 780px) { .abm-pads { grid-template-columns: repeat(2, 1fr); } }
 
     .abm-pad {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 3px;
-      padding: 11px 14px;
-      background: rgba(14, 16, 21, 0.82);
-      border: none;
-      color: var(--text);
-      text-align: left;
-      cursor: pointer;
-      transition: background 0.12s;
+      position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 3px;
+      padding: 12px 14px; border-radius: 4px; border: 1px solid #08090b;
+      background: linear-gradient(180deg, #272b34 0%, #191c23 65%, #12151b 100%);
+      color: var(--text); text-align: left; cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), inset 0 -2px 0 rgba(0,0,0,0.72), 0 4px 0 #07080a, 0 6px 12px rgba(0,0,0,0.55);
+      transition: transform 0.06s ease, box-shadow 0.06s ease, background 0.12s;
     }
-
     .abm-pad::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: transparent;
-      transition: background 0.12s;
+      content: ""; position: absolute; top: 6px; right: 10px; width: 22px; height: 4px; border-radius: 1px;
+      background: #2c3340; box-shadow: inset 0 1px 2px rgba(0,0,0,0.85);
     }
-
-    .abm-pad:hover {
-      background: rgba(24, 27, 35, 0.92);
-    }
-
+    .abm-pad:hover { background: linear-gradient(180deg, #313642 0%, #20242d 65%, #161920 100%); }
+    .abm-pad:active { transform: translateY(3px); box-shadow: inset 0 2px 6px rgba(0,0,0,0.82), 0 1px 0 #07080a; }
     .abm-pad.active {
-      background: rgba(229, 169, 60, 0.14);
+      background: linear-gradient(180deg, #342918 0%, #241b0e 65%, #1a1309 100%);
+      border-color: rgba(229,169,60,0.68); transform: translateY(1px);
+      box-shadow: inset 0 1px 0 rgba(247,199,102,0.35), inset 0 -1px 4px rgba(0,0,0,0.7), 0 3px 0 #07080a, 0 0 16px rgba(229,169,60,0.26);
     }
+    .abm-pad.active::before { background: var(--accent-bright); box-shadow: 0 0 10px rgba(247,199,102,0.95); }
 
-    .abm-pad.active::before {
-      background: var(--accent);
-      box-shadow: 0 0 10px rgba(229, 169, 60, 0.7);
-    }
-
-    .abm-pad-head {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: var(--font-mono);
-      font-size: 0.62rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      color: var(--text-mute);
-    }
-
-    .abm-pad.active .abm-pad-head { color: var(--accent); }
-
-    .abm-pad-name {
-      font-family: var(--font-sans);
-      font-size: 0.9rem;
-      font-weight: 700;
-      letter-spacing: 0.01em;
-      color: var(--text);
-    }
-
-    .abm-pad-desc {
-      font-family: var(--font-mono);
-      font-size: 0.64rem;
-      color: var(--text-dim);
-      letter-spacing: 0.04em;
-    }
+    .abm-pad-head { width: 100%; display: flex; gap: 8px; align-items: center; font-family: var(--font-mono); font-size: 0.6rem; font-weight: 700; letter-spacing: 0.11em; color: var(--text-mute); }
+    .abm-pad.active .abm-pad-head { color: var(--accent-bright); }
+    .abm-pad-name { font-family: var(--font-display); font-size: 0.92rem; font-weight: 700; letter-spacing: 0.04em; color: var(--text); margin-top: 2px; }
+    .abm-pad-desc { font-family: var(--font-mono); font-size: 0.62rem; color: var(--text-dim); letter-spacing: 0.04em; }
 
     /* Bottom Channel Strip & 16-Step Monitor */
     .abm-bottom {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 8px 16px;
-      background: rgba(5, 6, 8, 0.68);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 10px 16px; background: rgba(5, 6, 8, 0.72);
     }
-
-    .abm-mixer {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
+    .abm-mixer { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    .abm-unit-label { font-family: var(--font-mono); font-size: 0.62rem; font-weight: 700; letter-spacing: 0.14em; color: var(--text-mute); text-transform: uppercase; }
 
     .abm-stem-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      font-family: var(--font-mono);
-      font-size: 0.66rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      background: rgba(229, 169, 60, 0.1);
-      border: 1px solid rgba(229, 169, 60, 0.55);
-      color: var(--accent-bright);
-      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px; border-radius: 3px;
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      background: linear-gradient(180deg, #322a1c 0%, #201a10 60%, #17120b 100%);
+      border: 1px solid rgba(229,169,60,0.55); color: var(--accent-bright); cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255,230,170,0.22), 0 3px 0 #07080a, 0 0 8px rgba(229,169,60,0.18);
+      transition: transform 0.06s ease, box-shadow 0.06s ease;
     }
-
-    .abm-stem-btn .stem-led {
-      width: 5px;
-      height: 5px;
-      background: var(--accent);
-      box-shadow: 0 0 6px rgba(229, 169, 60, 0.9);
-    }
-
+    .abm-stem-btn:active { transform: translateY(2px); box-shadow: inset 0 2px 4px rgba(0,0,0,0.8), 0 1px 0 #07080a; }
+    .abm-stem-btn .stem-led { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-bright); box-shadow: 0 0 7px rgba(247,199,102,0.95); }
     .abm-stem-btn.muted {
-      background: transparent;
-      border-color: var(--line);
-      color: var(--text-mute);
+      background: linear-gradient(180deg, #22262e 0%, #15181e 100%);
+      border-color: #090a0d; color: var(--text-mute);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 2px 0 #07080a;
     }
+    .abm-stem-btn.muted .stem-led { background: #262c36; box-shadow: inset 0 1px 2px rgba(0,0,0,0.85); }
 
-    .abm-stem-btn.muted .stem-led {
-      background: #334155;
-      box-shadow: none;
-    }
-
-    .led-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex: 1;
-      max-width: 440px;
-      min-width: 220px;
-    }
-
-    .bar-tag {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      color: var(--accent);
-      min-width: 54px;
-    }
-
-    .step-leds {
-      display: grid;
-      grid-template-columns: repeat(16, 1fr);
-      gap: 2px;
-      flex: 1;
-    }
-
-    .step-led {
-      height: 10px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    .step-led.beat-mark {
-      border-top: 2px solid rgba(229, 169, 60, 0.65);
-    }
-
-    .step-led.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      box-shadow: 0 0 8px rgba(229, 169, 60, 0.9);
-    }
+    .led-wrap { display: flex; align-items: center; gap: 10px; flex: 1; max-width: 440px; min-width: 220px; }
+    .bar-tag { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; color: var(--accent-bright); min-width: 54px; }
+    .step-leds { display: grid; grid-template-columns: repeat(16, 1fr); gap: 3px; flex: 1; }
+    .step-led { height: 10px; border-radius: 1px; background: #14171d; border: 1px solid rgba(255,255,255,0.1); box-shadow: inset 0 1px 2px rgba(0,0,0,0.85); }
+    .step-led.beat-mark { border-top: 2px solid rgba(229,169,60,0.68); }
+    .step-led.active { background: var(--accent-bright); border-color: var(--accent); box-shadow: 0 0 9px rgba(247,199,102,0.95); }
 
     /* =====================================================================
-       PRECISION SPLIT CONSOLE (SHARED 1PX HAIRLINE GRID)
+       PRECISION SPLIT CONSOLE
     ===================================================================== */
     .console-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.02fr;
-      gap: 1px;
-      background: var(--line-strong);
-      border: 1px solid var(--line-strong);
+      display: grid; grid-template-columns: 1fr 1.02fr; gap: 1px;
+      background: var(--line-strong); border: 1px solid var(--line-strong);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.48);
     }
+    .console-grid.booth-mode { grid-template-columns: 1fr; }
+    .console-grid.booth-mode .input-module { display: none; }
+    @media (max-width: 920px) { .console-grid { grid-template-columns: 1fr; } }
 
-    .console-grid.booth-mode {
-      grid-template-columns: 1fr;
-    }
-
-    .console-grid.booth-mode .input-module {
-      display: none;
-    }
-
-    @media (max-width: 920px) {
-      .console-grid { grid-template-columns: 1fr; }
-    }
-
-    .module {
-      background: var(--surface);
-      backdrop-filter: blur(5px);
-      display: flex;
-      flex-direction: column;
-    }
-
+    .module { background: var(--surface); backdrop-filter: blur(5px); display: flex; flex-direction: column; }
     .module-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 11px 18px;
-      border-bottom: 1px solid var(--line);
-      background: rgba(6, 7, 10, 0.45);
-      min-height: 44px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 18px; border-bottom: 1px solid var(--line); background: rgba(6,7,10,0.52); min-height: 46px;
     }
-
     .module-title {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--text);
-      margin: 0;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--text); margin: 0; display: flex; align-items: center; gap: 8px;
     }
-
-    .module-title::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      background: var(--accent);
-      display: inline-block;
-    }
-
-    .module-body {
-      padding: 18px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .head-tools {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      flex-wrap: wrap;
-    }
+    .module-title::before { content: ""; width: 6px; height: 6px; background: var(--accent); box-shadow: 0 0 6px rgba(229,169,60,0.7); }
+    .module-body { padding: 18px; flex: 1; display: flex; flex-direction: column; }
+    .head-tools { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
 
     /* =====================================================================
-       FORM CONTROLS, HARDWARE SWITCHES & MIXER FADERS
+       FORM CONTROLS & ANALOG SWITCH BANKS
     ===================================================================== */
     .field { margin-bottom: 13px; }
-
-    .field-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    @media (max-width: 560px) {
-      .field-row { grid-template-columns: 1fr; }
-    }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 560px) { .field-row { grid-template-columns: 1fr; } }
 
     label.silk {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-family: var(--font-mono);
-      font-size: 0.65rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      color: var(--text-dim);
-      margin-bottom: 6px;
-      text-transform: uppercase;
+      display: flex; align-items: center; justify-content: space-between;
+      font-family: var(--font-mono); font-size: 0.65rem; font-weight: 600; letter-spacing: 0.14em;
+      color: var(--text-dim); margin-bottom: 6px; text-transform: uppercase;
     }
 
-    input[type="text"],
-    input[type="password"],
-    input[type="number"],
-    input[type="url"],
-    select,
-    textarea {
-      width: 100%;
-      padding: 9px 11px;
-      border: 1px solid var(--line);
-      background: var(--surface-well);
-      color: var(--text);
-      font-size: 0.89rem;
-      font-family: var(--font-sans);
-      outline: none;
+    input[type="text"], input[type="password"], input[type="number"], input[type="url"], select, textarea {
+      width: 100%; padding: 9px 11px; border: 1px solid var(--line); border-radius: 2px;
+      background: var(--surface-well); color: var(--text); font-size: 0.89rem; font-family: var(--font-sans);
+      outline: none; box-shadow: inset 0 2px 5px rgba(0,0,0,0.65);
       transition: border-color 0.12s, background 0.12s;
     }
-
     select {
-      appearance: none;
-      -webkit-appearance: none;
-      padding-right: 30px;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%239aa3b2' d='M0 0l5 6 5-6z'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 11px center;
-      cursor: pointer;
+      appearance: none; -webkit-appearance: none; padding-right: 30px; cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%23e5a93c' d='M0 0l5 6 5-6z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 11px center;
     }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); background: rgba(5,6,9,0.96); }
+    textarea { resize: vertical; min-height: 70px; }
 
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--accent);
-      background: rgba(5, 6, 9, 0.96);
-    }
-
-    textarea {
-      resize: vertical;
-      min-height: 70px;
-    }
-
-    /* Hardware Fader Range Sliders */
-    input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 18px;
-      background: transparent;
-      cursor: pointer;
-    }
-
-    input[type="range"]::-webkit-slider-runnable-track {
-      height: 2px;
-      background: rgba(255, 255, 255, 0.22);
-    }
-
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      width: 9px;
-      height: 15px;
-      background: var(--accent);
-      border: 1px solid #08090b;
-      margin-top: -6.5px;
-    }
-
-    input[type="range"]::-moz-range-track {
-      height: 2px;
-      background: rgba(255, 255, 255, 0.22);
-    }
-
-    input[type="range"]::-moz-range-thumb {
-      width: 9px;
-      height: 15px;
-      background: var(--accent);
-      border: 1px solid #08090b;
-      border-radius: 0;
-    }
-
-    /* Tactile Segmented Switches */
+    /* Tactile Hardware Segmented Push-Button Bank */
     .seg-group {
-      display: grid;
-      grid-auto-flow: column;
-      grid-auto-columns: 1fr;
-      gap: 1px;
-      background: var(--line);
-      border: 1px solid var(--line);
+      display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px;
+      padding: 4px; border-radius: 3px; background: rgba(5,6,8,0.82); border: 1px solid var(--line);
+      box-shadow: inset 0 2px 5px rgba(0,0,0,0.8);
     }
-
     .seg-btn {
-      padding: 8px 6px;
-      border: none;
-      background: var(--surface-well);
-      color: var(--text-dim);
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      padding: 7px 6px; border-radius: 2px; border: 1px solid #090a0d;
+      background: linear-gradient(180deg, #2a2f39 0%, #191c23 65%, #12151b 100%);
+      color: var(--text-dim); font-size: 0.69rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
       cursor: pointer;
-      transition: background 0.1s, color 0.1s;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 2px 0 #07080a;
+      transition: transform 0.06s ease, box-shadow 0.06s ease;
     }
-
-    .seg-btn:hover {
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text);
-    }
-
+    .seg-btn:hover { color: var(--text); }
+    .seg-btn:active { transform: translateY(1.5px); box-shadow: inset 0 2px 3px rgba(0,0,0,0.8); }
     .seg-btn.active {
-      background: var(--accent);
-      color: var(--accent-ink);
-      font-weight: 700;
+      background: linear-gradient(180deg, #f6c463 0%, #d49426 60%, #b37613 100%);
+      color: #0b0803; border-color: #211504; transform: translateY(1px);
+      box-shadow: inset 0 1px 0 rgba(255,248,215,0.65), 0 1px 0 #07080a, 0 0 10px rgba(229,169,60,0.35);
     }
 
-    /* Hardware Micro-Toggle Strip */
+    /* Recessed Latching Micro-Toggles */
     .toggle-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1px;
-      background: var(--line);
-      border: 1px solid var(--line);
-      margin-bottom: 13px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 13px;
     }
-
-    @media (max-width: 520px) {
-      .toggle-strip { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 520px) { .toggle-strip { grid-template-columns: 1fr; } }
 
     .hw-toggle {
-      position: relative;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 10px;
-      background: var(--surface-well);
-      cursor: pointer;
-      user-select: none;
-      margin: 0;
+      position: relative; display: flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 8px 10px; border-radius: 3px; border: 1px solid #090a0d;
+      background: linear-gradient(180deg, #272c35 0%, #181b22 65%, #12141a 100%);
+      cursor: pointer; user-select: none; margin: 0;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 3px 0 #07080a, 0 4px 6px rgba(0,0,0,0.45);
+      transition: transform 0.06s ease, box-shadow 0.06s ease;
     }
-
-    .hw-toggle input {
-      position: absolute;
-      opacity: 0;
-      pointer-events: none;
-    }
-
+    .hw-toggle:active { transform: translateY(2px); box-shadow: inset 0 2px 4px rgba(0,0,0,0.8), 0 1px 0 #07080a; }
+    .hw-toggle input { position: absolute; opacity: 0; pointer-events: none; }
     .hw-led {
-      width: 7px;
-      height: 7px;
-      background: #2b3240;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      flex-shrink: 0;
-      transition: background 0.12s, box-shadow 0.12s;
+      width: 7px; height: 7px; border-radius: 50%; background: #262c37;
+      border: 1px solid #08090b; box-shadow: inset 0 1px 2px rgba(0,0,0,0.85); flex-shrink: 0;
     }
+    .hw-toggle input:checked + .hw-led { background: var(--accent-bright); border-color: #3a2404; box-shadow: 0 0 8px rgba(247,199,102,0.95); }
+    .hw-toggle-label { font-family: var(--font-mono); font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em; color: var(--text-dim); text-transform: uppercase; }
+    .hw-toggle input:checked ~ .hw-toggle-label { color: var(--accent-bright); }
 
-    .hw-toggle input:checked + .hw-led {
-      background: var(--accent);
-      border-color: var(--accent);
-      box-shadow: 0 0 7px rgba(229, 169, 60, 0.85);
-    }
-
-    .hw-toggle-label {
-      font-family: var(--font-mono);
-      font-size: 0.66rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      color: var(--text-dim);
-      text-transform: uppercase;
-    }
-
-    .hw-toggle input:checked ~ .hw-toggle-label {
-      color: var(--text);
-    }
-
-    /* Collapsible Fine Tune Drawer */
-    details.hw-drawer {
-      border: 1px solid var(--line);
-      background: rgba(6, 7, 10, 0.42);
-      margin-bottom: 14px;
-    }
-
+    /* Collapsible Hardware Drawer */
+    details.hw-drawer { border: 1px solid var(--line); background: rgba(6,7,10,0.48); margin-bottom: 14px; border-radius: 2px; }
     details.hw-drawer summary {
-      list-style: none;
-      cursor: pointer;
-      padding: 9px 12px;
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--text-dim);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      list-style: none; cursor: pointer; padding: 9px 12px;
+      font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--text-dim);
+      display: flex; align-items: center; justify-content: space-between;
     }
-
     details.hw-drawer summary::-webkit-details-marker { display: none; }
-
-    details.hw-drawer summary::after {
-      content: "+";
-      font-family: var(--font-mono);
-      font-size: 0.9rem;
-      color: var(--accent);
-    }
-
-    details.hw-drawer[open] summary {
-      border-bottom: 1px solid var(--line);
-      color: var(--text);
-    }
-
+    details.hw-drawer summary::after { content: "+"; font-family: var(--font-mono); font-size: 0.9rem; color: var(--accent); }
+    details.hw-drawer[open] summary { border-bottom: 1px solid var(--line); color: var(--text); }
     details.hw-drawer[open] summary::after { content: "−"; }
+    .drawer-inner { padding: 12px; }
 
-    .drawer-inner {
-      padding: 12px;
-    }
-
-    /* Buttons */
-    button {
-      cursor: pointer;
-      font-family: var(--font-mono);
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: var(--accent-ink);
-      border: 1px solid var(--accent);
-      padding: 11px 18px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      transition: background 0.12s;
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      background: var(--accent-bright);
-      border-color: var(--accent-bright);
-    }
-
-    .btn-primary:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .btn-ghost,
-    label.btn-ghost {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: transparent;
-      color: var(--text-dim);
-      border: 1px solid var(--line-strong);
-      padding: 6px 11px;
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: border-color 0.12s, color 0.12s, background 0.12s;
-    }
-
-    .btn-ghost:hover:not(:disabled),
-    label.btn-ghost:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      background: var(--accent-dim);
-    }
-
-    .btn-ghost.active {
-      border-color: var(--accent);
-      background: var(--accent);
-      color: var(--accent-ink);
-    }
-
-    .btn-ghost:disabled {
-      opacity: 0.35;
-      cursor: not-allowed;
-    }
-
-    .btn-danger {
-      background: transparent;
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.55);
-      padding: 4px 9px;
-      font-family: var(--font-mono);
-      font-size: 0.65rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-    }
-
-    .btn-danger:hover {
-      background: rgba(239, 68, 68, 0.22);
-      border-color: var(--err);
-    }
-
-    .action-bar {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 8px;
-      margin-top: auto;
-      padding-top: 4px;
-    }
-
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
+    .action-bar { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: auto; padding-top: 6px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
     /* =====================================================================
-       BOOTH PROMPTER (OUTPUT MONITOR)
+       BOOTH PROMPTER, TRAINER & SETTINGS
     ===================================================================== */
-    .status-strip {
-      display: none;
-      margin-bottom: 12px;
-      padding: 9px 12px;
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      letter-spacing: 0.04em;
-      white-space: pre-wrap;
-    }
-
-    .status-strip.progress {
-      background: rgba(229, 169, 60, 0.12);
-      border: 1px solid var(--accent);
-      color: #fde68a;
-    }
-
-    .status-strip.error {
-      background: rgba(239, 68, 68, 0.14);
-      border: 1px solid var(--err);
-      color: #fecaca;
-    }
-
-    .status-strip.ok {
-      background: rgba(34, 197, 94, 0.14);
-      border: 1px solid var(--ok);
-      color: #bbf7d0;
-    }
-
+    .status-strip { display: none; margin-bottom: 12px; padding: 9px 12px; font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.04em; white-space: pre-wrap; border-radius: 2px; }
+    .status-strip.progress { background: rgba(229,169,60,0.12); border: 1px solid var(--accent); color: #fde68a; }
+    .status-strip.error { background: rgba(239,68,68,0.14); border: 1px solid var(--err); color: #fecaca; }
+    .status-strip.ok { background: rgba(34,197,94,0.14); border: 1px solid var(--ok); color: #bbf7d0; }
     .status-strip.show { display: block; }
 
     .prompter-screen {
-      flex: 1;
-      min-height: 360px;
-      background: var(--surface-well);
-      border: 1px solid var(--line);
-      border-left: 2px solid var(--accent);
-      padding: 18px 20px;
-      overflow-y: auto;
+      flex: 1; min-height: 360px; background: var(--surface-well);
+      border: 1px solid var(--line); border-left: 2px solid var(--accent);
+      padding: 18px 20px; overflow-y: auto; box-shadow: inset 0 2px 10px rgba(0,0,0,0.8);
     }
-
     .prompter-screen.empty {
-      border-left-color: var(--line);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      color: var(--text-mute);
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
+      border-left-color: var(--line); display: flex; align-items: center; justify-content: center; text-align: center;
+      color: var(--text-mute); font-family: var(--font-mono); font-size: 0.76rem; letter-spacing: 0.12em; text-transform: uppercase;
     }
-
-    .booth-mode .prompter-screen {
-      min-height: 460px;
-      padding: 26px 32px;
-    }
-
-    .lyric-line {
-      display: grid;
-      grid-template-columns: 30px 1fr;
-      gap: 12px;
-      align-items: baseline;
-      padding: 3px 0;
-    }
-
-    .lyric-num {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      color: var(--text-mute);
-      user-select: none;
-      text-align: right;
-    }
-
-    .lyric-text {
-      font-family: var(--font-sans);
-      font-size: var(--lyric-size);
-      font-weight: 500;
-      line-height: 1.75;
-      color: var(--text);
-      letter-spacing: -0.01em;
-      word-break: keep-all;
-    }
-
-    .lyric-gap {
-      height: 14px;
-    }
+    .booth-mode .prompter-screen { min-height: 460px; padding: 26px 32px; }
+    .lyric-line { display: grid; grid-template-columns: 30px 1fr; gap: 12px; align-items: baseline; padding: 3px 0; }
+    .lyric-num { font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-mute); user-select: none; text-align: right; }
+    .lyric-text { font-family: var(--font-sans); font-size: var(--lyric-size); font-weight: 500; line-height: 1.75; color: var(--text); letter-spacing: -0.01em; word-break: keep-all; }
+    .lyric-gap { height: 14px; }
 
     .meta-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-top: 10px;
-      padding: 7px 10px;
-      background: rgba(5, 6, 8, 0.6);
-      border: 1px solid var(--line);
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      color: var(--accent);
-      text-transform: uppercase;
-      min-height: 30px;
-      align-items: center;
+      display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; padding: 7px 10px;
+      background: rgba(5,6,8,0.65); border: 1px solid var(--line);
+      font-family: var(--font-mono); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em;
+      color: var(--accent-bright); text-transform: uppercase; min-height: 30px; align-items: center;
     }
+    .log-stack { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+    .detail-body { padding: 10px 12px; font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-dim); white-space: pre-wrap; max-height: 220px; overflow-y: auto; line-height: 1.6; }
 
-    .log-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-top: 10px;
-    }
-
-    .detail-body {
-      padding: 10px 12px;
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      color: var(--text-dim);
-      white-space: pre-wrap;
-      max-height: 220px;
-      overflow-y: auto;
-      line-height: 1.6;
-    }
-
-    /* Compact DB Link Bar */
     .db-mini-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 7px 11px;
-      margin-bottom: 13px;
-      background: rgba(229, 169, 60, 0.07);
-      border: 1px solid rgba(229, 169, 60, 0.3);
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      color: var(--text-dim);
-      letter-spacing: 0.05em;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 7px 11px; margin-bottom: 13px;
+      background: rgba(229,169,60,0.07); border: 1px solid rgba(229,169,60,0.3);
+      font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-dim); letter-spacing: 0.05em;
     }
 
-    /* =====================================================================
-       TRAINER & SETTINGS MODULES
-    ===================================================================== */
-    .learned-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 10px;
-      max-height: 520px;
-      overflow-y: auto;
-      padding-right: 2px;
-    }
-
-    .learned-item {
-      padding: 12px 14px;
-      background: var(--surface-well);
-      border: 1px solid var(--line);
-      border-left: 2px solid var(--accent);
-    }
-
-    .learned-item-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .learned-meta {
-      font-family: var(--font-mono);
-      font-size: 0.66rem;
-      color: var(--text-dim);
-      margin-top: 3px;
-    }
-
-    .source-pill {
-      display: inline-block;
-      font-family: var(--font-mono);
-      font-size: 0.6rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      padding: 1px 6px;
-      margin-left: 6px;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      color: #7dd3fc;
-      text-transform: uppercase;
-    }
-
-    .source-pill.local {
-      background: rgba(229, 169, 60, 0.14);
-      border-color: rgba(229, 169, 60, 0.45);
-      color: var(--accent-bright);
-    }
-
-    .learned-excerpt {
-      font-size: 0.82rem;
-      color: #cbd5e1;
-      white-space: pre-wrap;
-      background: rgba(255, 255, 255, 0.025);
-      padding: 8px 10px;
-      border: 1px solid var(--line);
-    }
-
-    .tag-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-      margin-top: 8px;
-    }
-
-    .tag {
-      font-family: var(--font-mono);
-      font-size: 0.64rem;
-      padding: 2px 6px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--line);
-      color: var(--text-dim);
-    }
-
-    .preview-box {
-      display: none;
-      margin-top: 10px;
-      padding: 10px 12px;
-      background: var(--surface-well);
-      border: 1px solid var(--line-strong);
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      color: var(--text-dim);
-      white-space: pre-wrap;
-    }
-
+    .learned-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; max-height: 520px; overflow-y: auto; padding-right: 2px; }
+    .learned-item { padding: 12px 14px; background: var(--surface-well); border: 1px solid var(--line); border-left: 2px solid var(--accent); }
+    .learned-item-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+    .learned-meta { font-family: var(--font-mono); font-size: 0.66rem; color: var(--text-dim); margin-top: 3px; }
+    .source-pill { display: inline-block; font-family: var(--font-mono); font-size: 0.6rem; font-weight: 700; letter-spacing: 0.1em; padding: 1px 6px; margin-left: 6px; background: rgba(56,189,248,0.14); border: 1px solid rgba(56,189,248,0.45); color: #7dd3fc; text-transform: uppercase; }
+    .source-pill.local { background: rgba(229,169,60,0.14); border-color: rgba(229,169,60,0.45); color: var(--accent-bright); }
+    .learned-excerpt { font-size: 0.82rem; color: #cbd5e1; white-space: pre-wrap; background: rgba(255,255,255,0.025); padding: 8px 10px; border: 1px solid var(--line); }
+    .tag-wrap { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+    .tag { font-family: var(--font-mono); font-size: 0.64rem; padding: 2px 6px; background: rgba(255,255,255,0.04); border: 1px solid var(--line); color: var(--text-dim); }
+    .preview-box { display: none; margin-top: 10px; padding: 10px 12px; background: var(--surface-well); border: 1px solid var(--line-strong); font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-dim); white-space: pre-wrap; }
     .preview-box.show { display: block; }
-
-    .warn-note {
-      padding: 9px 11px;
-      margin-bottom: 12px;
-      background: rgba(229, 169, 60, 0.1);
-      border: 1px solid rgba(229, 169, 60, 0.4);
-      color: #fde68a;
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      line-height: 1.5;
-    }
-
-    .divider {
-      border: none;
-      border-top: 1px solid var(--line);
-      margin: 16px 0;
-    }
-
-    .mono-note {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      color: var(--text-dim);
-      margin: 0 0 10px;
-    }
-
-    .slider-val {
-      color: var(--accent);
-      font-weight: 700;
-    }
+    .warn-note { padding: 9px 11px; margin-bottom: 12px; background: rgba(229,169,60,0.1); border: 1px solid rgba(229,169,60,0.4); color: #fde68a; font-family: var(--font-mono); font-size: 0.7rem; line-height: 1.5; }
+    .divider { border: none; border-top: 1px solid var(--line); margin: 16px 0; }
+    .mono-note { font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-dim); margin: 0 0 10px; }
   </style>
 </head>
 <body>
@@ -1283,7 +571,7 @@
         <div class="brand-mark"></div>
         <div class="brand-titles">
           <h1>GANGSTER LAB</h1>
-          <span class="brand-sub">PRO LYRIC &amp; BEAT CONSOLE</span>
+          <span class="brand-sub">ANALOG LYRIC &amp; BEAT CONSOLE</span>
         </div>
       </div>
 
@@ -1301,67 +589,85 @@
     </header>
 
     <!-- =================================================================
-         TAB 01: STUDIO (AUTO BEAT MACHINE + PARAMETER MATRIX + PROMPTER)
+         TAB 01: STUDIO (AUTO BEAT MACHINE + PARAMETERS + BOOTH PROMPTER)
     ================================================================== -->
     <section id="tab-studio" class="tab-panel active">
-      <!-- HARDWARE RACK: AUTO BEAT MACHINE // 오토비트머신 -->
-      <div class="abm-rack" aria-label="오토비트머신">
+      <!-- HARDWARE RACK: AUTO BEAT MACHINE -->
+      <div class="abm-rack" aria-label="AUTO BEAT MACHINE">
         <div class="abm-top">
           <div class="abm-brand-wrap">
             <div class="abm-title-block">
-              <span class="abm-kicker">4-BAR INSTRUMENTAL SEQUENCER</span>
+              <span class="abm-kicker">PRO 4-BAR ANALOG ENGINE</span>
               <span class="abm-title">
                 <span id="abmLiveDot" class="abm-live-dot"></span>
-                오토비트머신
+                AUTO BEAT MACHINE
               </span>
             </div>
             <div class="abm-oled" title="SPECTRUM / ACTIVE CHORD">
-              <canvas id="abmVisualizer" width="132" height="24"></canvas>
-              <span id="abmChordReadout" class="abm-chord-readout">Fmaj9</span>
+              <canvas id="abmVisualizer" width="136" height="26"></canvas>
+              <span id="abmChordReadout" class="abm-chord-readout">Fm9</span>
             </div>
           </div>
 
           <div class="abm-transport">
             <button type="button" id="drumToggleBtn" class="abm-play-btn">▶ PLAY</button>
 
-            <div class="abm-control-unit">
-              <span class="abm-unit-label">BPM</span>
-              <button type="button" id="bpmDownBtn" class="bpm-nudge" title="-1 BPM">−</button>
-              <span id="bpmLabel" class="abm-bpm-display">92 BPM</span>
-              <button type="button" id="bpmUpBtn" class="bpm-nudge" title="+1 BPM">+</button>
-              <input id="drumBpm" type="range" min="60" max="180" step="1" value="92" style="width:86px;" aria-label="BPM" />
+            <!-- ANALOG BPM KNOB -->
+            <div class="knob-unit" title="드래그·휠 조절 / 더블클릭 기본값">
+              <div class="analog-knob" id="bpmKnob" tabindex="0" role="slider" aria-label="BPM">
+                <div class="knob-ticks"></div>
+                <div class="knob-cap"><div class="knob-pointer"></div></div>
+              </div>
+              <div class="knob-meta">
+                <span class="knob-label">TEMPO</span>
+                <span id="bpmLabel" class="knob-val">90 BPM</span>
+                <div class="knob-nudge-row">
+                  <button type="button" id="bpmDownBtn" class="bpm-nudge" title="-1 BPM">−</button>
+                  <button type="button" id="bpmUpBtn" class="bpm-nudge" title="+1 BPM">+</button>
+                </div>
+              </div>
+              <input id="drumBpm" type="hidden" value="90" />
             </div>
 
-            <div class="abm-control-unit">
-              <span class="abm-unit-label">OUT</span>
-              <input id="abmVolume" type="range" min="0" max="100" step="1" value="85" style="width:66px;" aria-label="Master Volume" />
+            <!-- ANALOG MASTER VOLUME KNOB -->
+            <div class="knob-unit" title="드래그·휠 볼륨 조절 / 더블클릭 기본값">
+              <div class="analog-knob" id="volKnob" tabindex="0" role="slider" aria-label="Master Output Volume">
+                <div class="knob-ticks"></div>
+                <div class="knob-cap"><div class="knob-pointer"></div></div>
+              </div>
+              <div class="knob-meta">
+                <span class="knob-label">OUT GAIN</span>
+                <span id="volLabel" class="knob-val">85%</span>
+              </div>
+              <input id="abmVolume" type="hidden" value="85" />
             </div>
           </div>
         </div>
 
+        <!-- 4 PRO HIP-HOP MPC PADS -->
         <div class="abm-pads" role="radiogroup" aria-label="Beat Presets">
           <button type="button" class="abm-pad active" data-beat="bright_boombap">
-            <div class="abm-pad-head"><span>PAD 01</span><span>92 BPM · C MAJ</span></div>
-            <div class="abm-pad-name">밝은 붐뱁</div>
-            <div class="abm-pad-desc">RHODES · GROOVE BASS · SWING</div>
+            <div class="abm-pad-head"><span>PAD 01</span><span>90 BPM · Eb MAJ</span></div>
+            <div class="abm-pad-name">JAZZY BOOM BAP</div>
+            <div class="abm-pad-desc">DILLA / CODE KUNST · FM RHODES · SWING</div>
           </button>
 
           <button type="button" class="abm-pad" data-beat="dark_boombap">
-            <div class="abm-pad-head"><span>PAD 02</span><span>86 BPM · C MIN</span></div>
-            <div class="abm-pad-name">어두운 붐뱁</div>
-            <div class="abm-pad-desc">LOFI KEYS · SUB BASS · GRITTY</div>
+            <div class="abm-pad-head"><span>PAD 02</span><span>84 BPM · F# MIN</span></div>
+            <div class="abm-pad-name">DARK BOOM BAP</div>
+            <div class="abm-pad-desc">ALCHEMIST / E SENS · MPC CHOP · GRIT</div>
           </button>
 
           <button type="button" class="abm-pad" data-beat="bright_trap">
-            <div class="abm-pad-head"><span>PAD 03</span><span>138 BPM · F MAJ</span></div>
-            <div class="abm-pad-name">밝은 트랩</div>
-            <div class="abm-pad-desc">PLUGG SYNTH · BOUNCE 808 · ROLL</div>
+            <div class="abm-pad-head"><span>PAD 03</span><span>136 BPM · F MIN</span></div>
+            <div class="abm-pad-name">MELODIC TRAP</div>
+            <div class="abm-pad-desc">PIERRE / GIRIBOY · PLUGG · SPINZ 808</div>
           </button>
 
           <button type="button" class="abm-pad" data-beat="dark_trap">
-            <div class="abm-pad-head"><span>PAD 04</span><span>142 BPM · F MIN</span></div>
-            <div class="abm-pad-name">다크 트랩</div>
-            <div class="abm-pad-desc">DARK BELL · DRIVE 808 · TRIPLET</div>
+            <div class="abm-pad-head"><span>PAD 04</span><span>144 BPM · C# MIN</span></div>
+            <div class="abm-pad-name">DARK ATL TRAP</div>
+            <div class="abm-pad-desc">METRO / CHANGMO · PHRYGIAN · SLIDE 808</div>
           </button>
         </div>
 
@@ -1382,7 +688,6 @@
 
       <!-- SPLIT WORKSPACE: PARAMETERS + BOOTH PROMPTER -->
       <div id="studioWorkspace" class="console-grid">
-        <!-- LEFT: PARAMETER MATRIX -->
         <div class="module input-module">
           <div class="module-head">
             <h2 class="module-title">PARAMETERS</h2>
@@ -1392,7 +697,7 @@
           <div class="module-body">
             <div class="db-mini-bar">
               <span id="studioDbStripText">DB: CHECKING...</span>
-              <span style="color:var(--accent);">SYNC READY</span>
+              <span style="color:var(--accent-bright);">SYNC READY</span>
             </div>
 
             <div class="field">
@@ -1430,7 +735,6 @@
               </div>
             </div>
 
-            <!-- Tactile Segmented Hardware Switches -->
             <div class="field-row">
               <div class="field">
                 <label class="silk"><span>BARS</span><span>LENGTH</span></label>
@@ -1473,7 +777,6 @@
               </div>
             </div>
 
-            <!-- Hardware Micro-Toggles -->
             <div class="toggle-strip">
               <label class="hw-toggle" title="내 학습 DB 스타일 반영">
                 <input id="useLearnedCheck" type="checkbox" checked />
@@ -1492,7 +795,6 @@
               </label>
             </div>
 
-            <!-- Collapsible Fine Tune Drawer -->
             <details class="hw-drawer">
               <summary>FINE TUNE // RHYME · STRUCTURE · EXCLUDE</summary>
               <div class="drawer-inner">
@@ -1529,7 +831,6 @@
           </div>
         </div>
 
-        <!-- RIGHT: BOOTH PROMPTER (OUTPUT) -->
         <div class="module output-module">
           <div class="module-head">
             <h2 class="module-title">BOOTH PROMPTER</h2>
@@ -1549,7 +850,6 @@
             <div id="studioInfoBox" class="status-strip ok"></div>
 
             <div id="verseOutput" class="prompter-screen empty">READY // PRESS GENERATE</div>
-
             <div id="verseMeta" class="meta-bar">STANDBY</div>
 
             <div class="log-stack">
@@ -1695,9 +995,20 @@
               </div>
             </div>
 
+            <!-- ANALOG TEMPERATURE KNOB -->
             <div class="field">
-              <label class="silk" for="temperature"><span>TEMPERATURE</span><span>0.2 — 1.2 (REC 0.90)</span></label>
-              <input id="temperature" type="number" min="0.2" max="1.2" step="0.05" value="0.90" />
+              <label class="silk"><span>TEMPERATURE DIAL</span><span>0.20 — 1.20 (REC 0.90)</span></label>
+              <div class="knob-unit" style="width:fit-content;" title="드래그·휠 조절 / 더블클릭 0.90">
+                <div class="analog-knob lg" id="tempKnob" tabindex="0" role="slider" aria-label="AI Temperature">
+                  <div class="knob-ticks"></div>
+                  <div class="knob-cap"><div class="knob-pointer"></div></div>
+                </div>
+                <div class="knob-meta">
+                  <span class="knob-label">CREATIVITY</span>
+                  <span id="tempVal" class="knob-val">0.90</span>
+                </div>
+                <input id="temperature" type="hidden" value="0.90" />
+              </div>
             </div>
 
             <div class="btn-row" style="margin-top:auto;">
@@ -1711,14 +1022,30 @@
             <h2 class="module-title">DISPLAY &amp; STORAGE</h2>
           </div>
           <div class="module-body">
-            <div class="field-row">
-              <div class="field">
-                <label class="silk" for="bgBrightness"><span>BG BRIGHTNESS</span><span id="bgBrightnessVal" class="slider-val">72%</span></label>
-                <input id="bgBrightness" type="range" min="30" max="100" step="1" value="72" />
+            <!-- ANALOG DISPLAY KNOBS -->
+            <div class="knob-rack" style="margin-bottom:14px;">
+              <div class="knob-unit stack" style="flex:1;" title="드래그·휠 조절 / 더블클릭 72%">
+                <div class="analog-knob lg" id="brightKnob" tabindex="0" role="slider" aria-label="Background Brightness">
+                  <div class="knob-ticks"></div>
+                  <div class="knob-cap"><div class="knob-pointer"></div></div>
+                </div>
+                <div class="knob-meta">
+                  <span class="knob-label">BG BRIGHTNESS</span>
+                  <span id="bgBrightnessVal" class="knob-val">72%</span>
+                </div>
+                <input id="bgBrightness" type="hidden" value="72" />
               </div>
-              <div class="field">
-                <label class="silk" for="panelOpacity"><span>CHASSIS OPACITY</span><span id="panelOpacityVal" class="slider-val">68%</span></label>
-                <input id="panelOpacity" type="range" min="35" max="92" step="1" value="68" />
+
+              <div class="knob-unit stack" style="flex:1;" title="드래그·휠 조절 / 더블클릭 68%">
+                <div class="analog-knob lg" id="opacityKnob" tabindex="0" role="slider" aria-label="Chassis Opacity">
+                  <div class="knob-ticks"></div>
+                  <div class="knob-cap"><div class="knob-pointer"></div></div>
+                </div>
+                <div class="knob-meta">
+                  <span class="knob-label">CHASSIS OPACITY</span>
+                  <span id="panelOpacityVal" class="knob-val">68%</span>
+                </div>
+                <input id="panelOpacity" type="hidden" value="68" />
               </div>
             </div>
 
@@ -1776,65 +1103,28 @@
     const DEFAULT_SUPABASE_ANON_KEY = "sb_publishable_225n1PuoPWTRbG-IavDf0g_Gm19alJY";
 
     const $ = (id) => document.getElementById(id);
-
-    function safeOn(id, event, handler) {
-      const el = $(id);
-      if (el) el.addEventListener(event, handler);
-    }
-
+    const safeOn = (id, ev, fn) => { const el = $(id); if (el) el.addEventListener(ev, fn); };
     const safeStorage = {
-      get(key) {
-        try { return localStorage.getItem(key); } catch (_) { return null; }
-      },
-      set(key, val) {
-        try { localStorage.setItem(key, val); } catch (_) {}
-      },
-      remove(key) {
-        try { localStorage.removeItem(key); } catch (_) {}
-      }
+      get: (k) => { try { return localStorage.getItem(k); } catch (_) { return null; } },
+      set: (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} },
+      remove: (k) => { try { localStorage.removeItem(k); } catch (_) {} }
     };
 
     const FALLBACK_KNOWLEDGE = [
-      {
-        id: "fb-1", category: "vibe", title: "태도와 바이브 우선",
-        tags: ["태도", "스웩", "바이브", "자연스러움"],
-        knowledge: "진짜 힙합 가사는 소설처럼 상황을 구구절절 설명하지 않고, 화자의 태도와 여유·감정선으로 밀어붙인다.",
-        application: "제시어와 주제에서 벗어난 뜬금없는 장소나 사물을 지어내지 말고, 화자의 시선과 직설적인 말투로 흐름을 잡아라."
-      },
-      {
-        id: "fb-2", category: "rhythm", title: "짧은 컷과 비대칭 그루브",
-        tags: ["호흡", "구어체", "박자", "짧은줄"],
-        knowledge: "모든 줄이 똑같은 문장 구조(대구법)로 반복되면 AI가 쓴 티가 바로 난다.",
-        application: "한 줄을 짧게 끊어 뱉되, 어떤 줄은 반말 독백으로, 어떤 줄은 짧은 단어나 영어 구절로 던져 리듬을 불규칙하고 살아있게 만들어라."
-      },
-      {
-        id: "fb-3", category: "rhyme", title: "한영 믹스 & 모음 라임 축",
-        tags: ["라임", "모음", "영어믹스", "플로우"],
-        knowledge: "국힙에서는 한국어 모음 라임과 짧은 영어 단어·구절을 끝음절에 자연스럽게 교차할 때 세련된 타격감이 난다.",
-        application: "발음 흐름이 붙는 지점에 짧은 영어 단어·표현을 섞어 한영 모음 라임과 바운스를 살려라."
-      },
-      {
-        id: "fb-4", category: "structure", title: "4마디 텐션 전환과 여운 컷",
-        tags: ["구조", "전환", "펀치라인"],
-        knowledge: "교훈적이거나 억지 수미상관으로 닫으면 인위적이다. 쿨하고 덤덤한 한 줄이나 반전 펀치라인이 진짜 힙합답다.",
-        application: "4마디마다 흐름의 강약을 조절하고, 마지막 줄은 힘 뺀 펀치라인이나 쿨한 선언으로 깔끔하게 끊어라."
-      },
-      {
-        id: "fb-5", category: "diction", title: "메모장 구어체와 조사 생략",
-        tags: ["구어체", "조사생략", "AI티제거"],
-        knowledge: "실제 래퍼가 비트 틀어놓고 핸드폰 메모장에 적은 가사는 문법보다 입에 감기는 발음과 직관적인 표현이 먼저다.",
-        application: "불필요한 조사(은/는/이/가/을/를)와 설명투 어미(~것 같아, ~인 걸까)를 과감히 쳐내고 실제 말하듯 던져라."
-      }
+      { id: "fb-1", category: "vibe", title: "태도와 바이브 우선", tags: ["태도","스웩","바이브"], knowledge: "진짜 힙합 가사는 상황을 구구절절 설명하지 않고 화자의 태도와 여유·감정선으로 밀어붙인다.", application: "제시어와 주제에서 벗어난 뜬금없는 장소나 사물을 지어내지 말고, 화자의 시선과 직설적인 말투로 흐름을 잡아라." },
+      { id: "fb-2", category: "rhythm", title: "짧은 컷과 비대칭 그루브", tags: ["호흡","구어체","박자"], knowledge: "모든 줄이 똑같은 문장 구조(대구법)로 반복되면 AI가 쓴 티가 바로 난다.", application: "한 줄을 짧게 끊어 뱉되, 어떤 줄은 반말 독백으로, 어떤 줄은 짧은 단어나 영어 구절로 던져 리듬을 살아있게 만들어라." },
+      { id: "fb-3", category: "rhyme", title: "한영 믹스 & 모음 라임 축", tags: ["라임","모음","영어믹스"], knowledge: "국힙에서는 한국어 모음 라임과 짧은 영어 단어·구절을 끝음절에 자연스럽게 교차할 때 세련된 타격감이 난다.", application: "발음 흐름이 붙는 지점에 짧은 영어 단어·표현을 섞어 한영 모음 라임과 바운스를 살려라." },
+      { id: "fb-4", category: "structure", title: "4마디 텐션 전환과 여운 컷", tags: ["구조","전환","펀치라인"], knowledge: "교훈적이거나 억지 수미상관으로 닫으면 인위적이다. 쿨하고 덤덤한 한 줄이나 반전 펀치라인이 진짜 힙합답다.", application: "4마디마다 흐름의 강약을 조절하고, 마지막 줄은 힘 뺀 펀치라인이나 쿨한 선언으로 깔끔하게 끊어라." },
+      { id: "fb-5", category: "diction", title: "메모장 구어체와 조사 생략", tags: ["구어체","조사생략","AI티제거"], knowledge: "실제 래퍼가 비트 틀어놓고 핸드폰 메모장에 적은 가사는 문법보다 입에 감기는 발음과 직관적인 표현이 먼저다.", application: "불필요한 조사(은/는/이/가/을/를)와 설명투 어미(~것 같아, ~인 걸까)를 과감히 쳐내고 실제 말하듯 던져라." }
     ];
 
     const AI_CLICHE_BLACKLIST = [
-      "네온사인", "차가운 도시", "차가운 밤공기", "어둠 속에서", "빛을 향해", "빛을 찾아",
-      "현실이라는 벽", "현실의 벽", "꿈을 향해", "꿈을 꾸는", "심장이 뛰어", "시간이 흘러",
-      "고독이라는", "외로움이라는", "흔들리는 불빛", "끝없는 터널", "발걸음을 내딛",
-      "미납 고지서", "미납 문자", "편의점 영수증", "식은 캔커피", "삼각김밥", "다 닳은 밑창",
-      "~인 것 같아", "~하는 듯해", "~하는 걸까", "~일 뿐이야", "마치 ~처럼"
+      "네온사인","차가운 도시","차가운 밤공기","어둠 속에서","빛을 향해","빛을 찾아",
+      "현실이라는 벽","현실의 벽","꿈을 향해","꿈을 꾸는","심장이 뛰어","시간이 흘러",
+      "고독이라는","외로움이라는","흔들리는 불빛","끝없는 터널","발걸음을 내딛",
+      "미납 고지서","미납 문자","편의점 영수증","식은 캔커피","삼각김밥","다 닳은 밑창",
+      "~인 것 같아","~하는 듯해","~하는 걸까","~일 뿐이야","마치 ~처럼"
     ];
-
     const LEGACY_CLICHE_RULE_IDS = new Set(["kr-imagery-01", "kr-imagery-02", "kr-diction-04"]);
 
     let KNOWLEDGE_DB = [...FALLBACK_KNOWLEDGE];
@@ -1846,218 +1136,199 @@
     let currentWebllmModel = "";
 
     /* =========================================================================
-       1. AUTO BEAT MACHINE // 오토비트머신 (4 FULL MUSICAL HIP-HOP BEATS · 64-STEP)
+       0. ANALOG ROTARY KNOB CONTROLLER (DRAG / WHEEL / KEYBOARD / DBLCLICK)
     ========================================================================= */
-    function midiToFreq(midi) {
-      return 440 * Math.pow(2, (midi - 69) / 12);
+    const KNOBS = {};
+
+    function initAnalogKnob(id, { min, max, step = 1, value, defaultVal, decimals = 0, onChange }) {
+      const el = $(id);
+      if (!el) return null;
+      const cap = el.querySelector(".knob-cap");
+      let current = value;
+      const clamp = (v) => {
+        const stepped = Math.round(v / step) * step;
+        return Number(Math.min(max, Math.max(min, stepped)).toFixed(decimals));
+      };
+      const render = (v, emit = false) => {
+        current = clamp(v);
+        const ratio = (current - min) / (max - min);
+        const deg = -135 + ratio * 270;
+        if (cap) cap.style.transform = `rotate(${deg}deg)`;
+        el.setAttribute("aria-valuenow", String(current));
+        if (emit && onChange) onChange(current);
+      };
+
+      let startY = 0, startVal = current, dragging = false;
+      el.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        dragging = true;
+        startY = e.clientY;
+        startVal = current;
+        el.classList.add("dragging");
+        el.setPointerCapture(e.pointerId);
+      });
+      el.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        const delta = (startY - e.clientY) / 140;
+        render(startVal + delta * (max - min), true);
+      });
+      const stopDrag = () => { dragging = false; el.classList.remove("dragging"); };
+      el.addEventListener("pointerup", stopDrag);
+      el.addEventListener("pointercancel", stopDrag);
+      el.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        const dir = e.deltaY < 0 ? 1 : -1;
+        render(current + dir * step, true);
+      }, { passive: false });
+      el.addEventListener("dblclick", () => render(defaultVal ?? value, true));
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowUp" || e.key === "ArrowRight") { e.preventDefault(); render(current + step, true); }
+        if (e.key === "ArrowDown" || e.key === "ArrowLeft") { e.preventDefault(); render(current - step, true); }
+      });
+
+      render(value, false);
+      const api = { set: (v, emit = false) => render(v, emit), get: () => current };
+      KNOBS[id] = api;
+      return api;
     }
 
+    /* =========================================================================
+       1. PRO AUDIO ENGINE // AUTO BEAT MACHINE (4 STUDIO HIP-HOP INSTRUMENTALS)
+    ========================================================================= */
+    const midiToFreq = (m) => 440 * Math.pow(2, (m - 69) / 12);
+
     const AutoBeatMachine = {
-      ctx: null,
-      masterInput: null,
-      masterGain: null,
-      reverbInput: null,
-      analyser: null,
-      noiseBuffer: null,
-      softDriveCurve: null,
-      hardDriveCurve: null,
-      activeBass: null,
-      isPlaying: false,
-      currentBeat: "bright_boombap",
-      currentStep: 0,
-      timerId: null,
-      vizFrameId: null,
-      nextNoteTime: 0,
-      stems: {
-        drums: true,
-        bass: true,
-        chords: true
-      },
+      ctx: null, masterIn: null, masterGain: null, musicBus: null, sidechainGain: null,
+      reverbSend: null, delaySend: null, analyser: null, vinylNode: null, vinylGain: null,
+      noiseBuf: null, warmCurve: null, hardCurve: null,
+      activeBass: null, activeChopNodes: [],
+      isPlaying: false, currentBeat: "bright_boombap", currentStep: 0,
+      timerId: null, vizFrameId: null, nextNoteTime: 0,
+      stems: { drums: true, bass: true, chords: true },
 
       presets: {
+        /* 01. JAZZY BOOM BAP — J Dilla / Code Kunst (90 BPM · Eb Major) */
         bright_boombap: {
-          name: "밝은 붐뱁",
-          isTrap: false,
-          defaultBpm: 92,
-          swingRatio: 0.24,
-          chordTone: "rhodes",
-          chordNames: ["Fmaj9", "Em7", "Dm9", "Cmaj9"],
+          name: "JAZZY BOOM BAP", isTrap: false, defaultBpm: 90, swingRatio: 0.30, vinylLevel: 0.045,
+          chordTone: "fm_rhodes", chordNames: ["Fm9", "Bb13", "Ebmaj9", "C7#9"],
           chords: {
-            0:  { notes: [53, 57, 60, 64, 67], dur: 1.7, vel: 0.85 },
-            10: { notes: [53, 57, 60, 64, 67], dur: 0.65, vel: 0.62 },
-            16: { notes: [52, 55, 59, 62, 67], dur: 1.7, vel: 0.85 },
-            26: { notes: [52, 55, 59, 62, 67], dur: 0.65, vel: 0.62 },
-            32: { notes: [50, 53, 57, 60, 64], dur: 1.7, vel: 0.85 },
-            42: { notes: [50, 53, 57, 60, 64], dur: 0.65, vel: 0.64 },
-            48: { notes: [48, 52, 55, 59, 62], dur: 1.25, vel: 0.85 },
-            58: { notes: [55, 59, 62, 65, 69], dur: 0.75, vel: 0.72 }
+            0:  { notes: [53, 56, 60, 63, 67], dur: 2.1, vel: 0.88, strum: 0.022 },
+            11: { notes: [53, 56, 60, 63, 67], dur: 0.52, vel: 0.56, strum: 0.015 },
+            16: { notes: [50, 56, 58, 62, 67], dur: 2.0, vel: 0.86, strum: 0.022 },
+            28: { notes: [50, 56, 58, 62, 67], dur: 0.48, vel: 0.54, strum: 0.014 },
+            32: { notes: [51, 55, 58, 62, 65], dur: 2.1, vel: 0.90, strum: 0.024 },
+            43: { notes: [51, 55, 58, 62, 65], dur: 0.55, vel: 0.58, strum: 0.015 },
+            48: { notes: [48, 52, 58, 63, 68], dur: 1.5, vel: 0.85, strum: 0.020 },
+            58: { notes: [48, 52, 58, 62, 67], dur: 0.72, vel: 0.68, strum: 0.016 }
           },
           melody: {
-            6:  { note: 72, dur: 0.45, vel: 0.42 },
-            14: { note: 74, dur: 0.35, vel: 0.38 },
-            22: { note: 71, dur: 0.45, vel: 0.42 },
-            30: { note: 69, dur: 0.35, vel: 0.38 },
-            38: { note: 67, dur: 0.45, vel: 0.40 },
-            46: { note: 72, dur: 0.35, vel: 0.42 },
-            54: { note: 71, dur: 0.45, vel: 0.44 },
-            60: { note: 67, dur: 0.45, vel: 0.40 }
+            6:  { note: 75, dur: 0.38, vel: 0.42 }, 9:  { note: 72, dur: 0.28, vel: 0.34 },
+            14: { note: 70, dur: 0.42, vel: 0.38 }, 22: { note: 74, dur: 0.45, vel: 0.42 },
+            30: { note: 70, dur: 0.32, vel: 0.36 }, 38: { note: 77, dur: 0.44, vel: 0.44 },
+            42: { note: 75, dur: 0.30, vel: 0.36 }, 54: { note: 75, dur: 0.42, vel: 0.40 },
+            60: { note: 72, dur: 0.38, vel: 0.36 }
           },
           bass: {
-            0:  { note: 41, dur: 0.65 }, 7:  { note: 41, dur: 0.35 }, 10: { note: 45, dur: 0.45 }, 14: { note: 43, dur: 0.25 },
-            16: { note: 40, dur: 0.65 }, 23: { note: 40, dur: 0.35 }, 26: { note: 43, dur: 0.45 }, 30: { note: 40, dur: 0.25 },
-            32: { note: 38, dur: 0.65 }, 39: { note: 38, dur: 0.35 }, 42: { note: 45, dur: 0.45 }, 46: { note: 41, dur: 0.25 },
-            48: { note: 36, dur: 0.65 }, 55: { note: 36, dur: 0.35 }, 58: { note: 43, dur: 0.45 }, 62: { note: 40, dur: 0.28 }
+            0:  { note: 41, dur: 0.78 }, 7:  { note: 41, dur: 0.32 }, 10: { note: 44, dur: 0.45 }, 14: { note: 43, dur: 0.26 },
+            16: { note: 34, dur: 0.78 }, 23: { note: 34, dur: 0.32 }, 26: { note: 41, dur: 0.44 }, 30: { note: 39, dur: 0.25 },
+            32: { note: 39, dur: 0.82 }, 39: { note: 39, dur: 0.32 }, 42: { note: 46, dur: 0.45 }, 46: { note: 43, dur: 0.26 },
+            48: { note: 36, dur: 0.72 }, 55: { note: 36, dur: 0.30 }, 58: { note: 43, dur: 0.42 }, 62: { note: 40, dur: 0.28 }
           },
-          kick: [
-            1.0, 0, 0, 0,   0, 0, 0, 0.78,  0, 0, 0.95, 0,  0, 0, 0, 0.45,
-            1.0, 0, 0, 0.5, 0, 0, 0, 0.82,  0, 0.62, 0.95, 0, 0, 0, 0.58, 0
-          ],
-          snare: [
-            0, 0, 0, 0,  1.0, 0, 0, 0,  0, 0, 0, 0,  1.0, 0, 0, 0,
-            0, 0, 0, 0,  1.0, 0, 0, 0,  0, 0, 0, 0,  1.0, 0, 0, 0.42
-          ],
-          hat: [
-            0.85, 0, 0.52, 0,  0.9, 0, 0.48, 0,    0.85, 0, 0.52, 0,  0.9, 0, 0, 0.48,
-            0.85, 0, 0.52, 0,  0.9, 0, 0.48, 0.42, 0.85, 0, 0.52, 0,  0.9, 0, 0.58, 0.5
-          ],
-          openHat: [
-            0, 0, 0, 0,  0, 0, 0, 0,  0, 0, 0, 0,  0, 0, 0.72, 0,
-            0, 0, 0, 0,  0, 0, 0, 0,  0, 0, 0, 0,  0, 0, 0, 0
-          ]
+          kick:    [1.0,0,0,0, 0,0,0,0.72, 0,0,0.94,0, 0,0,0,0.36, 1.0,0,0,0.44, 0,0,0,0.80, 0,0.52,0.95,0, 0,0,0.48,0],
+          snare:   [0,0,0,0, 1.0,0,0,0.22, 0,0.18,0,0, 0.96,0,0,0.24, 0,0,0,0, 1.0,0,0,0.20, 0,0,0,0, 0.98,0,0.26,0.42],
+          hat:     [0.82,0,0.44,0.18, 0.88,0,0.42,0.20, 0.80,0,0.46,0.16, 0.86,0,0,0.38, 0.82,0,0.44,0.20, 0.88,0,0.42,0.34, 0.80,0,0.46,0.20, 0.86,0,0.52,0.40],
+          openHat: [0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0.62,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0]
         },
 
+        /* 02. DARK BOOM BAP — Alchemist / Griselda / E SENS (84 BPM · F# Minor) */
         dark_boombap: {
-          name: "어두운 붐뱁",
-          isTrap: false,
-          defaultBpm: 86,
-          swingRatio: 0.28,
-          chordTone: "dark_keys",
-          chordNames: ["Cm9", "Fm7", "Abmaj7", "G7b9"],
+          name: "DARK BOOM BAP", isTrap: false, defaultBpm: 84, swingRatio: 0.25, vinylLevel: 0.068,
+          chordTone: "mpc_chop", chordNames: ["F#m9", "Dmaj7", "Bm9", "C#7#9"],
           chords: {
-            0:  { notes: [48, 51, 55, 58, 62], dur: 2.1, vel: 0.9 },
-            16: { notes: [41, 48, 51, 53, 56], dur: 2.1, vel: 0.88 },
-            32: { notes: [44, 48, 51, 55, 58], dur: 2.1, vel: 0.88 },
-            48: { notes: [43, 47, 50, 53, 56], dur: 1.75, vel: 0.92 }
+            0:  { notes: [42, 49, 52, 56, 57], dur: 0.92, vel: 0.92, choke: true },
+            6:  { notes: [42, 49, 52, 56, 57], dur: 0.65, vel: 0.78, choke: true },
+            10: { notes: [42, 49, 52, 57, 61], dur: 0.88, vel: 0.86, choke: true },
+            16: { notes: [50, 54, 57, 61, 64], dur: 0.92, vel: 0.90, choke: true },
+            22: { notes: [50, 54, 57, 61], dur: 0.65, vel: 0.76, choke: true },
+            26: { notes: [49, 54, 57, 61], dur: 0.85, vel: 0.84, choke: true },
+            32: { notes: [47, 50, 54, 57, 61], dur: 0.92, vel: 0.90, choke: true },
+            38: { notes: [47, 50, 54, 57], dur: 0.65, vel: 0.76, choke: true },
+            42: { notes: [47, 50, 54, 61], dur: 0.85, vel: 0.84, choke: true },
+            48: { notes: [49, 53, 56, 59, 64], dur: 1.05, vel: 0.94, choke: true },
+            56: { notes: [49, 53, 59, 62, 64], dur: 0.80, vel: 0.88, choke: true }
           },
           melody: {
-            4:  { note: 67, dur: 0.65, vel: 0.55 },
-            10: { note: 68, dur: 0.55, vel: 0.52 },
-            14: { note: 67, dur: 0.45, vel: 0.45 },
-            20: { note: 63, dur: 0.70, vel: 0.54 },
-            28: { note: 62, dur: 0.60, vel: 0.48 },
-            36: { note: 67, dur: 0.65, vel: 0.55 },
-            44: { note: 63, dur: 0.55, vel: 0.50 },
-            52: { note: 62, dur: 0.75, vel: 0.58 },
-            60: { note: 59, dur: 0.60, vel: 0.52 }
+            4:  { note: 69, dur: 0.55, vel: 0.50 }, 12: { note: 68, dur: 0.45, vel: 0.44 },
+            20: { note: 66, dur: 0.58, vel: 0.48 }, 28: { note: 64, dur: 0.42, vel: 0.44 },
+            36: { note: 69, dur: 0.52, vel: 0.50 }, 44: { note: 66, dur: 0.46, vel: 0.46 },
+            52: { note: 65, dur: 0.62, vel: 0.54 }, 60: { note: 61, dur: 0.48, vel: 0.46 }
           },
           bass: {
-            0:  { note: 36, dur: 0.85 }, 8:  { note: 36, dur: 0.45 }, 11: { note: 43, dur: 0.45 },
-            16: { note: 41, dur: 0.85 }, 24: { note: 39, dur: 0.45 }, 27: { note: 36, dur: 0.45 },
-            32: { note: 44, dur: 0.85 }, 40: { note: 43, dur: 0.45 }, 43: { note: 41, dur: 0.45 },
-            48: { note: 43, dur: 0.85 }, 56: { note: 38, dur: 0.45 }, 60: { note: 43, dur: 0.40 }
+            0:  { note: 30, dur: 0.88 }, 7:  { note: 30, dur: 0.35 }, 10: { note: 37, dur: 0.52 },
+            16: { note: 38, dur: 0.88 }, 23: { note: 37, dur: 0.35 }, 26: { note: 35, dur: 0.52 },
+            32: { note: 35, dur: 0.88 }, 39: { note: 33, dur: 0.35 }, 42: { note: 32, dur: 0.52 },
+            48: { note: 37, dur: 0.90 }, 56: { note: 32, dur: 0.44 }, 60: { note: 37, dur: 0.38 }
           },
-          kick: [
-            1.0, 0, 0, 0,    0, 0, 0, 0.85,  0, 0, 1.0, 0,   0, 0, 0, 0,
-            1.0, 0, 0, 0.58, 0, 0, 0, 0.88,  0, 0, 0.95, 0.62, 0, 0, 0, 0.45
-          ],
-          snare: [
-            0, 0, 0, 0,  1.0, 0, 0, 0,  0, 0, 0, 0,  1.0, 0, 0, 0,
-            0, 0, 0, 0,  1.0, 0, 0, 0,  0, 0, 0, 0,  1.0, 0, 0.45, 0
-          ],
-          hat: [
-            0.8, 0, 0.42, 0,  0.85, 0, 0.45, 0,  0.8, 0, 0.42, 0,  0.85, 0, 0.48, 0,
-            0.8, 0, 0.42, 0,  0.85, 0, 0.45, 0,  0.8, 0, 0.42, 0,  0.85, 0, 0, 0.5
-          ],
-          openHat: [
-            0, 0, 0, 0,  0, 0, 0, 0,  0, 0, 0, 0,  0, 0, 0, 0,
-            0, 0, 0, 0,  0, 0, 0, 0,  0, 0, 0, 0,  0, 0, 0.7, 0
-          ]
+          kick:    [1.0,0,0,0, 0,0,0,0.84, 0,0,0.98,0, 0,0,0,0, 1.0,0,0,0.52, 0,0,0,0.88, 0,0,0.95,0.56, 0,0,0,0.40],
+          snare:   [0,0,0,0, 1.0,0,0,0, 0,0,0,0.22, 1.0,0,0,0, 0,0,0,0, 1.0,0,0,0.18, 0,0,0,0, 1.0,0,0.34,0],
+          hat:     [0.78,0,0.38,0, 0.84,0,0.40,0, 0.76,0,0.38,0, 0.84,0,0.42,0, 0.78,0,0.38,0, 0.84,0,0.40,0, 0.76,0,0.38,0, 0.84,0,0,0.46],
+          openHat: [0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0.62,0]
         },
 
+        /* 03. MELODIC TRAP — Pierre Bourne / Giriboy (136 BPM · F Minor) */
         bright_trap: {
-          name: "밝은 트랩",
-          isTrap: true,
-          defaultBpm: 138,
-          swingRatio: 0,
-          chordTone: "bright_plugg",
-          chordNames: ["Bbmaj7", "Am7", "Gm9", "C9"],
+          name: "MELODIC TRAP", isTrap: true, defaultBpm: 136, swingRatio: 0, vinylLevel: 0,
+          chordTone: "plugg_pad", chordNames: ["Fm9", "Dbmaj7", "Abmaj7", "Eb6"],
           chords: {
-            0:  { notes: [58, 62, 65, 69], dur: 1.55, vel: 0.72 },
-            16: { notes: [57, 60, 64, 67], dur: 1.55, vel: 0.72 },
-            32: { notes: [55, 58, 62, 65, 69], dur: 1.55, vel: 0.72 },
-            48: { notes: [60, 64, 67, 70, 74], dur: 1.55, vel: 0.72 }
+            0:  { notes: [53, 56, 60, 63, 67], dur: 1.65, vel: 0.76 },
+            16: { notes: [49, 53, 56, 60, 65], dur: 1.65, vel: 0.76 },
+            32: { notes: [56, 60, 63, 67, 72], dur: 1.65, vel: 0.74 },
+            48: { notes: [51, 55, 58, 60, 67], dur: 1.65, vel: 0.74 }
           },
           melody: {
-            0:  { note: 74, dur: 0.25, vel: 0.55 }, 3:  { note: 77, dur: 0.25, vel: 0.50 }, 6:  { note: 81, dur: 0.35, vel: 0.58 }, 12: { note: 79, dur: 0.30, vel: 0.50 },
-            16: { note: 72, dur: 0.25, vel: 0.55 }, 19: { note: 76, dur: 0.25, vel: 0.50 }, 22: { note: 79, dur: 0.35, vel: 0.58 }, 28: { note: 76, dur: 0.30, vel: 0.48 },
-            32: { note: 74, dur: 0.25, vel: 0.55 }, 35: { note: 77, dur: 0.25, vel: 0.50 }, 38: { note: 81, dur: 0.35, vel: 0.58 }, 44: { note: 77, dur: 0.30, vel: 0.50 },
-            48: { note: 76, dur: 0.25, vel: 0.55 }, 51: { note: 79, dur: 0.25, vel: 0.52 }, 54: { note: 82, dur: 0.35, vel: 0.60 }, 60: { note: 79, dur: 0.30, vel: 0.52 }
+            0:  { note: 72, dur: 0.24, vel: 0.56 }, 3:  { note: 75, dur: 0.22, vel: 0.50 }, 6:  { note: 79, dur: 0.34, vel: 0.58 }, 11: { note: 77, dur: 0.28, vel: 0.48 },
+            16: { note: 72, dur: 0.24, vel: 0.56 }, 19: { note: 77, dur: 0.22, vel: 0.52 }, 22: { note: 80, dur: 0.34, vel: 0.58 }, 28: { note: 75, dur: 0.28, vel: 0.48 },
+            32: { note: 79, dur: 0.24, vel: 0.56 }, 35: { note: 75, dur: 0.22, vel: 0.50 }, 38: { note: 72, dur: 0.34, vel: 0.56 }, 44: { note: 77, dur: 0.28, vel: 0.48 },
+            48: { note: 75, dur: 0.24, vel: 0.56 }, 51: { note: 79, dur: 0.22, vel: 0.54 }, 54: { note: 82, dur: 0.36, vel: 0.62 }, 60: { note: 79, dur: 0.30, vel: 0.50 }
           },
           bass808: {
-            0:  { note: 34, dur: 0.55 }, 6:  { note: 34, dur: 0.45 }, 11: { note: 41, dur: 0.40 },
-            16: { note: 33, dur: 0.55 }, 22: { note: 33, dur: 0.45 }, 27: { note: 40, dur: 0.40 },
-            32: { note: 31, dur: 0.55 }, 38: { note: 31, dur: 0.45 }, 43: { note: 38, dur: 0.40 },
-            48: { note: 36, dur: 0.55 }, 54: { note: 36, dur: 0.45 }, 58: { note: 43, dur: 0.35 }, 62: { note: 40, dur: 0.30 }
+            0:  { note: 29, dur: 0.58 }, 6:  { note: 29, dur: 0.44 }, 11: { note: 41, dur: 0.36, glideFrom: 29 },
+            16: { note: 37, dur: 0.58 }, 22: { note: 37, dur: 0.44 }, 27: { note: 36, dur: 0.38 },
+            32: { note: 32, dur: 0.58 }, 38: { note: 32, dur: 0.44 }, 43: { note: 44, dur: 0.36, glideFrom: 32 },
+            48: { note: 39, dur: 0.54 }, 54: { note: 39, dur: 0.42 }, 58: { note: 34, dur: 0.36 }, 62: { note: 36, dur: 0.32 }
           },
-          kick: [
-            1.0, 0, 0, 0,  0, 0, 0.9, 0,   0, 0, 0, 0.85,  0, 0, 0, 0,
-            1.0, 0, 0, 0,  0, 0, 0.92, 0,  0, 0, 0.85, 0,  0, 0, 0.78, 0
-          ],
-          snare: [
-            0, 0, 0, 0,  0, 0, 0, 0,  1.0, 0, 0, 0,  0, 0, 0, 0,
-            0, 0, 0, 0,  0, 0, 0, 0,  1.0, 0, 0, 0,  0, 0, 0.42, 0
-          ],
-          hat: [
-            0.82, 0.42, 0.68, 0.42,  0.82, 0.42, 2, 0.52,  0.82, 0.42, 0.68, 0.42,  0.82, 0.42, 0.68, 0.48,
-            0.82, 0.42, 0.68, 0.42,  0.82, 2, 0.7, 0.45,   0.82, 0.42, 0.68, 0.42,  0.82, 2, 2, 0.6
-          ],
-          openHat: [
-            0, 0, 0, 0,  0, 0, 0.6, 0,  0, 0, 0, 0,  0, 0, 0.6, 0,
-            0, 0, 0, 0,  0, 0, 0.6, 0,  0, 0, 0, 0,  0, 0, 0, 0
-          ]
+          kick:    [1.0,0,0,0, 0,0,0.92,0, 0,0,0,0.86, 0,0,0,0, 1.0,0,0,0, 0,0,0.94,0, 0,0,0.88,0, 0,0,0.78,0],
+          snare:   [0,0,0,0, 0,0,0,0, 1.0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 1.0,0,0,0, 0,0,0.38,0],
+          hat:     [0.80,0.38,0.68,0.36, 0.80,0.38,2,0.46, 0.80,0.38,0.68,0.36, 0.80,0.38,0.68,0.44, 0.80,0.38,0.68,0.36, 0.80,2,0.72,0.40, 0.80,0.38,0.68,0.36, 0.80,2,3,0.56],
+          openHat: [0,0,0,0, 0,0,0.56,0, 0,0,0,0, 0,0,0.56,0, 0,0,0,0, 0,0,0.56,0, 0,0,0,0, 0,0,0,0]
         },
 
+        /* 04. DARK ATL TRAP — Metro Boomin / Changmo (144 BPM · C# Phrygian) */
         dark_trap: {
-          name: "다크 트랩",
-          isTrap: true,
-          defaultBpm: 142,
-          swingRatio: 0,
-          chordTone: "dark_bell",
-          chordNames: ["Fm", "Fm(b9)", "Dbmaj7", "C7b9"],
+          name: "DARK ATL TRAP", isTrap: true, defaultBpm: 144, swingRatio: 0, vinylLevel: 0,
+          chordTone: "dark_atl", chordNames: ["C#m", "Dmaj7", "C#m(b9)", "G#7b9"],
           chords: {
-            0:  { notes: [53, 56, 60], dur: 1.55, vel: 0.74 },
-            16: { notes: [53, 56, 61], dur: 1.55, vel: 0.74 },
-            32: { notes: [49, 53, 56, 60], dur: 1.55, vel: 0.74 },
-            48: { notes: [48, 52, 55, 61], dur: 1.55, vel: 0.76 }
+            0:  { notes: [49, 52, 56, 61], dur: 1.65, vel: 0.78 },
+            16: { notes: [50, 54, 57, 61], dur: 1.65, vel: 0.78 },
+            32: { notes: [49, 52, 56, 62], dur: 1.65, vel: 0.78 },
+            48: { notes: [44, 48, 51, 57], dur: 1.65, vel: 0.82 }
           },
           melody: {
-            0:  { note: 65, dur: 0.35, vel: 0.64 }, 4:  { note: 68, dur: 0.35, vel: 0.58 }, 8:  { note: 72, dur: 0.35, vel: 0.62 }, 12: { note: 73, dur: 0.35, vel: 0.68 },
-            16: { note: 72, dur: 0.35, vel: 0.62 }, 20: { note: 68, dur: 0.35, vel: 0.58 }, 24: { note: 66, dur: 0.40, vel: 0.66 }, 28: { note: 65, dur: 0.35, vel: 0.60 },
-            32: { note: 65, dur: 0.35, vel: 0.64 }, 36: { note: 68, dur: 0.35, vel: 0.58 }, 40: { note: 73, dur: 0.35, vel: 0.66 }, 44: { note: 72, dur: 0.35, vel: 0.62 },
-            48: { note: 72, dur: 0.35, vel: 0.65 }, 52: { note: 67, dur: 0.35, vel: 0.60 }, 56: { note: 66, dur: 0.38, vel: 0.68 }, 60: { note: 64, dur: 0.40, vel: 0.64 }
+            0:  { note: 73, dur: 0.34, vel: 0.62 }, 4:  { note: 76, dur: 0.34, vel: 0.56 }, 8:  { note: 74, dur: 0.36, vel: 0.66 }, 12: { note: 73, dur: 0.34, vel: 0.58 },
+            16: { note: 74, dur: 0.34, vel: 0.64 }, 20: { note: 76, dur: 0.34, vel: 0.58 }, 24: { note: 73, dur: 0.36, vel: 0.62 }, 28: { note: 68, dur: 0.38, vel: 0.60 },
+            32: { note: 73, dur: 0.34, vel: 0.62 }, 36: { note: 80, dur: 0.34, vel: 0.64 }, 40: { note: 74, dur: 0.36, vel: 0.66 }, 44: { note: 73, dur: 0.34, vel: 0.58 },
+            48: { note: 72, dur: 0.34, vel: 0.66 }, 52: { note: 74, dur: 0.34, vel: 0.62 }, 56: { note: 69, dur: 0.38, vel: 0.66 }, 60: { note: 68, dur: 0.42, vel: 0.62 }
           },
           bass808: {
-            0:  { note: 29, dur: 0.62 }, 6:  { note: 29, dur: 0.50 }, 11: { note: 32, dur: 0.45 },
-            16: { note: 29, dur: 0.58 }, 19: { note: 29, dur: 0.38 }, 22: { note: 30, dur: 0.52 }, 28: { note: 29, dur: 0.40 },
-            32: { note: 37, dur: 0.62 }, 38: { note: 37, dur: 0.50 }, 43: { note: 36, dur: 0.45 },
-            48: { note: 36, dur: 0.58 }, 54: { note: 32, dur: 0.48 }, 58: { note: 31, dur: 0.42 }, 62: { note: 30, dur: 0.35 }
+            0:  { note: 25, dur: 0.64 }, 6:  { note: 25, dur: 0.48 }, 11: { note: 37, dur: 0.42, glideFrom: 25 },
+            16: { note: 26, dur: 0.60 }, 22: { note: 26, dur: 0.48 }, 28: { note: 25, dur: 0.42 },
+            32: { note: 25, dur: 0.64 }, 38: { note: 25, dur: 0.48 }, 43: { note: 38, dur: 0.40, glideFrom: 26 },
+            48: { note: 32, dur: 0.58 }, 54: { note: 32, dur: 0.46 }, 58: { note: 26, dur: 0.42, glideFrom: 32 }, 62: { note: 25, dur: 0.34 }
           },
-          kick: [
-            1.0, 0, 0, 0,    0, 0, 0.94, 0,  0, 0, 0, 0.9,  0, 0, 0, 0,
-            1.0, 0, 0, 0.78, 0, 0, 0.95, 0,  0, 0, 0.92, 0, 0, 0, 0.85, 0
-          ],
-          snare: [
-            0, 0, 0, 0,  0, 0, 0, 0,  1.0, 0, 0, 0,  0, 0, 0, 0,
-            0, 0, 0, 0,  0, 0, 0, 0,  1.0, 0, 0, 0,  0, 0, 0.48, 0
-          ],
-          hat: [
-            0.88, 0.46, 0.74, 0.46,  0.88, 0.46, 2, 0.58,  0.88, 0.46, 0.74, 0.46,  0.88, 0.46, 0.74, 0.52,
-            0.88, 0.46, 0.74, 0.46,  3, 0.52, 0.78, 0.46,  0.88, 0.46, 2, 0.58,     0.88, 2, 3, 0.68
-          ],
-          openHat: [
-            0, 0, 0, 0,  0, 0, 0.68, 0,  0, 0, 0, 0,  0, 0, 0.68, 0,
-            0, 0, 0, 0,  0, 0, 0.68, 0,  0, 0, 0, 0,  0, 0, 0, 0
-          ]
+          kick:    [1.0,0,0,0, 0,0,0.94,0, 0,0,0,0.92, 0,0,0,0, 1.0,0,0,0.74, 0,0,0.95,0, 0,0,0.92,0, 0,0,0.84,0],
+          snare:   [0,0,0,0, 0,0,0,0, 1.0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 1.0,0,0,0, 0,0,0.46,0],
+          hat:     [0.86,0.42,0.72,0.42, 0.86,0.42,2,0.54, 0.86,0.42,0.72,0.42, 0.86,0.42,0.72,0.50, 0.86,0.42,0.72,0.42, 3,0.48,0.76,0.42, 0.86,0.42,2,0.56, 0.86,2,3,0.68],
+          openHat: [0,0,0,0, 0,0,0.64,0, 0,0,0,0, 0,0,0.64,0, 0,0,0,0, 0,0,0.64,0, 0,0,0,0, 0,0,0,0]
         }
       },
 
@@ -2074,28 +1345,25 @@
         this.drawIdleVisualizer();
       },
 
-      makeDistortionCurve(amount = 18) {
-        const samples = 2048;
-        const curve = new Float32Array(samples);
-        const deg = Math.PI / 180;
-        for (let i = 0; i < samples; ++i) {
-          const x = (i * 2) / samples - 1;
-          curve[i] = ((3 + amount) * x * 20 * deg) / (Math.PI + amount * Math.abs(x));
+      makeSoftClip(drive = 1.8) {
+        const n = 2048, curve = new Float32Array(n);
+        for (let i = 0; i < n; i++) {
+          const x = (i * 2) / n - 1;
+          curve[i] = Math.tanh(x * drive) / Math.tanh(drive);
         }
         return curve;
       },
 
-      createRoomImpulse(ctx, seconds = 1.05, decay = 2.6) {
-        const len = Math.floor(ctx.sampleRate * seconds);
-        const impulse = ctx.createBuffer(2, len, ctx.sampleRate);
+      createImpulse(ctx, sec = 1.35, decay = 2.8) {
+        const len = Math.floor(ctx.sampleRate * sec);
+        const buf = ctx.createBuffer(2, len, ctx.sampleRate);
         for (let ch = 0; ch < 2; ch++) {
-          const data = impulse.getChannelData(ch);
+          const d = buf.getChannelData(ch);
           for (let i = 0; i < len; i++) {
-            const env = Math.pow(1 - i / len, decay);
-            data[i] = (Math.random() * 2 - 1) * env;
+            d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay);
           }
         }
-        return impulse;
+        return buf;
       },
 
       ensureAudio() {
@@ -2103,24 +1371,25 @@
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
           this.ctx = new AudioCtx();
 
-          const len = this.ctx.sampleRate;
-          this.noiseBuffer = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
-          const data = this.noiseBuffer.getChannelData(0);
-          for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+          const sr = this.ctx.sampleRate;
+          this.noiseBuf = this.ctx.createBuffer(1, sr * 2, sr);
+          const nd = this.noiseBuf.getChannelData(0);
+          for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
 
-          this.softDriveCurve = this.makeDistortionCurve(14);
-          this.hardDriveCurve = this.makeDistortionCurve(38);
+          this.warmCurve = this.makeSoftClip(1.7);
+          this.hardCurve = this.makeSoftClip(4.2);
 
-          const saturator = this.ctx.createWaveShaper();
-          saturator.curve = this.softDriveCurve;
-          saturator.oversample = "2x";
+          // Master Bus: Soft Tape Clipper -> Glue Compressor -> Master Gain -> Analyser
+          const tapeSat = this.ctx.createWaveShaper();
+          tapeSat.curve = this.warmCurve;
+          tapeSat.oversample = "2x";
 
-          const comp = this.ctx.createDynamicsCompressor();
-          comp.threshold.setValueAtTime(-13, this.ctx.currentTime);
-          comp.knee.setValueAtTime(10, this.ctx.currentTime);
-          comp.ratio.setValueAtTime(4.2, this.ctx.currentTime);
-          comp.attack.setValueAtTime(0.004, this.ctx.currentTime);
-          comp.release.setValueAtTime(0.14, this.ctx.currentTime);
+          const glueComp = this.ctx.createDynamicsCompressor();
+          glueComp.threshold.setValueAtTime(-14, this.ctx.currentTime);
+          glueComp.knee.setValueAtTime(12, this.ctx.currentTime);
+          glueComp.ratio.setValueAtTime(4.5, this.ctx.currentTime);
+          glueComp.attack.setValueAtTime(0.006, this.ctx.currentTime);
+          glueComp.release.setValueAtTime(0.14, this.ctx.currentTime);
 
           this.masterGain = this.ctx.createGain();
           const vol = (Number($("abmVolume")?.value ?? 85) / 100) * 0.92;
@@ -2130,28 +1399,62 @@
           this.analyser.fftSize = 64;
           this.analyser.smoothingTimeConstant = 0.78;
 
-          saturator.connect(comp);
-          comp.connect(this.masterGain);
+          tapeSat.connect(glueComp);
+          glueComp.connect(this.masterGain);
           this.masterGain.connect(this.analyser);
           this.analyser.connect(this.ctx.destination);
-          this.masterInput = saturator;
+          this.masterIn = tapeSat;
 
-          const convolver = this.ctx.createConvolver();
-          convolver.buffer = this.createRoomImpulse(this.ctx, 1.1, 2.7);
-          const revFilter = this.ctx.createBiquadFilter();
-          revFilter.type = "lowpass";
-          revFilter.frequency.setValueAtTime(3400, this.ctx.currentTime);
+          // Sidechain Bus for Chords/Melodies (ducks cleanly on Kick hits)
+          this.sidechainGain = this.ctx.createGain();
+          this.sidechainGain.gain.setValueAtTime(1.0, this.ctx.currentTime);
+          this.sidechainGain.connect(this.masterIn);
+          this.musicBus = this.sidechainGain;
+
+          // Dark Plate Reverb Send
+          const conv = this.ctx.createConvolver();
+          conv.buffer = this.createImpulse(this.ctx, 1.45, 2.9);
+          const revHP = this.ctx.createBiquadFilter();
+          revHP.type = "highpass"; revHP.frequency.setValueAtTime(240, this.ctx.currentTime);
+          const revLP = this.ctx.createBiquadFilter();
+          revLP.type = "lowpass"; revLP.frequency.setValueAtTime(3200, this.ctx.currentTime);
           const revGain = this.ctx.createGain();
           revGain.gain.setValueAtTime(0.32, this.ctx.currentTime);
+          conv.connect(revHP); revHP.connect(revLP); revLP.connect(revGain); revGain.connect(this.masterIn);
+          this.reverbSend = conv;
 
-          this.reverbInput = convolver;
-          convolver.connect(revFilter);
-          revFilter.connect(revGain);
-          revGain.connect(this.masterInput);
+          // Dotted-8th Filtered Echo Delay Send (for Trap Plucks / Bells)
+          const del = this.ctx.createDelay(1.0);
+          del.delayTime.setValueAtTime(0.33, this.ctx.currentTime);
+          const delFB = this.ctx.createGain();
+          delFB.gain.setValueAtTime(0.34, this.ctx.currentTime);
+          const delLP = this.ctx.createBiquadFilter();
+          delLP.type = "lowpass"; delLP.frequency.setValueAtTime(2200, this.ctx.currentTime);
+          const delOut = this.ctx.createGain();
+          delOut.gain.setValueAtTime(0.28, this.ctx.currentTime);
+          del.connect(delLP); delLP.connect(delFB); delFB.connect(del);
+          delLP.connect(delOut); delOut.connect(this.masterIn);
+          this.delaySend = del;
+
+          // Vinyl Crackle Generator Buffer (Boom Bap Texture)
+          const vBuf = this.ctx.createBuffer(1, sr * 3, sr);
+          const vd = vBuf.getChannelData(0);
+          for (let i = 0; i < vd.length; i++) {
+            const hiss = (Math.random() * 2 - 1) * 0.08;
+            const pop = Math.random() > 0.9994 ? (Math.random() * 2 - 1) * 0.95 : 0;
+            vd[i] = hiss + pop;
+          }
+          this.vinylNode = this.ctx.createBufferSource();
+          this.vinylNode.buffer = vBuf;
+          this.vinylNode.loop = true;
+          const vBP = this.ctx.createBiquadFilter();
+          vBP.type = "bandpass"; vBP.frequency.setValueAtTime(2600, this.ctx.currentTime); vBP.Q.setValueAtTime(0.7, this.ctx.currentTime);
+          this.vinylGain = this.ctx.createGain();
+          this.vinylGain.gain.setValueAtTime(0, this.ctx.currentTime);
+          this.vinylNode.connect(vBP); vBP.connect(this.vinylGain); this.vinylGain.connect(this.masterIn);
+          this.vinylNode.start();
         }
-        if (this.ctx.state === "suspended") {
-          this.ctx.resume();
-        }
+        if (this.ctx.state === "suspended") this.ctx.resume();
       },
 
       setVolume(percent) {
@@ -2161,127 +1464,182 @@
         }
       },
 
-      triggerChord(time, notes, dur, vel, tone) {
-        if (!this.stems.chords || !notes?.length) return;
-        const chordBus = this.ctx.createGain();
-        const filter = this.ctx.createBiquadFilter();
-        filter.type = "lowpass";
+      updateVinylBed() {
+        if (!this.vinylGain || !this.ctx) return;
+        const p = this.presets[this.currentBeat];
+        const target = (this.isPlaying && this.stems.chords && p) ? (p.vinylLevel || 0) : 0;
+        this.vinylGain.gain.setTargetAtTime(target, this.ctx.currentTime, 0.08);
+      },
 
-        if (tone === "rhodes") {
-          filter.frequency.setValueAtTime(2400, time);
-          filter.frequency.exponentialRampToValueAtTime(950, time + dur);
-          chordBus.gain.setValueAtTime(0.001, time);
-          chordBus.gain.linearRampToValueAtTime(0.24 * vel, time + 0.015);
-          chordBus.gain.exponentialRampToValueAtTime(0.0008, time + dur);
-        } else if (tone === "dark_keys") {
-          filter.frequency.setValueAtTime(1180, time);
-          filter.frequency.exponentialRampToValueAtTime(520, time + dur);
-          chordBus.gain.setValueAtTime(0.001, time);
-          chordBus.gain.linearRampToValueAtTime(0.26 * vel, time + 0.025);
-          chordBus.gain.exponentialRampToValueAtTime(0.0008, time + dur);
-        } else if (tone === "bright_plugg") {
-          filter.frequency.setValueAtTime(3200, time);
-          filter.frequency.exponentialRampToValueAtTime(1400, time + dur);
-          chordBus.gain.setValueAtTime(0.001, time);
-          chordBus.gain.linearRampToValueAtTime(0.20 * vel, time + 0.04);
-          chordBus.gain.exponentialRampToValueAtTime(0.0008, time + dur);
+      duckMusicBus(time, depth = 0.52, release = 0.14) {
+        if (!this.sidechainGain) return;
+        const g = this.sidechainGain.gain;
+        g.cancelScheduledValues(time);
+        g.setValueAtTime(1.0, time);
+        g.linearRampToValueAtTime(depth, time + 0.008);
+        g.exponentialRampToValueAtTime(1.0, time + release);
+      },
+
+      chokePreviousChops(time) {
+        this.activeChopNodes.forEach(item => {
+          try {
+            item.gain.gain.cancelScheduledValues(time);
+            item.gain.gain.setValueAtTime(Math.max(0.001, item.gain.gain.value || 0.05), time);
+            item.gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.018);
+          } catch (_) {}
+        });
+        this.activeChopNodes = [];
+      },
+
+      triggerChord(time, ev, dur, tone) {
+        if (!this.stems.chords || !ev?.notes?.length) return;
+        if (ev.choke) this.chokePreviousChops(time);
+
+        const bus = this.ctx.createGain();
+        const lp = this.ctx.createBiquadFilter();
+        lp.type = "lowpass";
+        const hp = this.ctx.createBiquadFilter();
+        hp.type = "highpass";
+        hp.frequency.setValueAtTime(165, time); // Keep low end clean for Bass/808
+
+        if (tone === "fm_rhodes") {
+          lp.frequency.setValueAtTime(2200, time);
+          lp.frequency.exponentialRampToValueAtTime(780, time + dur);
+          bus.gain.setValueAtTime(0.0008, time);
+          bus.gain.linearRampToValueAtTime(0.28 * ev.vel, time + 0.014);
+          bus.gain.exponentialRampToValueAtTime(0.0008, time + dur);
+        } else if (tone === "mpc_chop") {
+          lp.frequency.setValueAtTime(1280, time);
+          lp.frequency.exponentialRampToValueAtTime(480, time + dur);
+          lp.Q.setValueAtTime(1.6, time);
+          bus.gain.setValueAtTime(0.001, time);
+          bus.gain.linearRampToValueAtTime(0.32 * ev.vel, time + 0.006);
+          bus.gain.setValueAtTime(0.27 * ev.vel, time + dur * 0.82);
+          bus.gain.exponentialRampToValueAtTime(0.0008, time + dur);
+        } else if (tone === "plugg_pad") {
+          lp.frequency.setValueAtTime(2600, time);
+          lp.frequency.exponentialRampToValueAtTime(1100, time + dur);
+          bus.gain.setValueAtTime(0.0008, time);
+          bus.gain.linearRampToValueAtTime(0.22 * ev.vel, time + 0.08);
+          bus.gain.exponentialRampToValueAtTime(0.0008, time + dur);
         } else {
-          filter.frequency.setValueAtTime(1450, time);
-          filter.frequency.exponentialRampToValueAtTime(600, time + dur);
-          chordBus.gain.setValueAtTime(0.001, time);
-          chordBus.gain.linearRampToValueAtTime(0.21 * vel, time + 0.05);
-          chordBus.gain.exponentialRampToValueAtTime(0.0008, time + dur);
+          lp.frequency.setValueAtTime(1050, time);
+          lp.frequency.linearRampToValueAtTime(1650, time + dur * 0.5);
+          lp.frequency.exponentialRampToValueAtTime(520, time + dur);
+          bus.gain.setValueAtTime(0.0008, time);
+          bus.gain.linearRampToValueAtTime(0.24 * ev.vel, time + 0.10);
+          bus.gain.exponentialRampToValueAtTime(0.0008, time + dur);
         }
 
-        filter.connect(chordBus);
-        chordBus.connect(this.masterInput);
-        chordBus.connect(this.reverbInput);
+        hp.connect(lp); lp.connect(bus);
+        bus.connect(this.musicBus);
+        bus.connect(this.reverbSend);
+        if (ev.choke) this.activeChopNodes.push({ gain: bus });
 
-        notes.forEach((midi, idx) => {
+        // Subtle Tape Pitch Wobble LFO for Boom Bap
+        let lfo = null, lfoGain = null;
+        if (tone === "fm_rhodes" || tone === "mpc_chop") {
+          lfo = this.ctx.createOscillator();
+          lfoGain = this.ctx.createGain();
+          lfo.frequency.setValueAtTime(tone === "fm_rhodes" ? 3.2 : 2.1, time);
+          lfoGain.gain.setValueAtTime(tone === "fm_rhodes" ? 6.5 : 10, time);
+          lfo.connect(lfoGain);
+          lfo.start(time);
+          lfo.stop(time + dur + 0.05);
+        }
+
+        const strum = ev.strum || 0;
+        ev.notes.forEach((midi, idx) => {
+          const t0 = time + idx * strum;
           const freq = midiToFreq(midi);
+          const vGain = this.ctx.createGain();
+          vGain.gain.setValueAtTime(1 / Math.sqrt(ev.notes.length), t0);
+
           const osc = this.ctx.createOscillator();
-          if (tone === "rhodes") osc.type = idx % 2 === 0 ? "triangle" : "sine";
-          else if (tone === "dark_keys") osc.type = idx === 0 ? "triangle" : "sawtooth";
-          else if (tone === "bright_plugg") osc.type = "triangle";
-          else osc.type = "sawtooth";
-
-          osc.detune.setValueAtTime((idx - 2) * 4.5, time);
-          osc.frequency.setValueAtTime(freq, time);
-
-          const voiceGain = this.ctx.createGain();
-          voiceGain.gain.setValueAtTime(1 / Math.sqrt(notes.length), time);
-          osc.connect(voiceGain);
-          voiceGain.connect(filter);
-          osc.start(time);
-          osc.stop(time + dur + 0.03);
-
-          if (tone === "rhodes" && idx >= notes.length - 2) {
-            const tine = this.ctx.createOscillator();
-            const tGain = this.ctx.createGain();
-            tine.type = "sine";
-            tine.frequency.setValueAtTime(freq * 4, time);
-            tGain.gain.setValueAtTime(0.04 * vel, time);
-            tGain.gain.exponentialRampToValueAtTime(0.0001, time + 0.09);
-            tine.connect(tGain);
-            tGain.connect(this.masterInput);
-            tine.start(time);
-            tine.stop(time + 0.1);
+          if (tone === "fm_rhodes") {
+            osc.type = "sine";
+            // True FM Tine Modulator (2-op Rhodes)
+            const mod = this.ctx.createOscillator();
+            const modG = this.ctx.createGain();
+            mod.frequency.setValueAtTime(freq * 4, t0);
+            modG.gain.setValueAtTime(freq * 1.4, t0);
+            modG.gain.exponentialRampToValueAtTime(1, t0 + 0.16);
+            mod.connect(modG); modG.connect(osc.frequency);
+            mod.start(t0); mod.stop(t0 + dur + 0.04);
+          } else if (tone === "mpc_chop") {
+            osc.type = idx % 2 === 0 ? "sawtooth" : "triangle";
+            osc.detune.setValueAtTime((idx - 2) * 8, t0);
+          } else {
+            osc.type = idx % 2 === 0 ? "sawtooth" : "triangle";
+            osc.detune.setValueAtTime((idx - 2) * 11, t0);
           }
+
+          osc.frequency.setValueAtTime(freq, t0);
+          if (lfoGain) lfoGain.connect(osc.detune);
+          osc.connect(vGain); vGain.connect(hp);
+          osc.start(t0); osc.stop(t0 + dur + 0.05);
         });
       },
 
-      triggerMelodyNote(time, midi, dur, vel, tone) {
+      triggerMelody(time, ev, dur, tone) {
         if (!this.stems.chords) return;
-        const freq = midiToFreq(midi);
-        const osc = this.ctx.createOscillator();
-        const overtone = this.ctx.createOscillator();
-        const filter = this.ctx.createBiquadFilter();
+        const freq = midiToFreq(ev.note);
+        const carrier = this.ctx.createOscillator();
+        const mod = this.ctx.createOscillator();
+        const modG = this.ctx.createGain();
+        const lp = this.ctx.createBiquadFilter();
         const gain = this.ctx.createGain();
 
-        filter.type = "lowpass";
-        if (tone === "dark_bell") {
-          osc.type = "triangle";
-          overtone.type = "sine";
-          overtone.frequency.setValueAtTime(freq * 3, time);
-          filter.frequency.setValueAtTime(2600, time);
-          filter.frequency.exponentialRampToValueAtTime(700, time + dur);
-        } else if (tone === "bright_plugg") {
-          osc.type = "triangle";
-          overtone.type = "sine";
-          overtone.frequency.setValueAtTime(freq * 2, time);
-          filter.frequency.setValueAtTime(4200, time);
-          filter.frequency.exponentialRampToValueAtTime(1200, time + dur);
-        } else if (tone === "dark_keys") {
-          osc.type = "triangle";
-          overtone.type = "triangle";
-          overtone.frequency.setValueAtTime(freq * 2, time);
-          filter.frequency.setValueAtTime(1400, time);
+        lp.type = "lowpass";
+        carrier.frequency.setValueAtTime(freq, time);
+
+        if (tone === "dark_atl") {
+          // Haunting Metro-style metallic FM church bell
+          carrier.type = "sine";
+          mod.type = "sine";
+          mod.frequency.setValueAtTime(freq * 3.5, time);
+          modG.gain.setValueAtTime(freq * 2.1, time);
+          modG.gain.exponentialRampToValueAtTime(2, time + dur * 0.85);
+          lp.frequency.setValueAtTime(2900, time);
+          lp.frequency.exponentialRampToValueAtTime(720, time + dur);
+        } else if (tone === "plugg_pad") {
+          // Crystal Plugg Bell Pluck
+          carrier.type = "triangle";
+          mod.type = "sine";
+          mod.frequency.setValueAtTime(freq * 2, time);
+          modG.gain.setValueAtTime(freq * 0.9, time);
+          modG.gain.exponentialRampToValueAtTime(1, time + 0.12);
+          lp.frequency.setValueAtTime(4200, time);
+          lp.frequency.exponentialRampToValueAtTime(1100, time + dur);
+        } else if (tone === "mpc_chop") {
+          // Muted Lo-Fi Brass/Keys Stab
+          carrier.type = "triangle";
+          mod.type = "sawtooth";
+          mod.frequency.setValueAtTime(freq * 1, time);
+          modG.gain.setValueAtTime(freq * 0.35, time);
+          lp.frequency.setValueAtTime(1350, time);
         } else {
-          osc.type = "sine";
-          overtone.type = "triangle";
-          overtone.frequency.setValueAtTime(freq * 2, time);
-          filter.frequency.setValueAtTime(2800, time);
+          // Warm Jazzy Rhodes High Accent
+          carrier.type = "sine";
+          mod.type = "sine";
+          mod.frequency.setValueAtTime(freq * 2, time);
+          modG.gain.setValueAtTime(freq * 0.65, time);
+          modG.gain.exponentialRampToValueAtTime(1, time + 0.14);
+          lp.frequency.setValueAtTime(2400, time);
         }
 
-        osc.frequency.setValueAtTime(freq, time);
-        const overGain = this.ctx.createGain();
-        overGain.gain.setValueAtTime(0.24, time);
-
-        gain.gain.setValueAtTime(0.001, time);
-        gain.gain.linearRampToValueAtTime(0.22 * vel, time + 0.008);
+        gain.gain.setValueAtTime(0.0008, time);
+        gain.gain.linearRampToValueAtTime(0.24 * ev.vel, time + 0.006);
         gain.gain.exponentialRampToValueAtTime(0.0008, time + dur);
 
-        osc.connect(filter);
-        overtone.connect(overGain);
-        overGain.connect(filter);
-        filter.connect(gain);
-        gain.connect(this.masterInput);
-        gain.connect(this.reverbInput);
+        mod.connect(modG); modG.connect(carrier.frequency);
+        carrier.connect(lp); lp.connect(gain);
+        gain.connect(this.musicBus);
+        gain.connect(this.reverbSend);
+        if (tone === "plugg_pad" || tone === "dark_atl") gain.connect(this.delaySend);
 
-        osc.start(time);
-        overtone.start(time);
-        osc.stop(time + dur + 0.03);
-        overtone.stop(time + dur + 0.03);
+        carrier.start(time); mod.start(time);
+        carrier.stop(time + dur + 0.04); mod.stop(time + dur + 0.04);
       },
 
       stopActiveBass(time) {
@@ -2289,270 +1647,239 @@
         try {
           const g = this.activeBass.gain.gain;
           g.cancelScheduledValues(time);
-          g.setValueAtTime(Math.max(0.0005, g.value || 0.01), time);
+          g.setValueAtTime(Math.max(0.0005, g.value || 0.02), time);
           g.exponentialRampToValueAtTime(0.0001, time + 0.015);
           this.activeBass.osc.stop(time + 0.02);
-          if (this.activeBass.subOsc) this.activeBass.subOsc.stop(time + 0.02);
+          if (this.activeBass.sub) this.activeBass.sub.stop(time + 0.02);
         } catch (_) {}
         this.activeBass = null;
       },
 
-      triggerBoomBapBass(time, midi, dur, dark = false) {
+      triggerBoomBapBass(time, ev, dur, dark = false) {
         if (!this.stems.bass) return;
         this.stopActiveBass(time);
-
-        const freq = midiToFreq(midi);
+        const freq = midiToFreq(ev.note);
         const osc = this.ctx.createOscillator();
-        const subOsc = this.ctx.createOscillator();
-        const filter = this.ctx.createBiquadFilter();
+        const sub = this.ctx.createOscillator();
+        const lp = this.ctx.createBiquadFilter();
         const gain = this.ctx.createGain();
 
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(freq, time);
-        subOsc.type = "sine";
-        subOsc.frequency.setValueAtTime(freq, time);
+        osc.type = "triangle"; osc.frequency.setValueAtTime(freq, time);
+        sub.type = "sine"; sub.frequency.setValueAtTime(freq, time);
 
-        filter.type = "lowpass";
-        filter.frequency.setValueAtTime(dark ? 340 : 480, time);
-        filter.frequency.exponentialRampToValueAtTime(190, time + dur);
+        lp.type = "lowpass";
+        lp.frequency.setValueAtTime(dark ? 310 : 540, time);
+        lp.frequency.exponentialRampToValueAtTime(dark ? 150 : 210, time + dur);
 
         gain.gain.setValueAtTime(0.001, time);
-        gain.gain.linearRampToValueAtTime(0.72, time + 0.012);
+        gain.gain.linearRampToValueAtTime(0.78, time + 0.012);
         gain.gain.exponentialRampToValueAtTime(0.001, time + dur);
 
-        osc.connect(filter);
-        subOsc.connect(filter);
-        filter.connect(gain);
-        gain.connect(this.masterInput);
-
-        osc.start(time);
-        subOsc.start(time);
-        osc.stop(time + dur + 0.02);
-        subOsc.stop(time + dur + 0.02);
-        this.activeBass = { osc, subOsc, gain };
+        osc.connect(lp); sub.connect(lp); lp.connect(gain); gain.connect(this.masterIn);
+        osc.start(time); sub.start(time);
+        osc.stop(time + dur + 0.02); sub.stop(time + dur + 0.02);
+        this.activeBass = { osc, sub, gain };
       },
 
-      trigger808(time, midi, dur = 0.65, aggressive = false) {
+      trigger808(time, ev, dur, aggressive = false) {
         if (!this.stems.bass) return;
         this.stopActiveBass(time);
-
-        const freq = midiToFreq(midi);
+        const targetFreq = midiToFreq(ev.note);
         const osc = this.ctx.createOscillator();
         const drive = this.ctx.createWaveShaper();
         const lp = this.ctx.createBiquadFilter();
         const gain = this.ctx.createGain();
 
         osc.type = "sine";
-        osc.frequency.setValueAtTime(freq * (aggressive ? 1.55 : 1.38), time);
-        osc.frequency.exponentialRampToValueAtTime(freq, time + 0.032);
+        if (ev.glideFrom) {
+          const fromFreq = midiToFreq(ev.glideFrom);
+          osc.frequency.setValueAtTime(fromFreq, time);
+          osc.frequency.exponentialRampToValueAtTime(targetFreq, time + 0.095);
+        } else {
+          // Authentic Spinz 808 pitch knock
+          osc.frequency.setValueAtTime(targetFreq * (aggressive ? 2.1 : 1.75), time);
+          osc.frequency.exponentialRampToValueAtTime(targetFreq, time + 0.036);
+        }
 
-        drive.curve = aggressive ? this.hardDriveCurve : this.softDriveCurve;
+        drive.curve = aggressive ? this.hardCurve : this.warmCurve;
         lp.type = "lowpass";
-        lp.frequency.setValueAtTime(aggressive ? 290 : 220, time);
+        lp.frequency.setValueAtTime(aggressive ? 360 : 240, time);
 
         gain.gain.setValueAtTime(0.001, time);
-        gain.gain.linearRampToValueAtTime(aggressive ? 0.90 : 0.82, time + 0.010);
+        gain.gain.linearRampToValueAtTime(aggressive ? 0.92 : 0.86, time + 0.008);
+        gain.gain.setValueAtTime(aggressive ? 0.80 : 0.72, time + dur * 0.45);
         gain.gain.exponentialRampToValueAtTime(0.001, time + dur);
 
-        osc.connect(drive);
-        drive.connect(lp);
-        lp.connect(gain);
-        gain.connect(this.masterInput);
-
-        osc.start(time);
-        osc.stop(time + dur + 0.02);
+        osc.connect(drive); drive.connect(lp); lp.connect(gain); gain.connect(this.masterIn);
+        osc.start(time); osc.stop(time + dur + 0.03);
         this.activeBass = { osc, gain };
       },
 
       triggerKick(time, vel = 1.0, isTrap = false) {
         if (!this.stems.drums) return;
+        if (vel > 0.75) this.duckMusicBus(time, isTrap ? 0.62 : 0.46, isTrap ? 0.11 : 0.17);
+
         const osc = this.ctx.createOscillator();
+        const sat = this.ctx.createWaveShaper();
         const gain = this.ctx.createGain();
         osc.type = "sine";
+        sat.curve = this.warmCurve;
 
-        const startFreq = isTrap ? 168 : 148;
-        const endFreq = isTrap ? 52 : 46;
-        const decay = isTrap ? 0.14 : 0.24;
-
-        osc.frequency.setValueAtTime(startFreq, time);
-        osc.frequency.exponentialRampToValueAtTime(endFreq, time + 0.052);
+        const decay = isTrap ? 0.13 : 0.23;
+        osc.frequency.setValueAtTime(isTrap ? 175 : 152, time);
+        osc.frequency.exponentialRampToValueAtTime(isTrap ? 54 : 48, time + 0.044);
         osc.frequency.exponentialRampToValueAtTime(34, time + decay);
 
-        gain.gain.setValueAtTime(1.0 * vel, time);
+        gain.gain.setValueAtTime(1.05 * vel, time);
         gain.gain.exponentialRampToValueAtTime(0.001, time + decay);
 
-        osc.connect(gain);
-        gain.connect(this.masterInput);
-        osc.start(time);
-        osc.stop(time + decay + 0.01);
+        osc.connect(sat); sat.connect(gain); gain.connect(this.masterIn);
+        osc.start(time); osc.stop(time + decay + 0.01);
 
-        const clickNoise = this.ctx.createBufferSource();
-        clickNoise.buffer = this.noiseBuffer;
-        const clickFilter = this.ctx.createBiquadFilter();
-        clickFilter.type = "bandpass";
-        clickFilter.frequency.setValueAtTime(isTrap ? 2500 : 1450, time);
-        clickFilter.Q.setValueAtTime(1.8, time);
-
-        const clickGain = this.ctx.createGain();
-        clickGain.gain.setValueAtTime(0.30 * vel, time);
-        clickGain.gain.exponentialRampToValueAtTime(0.001, time + 0.018);
-
-        clickNoise.connect(clickFilter);
-        clickFilter.connect(clickGain);
-        clickGain.connect(this.masterInput);
-        clickNoise.start(time);
-        clickNoise.stop(time + 0.02);
+        // Acoustic/Punch Transient Beater
+        const click = this.ctx.createBufferSource();
+        click.buffer = this.noiseBuf;
+        const bp = this.ctx.createBiquadFilter();
+        bp.type = "bandpass"; bp.frequency.setValueAtTime(isTrap ? 2900 : 1250, time); bp.Q.setValueAtTime(1.4, time);
+        const cg = this.ctx.createGain();
+        cg.gain.setValueAtTime(0.32 * vel, time);
+        cg.gain.exponentialRampToValueAtTime(0.001, time + 0.016);
+        click.connect(bp); bp.connect(cg); cg.connect(this.masterIn);
+        click.start(time); click.stop(time + 0.02);
       },
 
       triggerSnare(time, vel = 1.0, isTrap = false) {
         if (!this.stems.drums) return;
         if (!isTrap) {
+          // Dusty SP-1200 Acoustic Boom Bap Snare
           const body = this.ctx.createOscillator();
-          const bodyGain = this.ctx.createGain();
+          const bg = this.ctx.createGain();
           body.type = "triangle";
-          body.frequency.setValueAtTime(222, time);
-          body.frequency.exponentialRampToValueAtTime(110, time + 0.085);
-          bodyGain.gain.setValueAtTime(0.58 * vel, time);
-          bodyGain.gain.exponentialRampToValueAtTime(0.001, time + 0.12);
-          body.connect(bodyGain);
-          bodyGain.connect(this.masterInput);
-          body.start(time);
-          body.stop(time + 0.13);
+          body.frequency.setValueAtTime(215, time);
+          body.frequency.exponentialRampToValueAtTime(118, time + 0.068);
+          bg.gain.setValueAtTime(0.54 * vel, time);
+          bg.gain.exponentialRampToValueAtTime(0.001, time + 0.11);
+          body.connect(bg); bg.connect(this.masterIn);
+          body.start(time); body.stop(time + 0.12);
 
           const wire = this.ctx.createBufferSource();
-          wire.buffer = this.noiseBuffer;
-          const hp = this.ctx.createBiquadFilter();
-          hp.type = "highpass";
-          hp.frequency.setValueAtTime(980, time);
-          const peak = this.ctx.createBiquadFilter();
-          peak.type = "peaking";
-          peak.frequency.setValueAtTime(3200, time);
-          peak.gain.setValueAtTime(6, time);
-
-          const wireGain = this.ctx.createGain();
-          wireGain.gain.setValueAtTime(0.64 * vel, time);
-          wireGain.gain.exponentialRampToValueAtTime(0.001, time + 0.19);
-
-          wire.connect(hp);
-          hp.connect(peak);
-          peak.connect(wireGain);
-          wireGain.connect(this.masterInput);
-          wireGain.connect(this.reverbInput);
-          wire.start(time);
-          wire.stop(time + 0.2);
+          wire.buffer = this.noiseBuf;
+          const hp = this.ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.setValueAtTime(1100, time);
+          const lp = this.ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.setValueAtTime(6800, time);
+          const wg = this.ctx.createGain();
+          wg.gain.setValueAtTime(0.66 * vel, time);
+          wg.gain.exponentialRampToValueAtTime(0.001, time + (vel < 0.4 ? 0.07 : 0.17));
+          wire.connect(hp); hp.connect(lp); lp.connect(wg);
+          wg.connect(this.masterIn);
+          if (vel > 0.5) wg.connect(this.reverbSend);
+          wire.start(time); wire.stop(time + 0.19);
         } else {
+          // Crisp ATL Layered Clap + Snare Snap
           const snap = this.ctx.createOscillator();
-          const snapGain = this.ctx.createGain();
+          const sg = this.ctx.createGain();
           snap.type = "sine";
-          snap.frequency.setValueAtTime(275, time);
-          snap.frequency.exponentialRampToValueAtTime(125, time + 0.055);
-          snapGain.gain.setValueAtTime(0.50 * vel, time);
-          snapGain.gain.exponentialRampToValueAtTime(0.001, time + 0.075);
-          snap.connect(snapGain);
-          snapGain.connect(this.masterInput);
-          snap.start(time);
-          snap.stop(time + 0.08);
+          snap.frequency.setValueAtTime(260, time);
+          snap.frequency.exponentialRampToValueAtTime(135, time + 0.045);
+          sg.gain.setValueAtTime(0.42 * vel, time);
+          sg.gain.exponentialRampToValueAtTime(0.001, time + 0.065);
+          snap.connect(sg); sg.connect(this.masterIn);
+          snap.start(time); snap.stop(time + 0.07);
 
-          [0, 0.010, 0.021].forEach((offset, idx) => {
+          [0, 0.009, 0.019, 0.028].forEach((off, idx) => {
             const clap = this.ctx.createBufferSource();
-            clap.buffer = this.noiseBuffer;
+            clap.buffer = this.noiseBuf;
             const bp = this.ctx.createBiquadFilter();
-            bp.type = "bandpass";
-            bp.frequency.setValueAtTime(1850, time + offset);
-            bp.Q.setValueAtTime(1.1, time + offset);
-
-            const cGain = this.ctx.createGain();
-            const dur = idx === 2 ? 0.16 : 0.025;
-            cGain.gain.setValueAtTime((idx === 2 ? 0.60 : 0.38) * vel, time + offset);
-            cGain.gain.exponentialRampToValueAtTime(0.001, time + offset + dur);
-
-            clap.connect(bp);
-            bp.connect(cGain);
-            cGain.connect(this.masterInput);
-            clap.start(time + offset);
-            clap.stop(time + offset + dur + 0.01);
+            bp.type = "bandpass"; bp.frequency.setValueAtTime(1750 + idx * 140, time + off); bp.Q.setValueAtTime(1.25, time + off);
+            const cg = this.ctx.createGain();
+            const dur = idx === 3 ? 0.14 : 0.022;
+            cg.gain.setValueAtTime((idx === 3 ? 0.64 : 0.34) * vel, time + off);
+            cg.gain.exponentialRampToValueAtTime(0.001, time + off + dur);
+            clap.connect(bp); bp.connect(cg); cg.connect(this.masterIn);
+            if (idx === 3) cg.connect(this.reverbSend);
+            clap.start(time + off); clap.stop(time + off + dur + 0.01);
           });
         }
       },
 
-      triggerHat(time, vel = 0.7, isOpen = false) {
+      triggerHat(time, vel = 0.7, isOpen = false, pitchShift = 1.0, panVal = 0) {
         if (!this.stems.drums) return;
-        const dur = isOpen ? 0.24 : 0.04;
-        const ratios = [205.3, 304.4, 369.6, 522.7, 540.0, 800.0];
+        const dur = isOpen ? 0.25 : 0.036;
+        const src = this.ctx.createBufferSource();
+        src.buffer = this.noiseBuf;
+        src.playbackRate.setValueAtTime(pitchShift, time);
 
-        const bandpass = this.ctx.createBiquadFilter();
-        bandpass.type = "bandpass";
-        bandpass.frequency.setValueAtTime(9200, time);
-        bandpass.Q.setValueAtTime(1.4, time);
-
-        const highpass = this.ctx.createBiquadFilter();
-        highpass.type = "highpass";
-        highpass.frequency.setValueAtTime(6800, time);
+        const hp = this.ctx.createBiquadFilter();
+        hp.type = "highpass"; hp.frequency.setValueAtTime(7200 * pitchShift, time);
+        const peak = this.ctx.createBiquadFilter();
+        peak.type = "peaking"; peak.frequency.setValueAtTime(10400 * pitchShift, time); peak.Q.setValueAtTime(2.5, time); peak.gain.setValueAtTime(5, time);
 
         const gain = this.ctx.createGain();
-        gain.gain.setValueAtTime((isOpen ? 0.23 : 0.21) * vel, time);
+        gain.gain.setValueAtTime((isOpen ? 0.24 : 0.22) * vel, time);
         gain.gain.exponentialRampToValueAtTime(0.0008, time + dur);
 
-        bandpass.connect(highpass);
-        highpass.connect(gain);
-        gain.connect(this.masterInput);
-
-        ratios.forEach(freq => {
-          const osc = this.ctx.createOscillator();
-          osc.type = "square";
-          osc.frequency.setValueAtTime(freq, time);
-          osc.connect(bandpass);
-          osc.start(time);
-          osc.stop(time + dur + 0.005);
-        });
+        src.connect(hp); hp.connect(peak); peak.connect(gain);
+        if (this.ctx.createStereoPanner && panVal !== 0) {
+          const panner = this.ctx.createStereoPanner();
+          panner.pan.setValueAtTime(panVal, time);
+          gain.connect(panner); panner.connect(this.masterIn);
+        } else {
+          gain.connect(this.masterIn);
+        }
+        src.start(time, Math.random() * 0.5);
+        src.stop(time + dur + 0.01);
       },
 
       scheduleStep(step, time) {
         const preset = this.presets[this.currentBeat] || this.presets.bright_boombap;
         const isTrap = preset.isTrap;
         const drumStep = step % 32;
-
         const bpm = Number($("drumBpm").value) || preset.defaultBpm;
         const sixteenth = 60.0 / bpm / 4;
         const swingOffset = (step % 2 === 1) ? (sixteenth * preset.swingRatio) : 0;
-        const t = time + swingOffset;
+        const humanize = isTrap ? 0 : (Math.random() - 0.5) * 0.004;
+        const t = Math.max(this.ctx.currentTime, time + swingOffset + humanize);
+
+        if (this.delaySend) {
+          this.delaySend.delayTime.setValueAtTime((60 / bpm) * 0.75, time);
+        }
 
         const chordEv = preset.chords[step];
-        if (chordEv) {
-          this.triggerChord(t, chordEv.notes, chordEv.dur * (60 / bpm), chordEv.vel, preset.chordTone);
-        }
+        if (chordEv) this.triggerChord(t, chordEv, chordEv.dur * (60 / bpm), preset.chordTone);
+
         const melEv = preset.melody?.[step];
-        if (melEv) {
-          this.triggerMelodyNote(t, melEv.note, melEv.dur * (60 / bpm), melEv.vel, preset.chordTone);
-        }
+        if (melEv) this.triggerMelody(t, melEv, melEv.dur * (60 / bpm), preset.chordTone);
 
         if (isTrap && preset.bass808?.[step]) {
           const b = preset.bass808[step];
-          this.trigger808(t, b.note, b.dur * (140 / bpm), this.currentBeat === "dark_trap");
+          this.trigger808(t, b, b.dur * (140 / bpm), this.currentBeat === "dark_trap");
         } else if (!isTrap && preset.bass?.[step]) {
           const b = preset.bass[step];
-          this.triggerBoomBapBass(t, b.note, b.dur * (90 / bpm), this.currentBeat === "dark_boombap");
+          this.triggerBoomBapBass(t, b, b.dur * (90 / bpm), this.currentBeat === "dark_boombap");
         }
 
         const kickVel = preset.kick[drumStep];
         if (kickVel > 0) this.triggerKick(t, kickVel, isTrap);
 
         const snareVel = preset.snare[drumStep];
-        if (snareVel > 0) this.triggerSnare(t, snareVel, isTrap);
+        // Slight late snare pocket on jazzy boom bap (Dilla feel)
+        const snarePocket = (!isTrap && snareVel > 0.7) ? 0.008 : 0;
+        if (snareVel > 0) this.triggerSnare(t + snarePocket, snareVel, isTrap);
 
         const openVel = preset.openHat[drumStep];
         const hatVal = preset.hat[drumStep];
         if (openVel > 0) {
-          this.triggerHat(t, openVel, true);
+          this.triggerHat(t, openVel, true, 1.0, 0.14);
         } else if (hatVal === 2) {
-          this.triggerHat(t, 0.72, false);
-          this.triggerHat(t + sixteenth * 0.5, 0.54, false);
+          // 32nd roll with subtle pitch drop & stereo pan
+          this.triggerHat(t, 0.72, false, 1.04, -0.18);
+          this.triggerHat(t + sixteenth * 0.5, 0.52, false, 0.86, 0.22);
         } else if (hatVal === 3) {
-          this.triggerHat(t, 0.64, false);
-          this.triggerHat(t + sixteenth * 0.33, 0.78, false);
-          this.triggerHat(t + sixteenth * 0.66, 0.90, false);
+          // Trap triplet roll with cascading pitch drop
+          this.triggerHat(t, 0.62, false, 1.08, -0.25);
+          this.triggerHat(t + sixteenth * 0.33, 0.76, false, 0.92, 0.0);
+          this.triggerHat(t + sixteenth * 0.66, 0.88, false, 0.76, 0.25);
         } else if (hatVal > 0) {
-          this.triggerHat(t, hatVal, false);
+          this.triggerHat(t, hatVal, false, 1.0, (step % 2 === 0 ? -0.08 : 0.08));
         }
 
         const delayMs = Math.max(0, (t - this.ctx.currentTime) * 1000);
@@ -2560,12 +1887,8 @@
           if (!this.isPlaying) return;
           const ledIdx = step % 16;
           const barIdx = Math.floor(step / 16);
-          const barEl = $("barIndicator");
-          if (barEl) barEl.textContent = `BAR ${barIdx + 1}/4`;
-          const chordEl = $("abmChordReadout");
-          if (chordEl && preset.chordNames[barIdx]) {
-            chordEl.textContent = preset.chordNames[barIdx];
-          }
+          if ($("barIndicator")) $("barIndicator").textContent = `BAR ${barIdx + 1}/4`;
+          if ($("abmChordReadout") && preset.chordNames[barIdx]) $("abmChordReadout").textContent = preset.chordNames[barIdx];
           for (let i = 0; i < 16; i++) {
             const led = $(`led-${i}`);
             if (led) led.classList.toggle("active", i === ledIdx);
@@ -2576,10 +1899,10 @@
       scheduler() {
         const preset = this.presets[this.currentBeat] || this.presets.bright_boombap;
         const bpm = Number($("drumBpm").value) || preset.defaultBpm;
-        const secondsPerStep = 60.0 / bpm / 4;
+        const stepSec = 60.0 / bpm / 4;
         while (this.nextNoteTime < this.ctx.currentTime + 0.1) {
           this.scheduleStep(this.currentStep, this.nextNoteTime);
-          this.nextNoteTime += secondsPerStep;
+          this.nextNoteTime += stepSec;
           this.currentStep = (this.currentStep + 1) % 64;
         }
       },
@@ -2589,36 +1912,23 @@
         if (!canvas) return;
         const c = canvas.getContext("2d");
         c.clearRect(0, 0, canvas.width, canvas.height);
-        const bars = 16;
-        const bw = 5;
-        const gap = 3;
         c.fillStyle = "rgba(229, 169, 60, 0.22)";
-        for (let i = 0; i < bars; i++) {
-          c.fillRect(i * (bw + gap) + 2, canvas.height - 2, bw, 2);
-        }
+        for (let i = 0; i < 16; i++) c.fillRect(i * 8 + 4, canvas.height - 2, 5, 2);
       },
 
       renderVisualizer() {
-        if (!this.isPlaying || !this.analyser) {
-          this.drawIdleVisualizer();
-          return;
-        }
+        if (!this.isPlaying || !this.analyser) { this.drawIdleVisualizer(); return; }
         const canvas = $("abmVisualizer");
         if (!canvas) return;
         const c = canvas.getContext("2d");
         const data = new Uint8Array(this.analyser.frequencyBinCount);
         this.analyser.getByteFrequencyData(data);
-
         c.clearRect(0, 0, canvas.width, canvas.height);
-        const bars = 16;
-        const bw = 5;
-        const gap = 3;
-
-        for (let i = 0; i < bars; i++) {
+        for (let i = 0; i < 16; i++) {
           const val = data[i] || 0;
           const h = Math.max(2, Math.round((val / 255) * (canvas.height - 2)));
-          c.fillStyle = val > 185 ? "#f8fafc" : "#e5a93c";
-          c.fillRect(i * (bw + gap) + 2, canvas.height - h, bw, h);
+          c.fillStyle = val > 190 ? "#fff4d6" : "#e5a93c";
+          c.fillRect(i * 8 + 4, canvas.height - h, 5, h);
         }
         this.vizFrameId = requestAnimationFrame(() => this.renderVisualizer());
       },
@@ -2626,16 +1936,12 @@
       selectBeat(beatKey, updateBpm = true) {
         if (!this.presets[beatKey]) return;
         this.currentBeat = beatKey;
-        document.querySelectorAll(".abm-pad").forEach(pad => {
-          pad.classList.toggle("active", pad.dataset.beat === beatKey);
-        });
+        document.querySelectorAll(".abm-pad").forEach(p => p.classList.toggle("active", p.dataset.beat === beatKey));
         const preset = this.presets[beatKey];
         if (updateBpm) setDrumBpm(preset.defaultBpm);
-        const chordEl = $("abmChordReadout");
-        if (chordEl) chordEl.textContent = preset.chordNames[0];
-        if (this.isPlaying && this.ctx) {
-          this.stopActiveBass(this.ctx.currentTime);
-        }
+        if ($("abmChordReadout")) $("abmChordReadout").textContent = preset.chordNames[0];
+        if (this.isPlaying && this.ctx) this.stopActiveBass(this.ctx.currentTime);
+        this.updateVinylBed();
       },
 
       toggleStem(stemKey) {
@@ -2643,9 +1949,8 @@
         this.stems[stemKey] = !this.stems[stemKey];
         const btn = document.querySelector(`.abm-stem-btn[data-stem="${stemKey}"]`);
         if (btn) btn.classList.toggle("muted", !this.stems[stemKey]);
-        if (stemKey === "bass" && !this.stems.bass && this.ctx) {
-          this.stopActiveBass(this.ctx.currentTime);
-        }
+        if (stemKey === "bass" && !this.stems.bass && this.ctx) this.stopActiveBass(this.ctx.currentTime);
+        this.updateVinylBed();
       },
 
       start() {
@@ -2657,6 +1962,7 @@
         btn.textContent = "■ STOP";
         btn.classList.add("active");
         $("abmLiveDot")?.classList.add("playing");
+        this.updateVinylBed();
         this.timerId = setInterval(() => this.scheduler(), 25);
         this.renderVisualizer();
       },
@@ -2665,7 +1971,11 @@
         this.isPlaying = false;
         clearInterval(this.timerId);
         cancelAnimationFrame(this.vizFrameId);
-        if (this.ctx) this.stopActiveBass(this.ctx.currentTime);
+        if (this.ctx) {
+          this.stopActiveBass(this.ctx.currentTime);
+          this.chokePreviousChops(this.ctx.currentTime);
+        }
+        this.updateVinylBed();
         const btn = $("drumToggleBtn");
         btn.textContent = "▶ PLAY";
         btn.classList.remove("active");
@@ -2673,21 +1983,15 @@
         if ($("barIndicator")) $("barIndicator").textContent = "BAR 1/4";
         const preset = this.presets[this.currentBeat];
         if ($("abmChordReadout") && preset) $("abmChordReadout").textContent = preset.chordNames[0];
-        for (let i = 0; i < 16; i++) {
-          const led = $(`led-${i}`);
-          if (led) led.classList.remove("active");
-        }
+        for (let i = 0; i < 16; i++) $(`led-${i}`)?.classList.remove("active");
         this.drawIdleVisualizer();
       },
 
-      toggle() {
-        if (this.isPlaying) this.stop();
-        else this.start();
-      }
+      toggle() { if (this.isPlaying) this.stop(); else this.start(); }
     };
 
     /* =========================================================================
-       2. INDEXEDDB & SUPABASE PERMANENT STORAGE (DB NAME PRESERVED)
+       2. INDEXEDDB & SUPABASE PERMANENT STORAGE
     ========================================================================= */
     const DB_NAME = "GangsterStudioDB";
     const STORE_NAME = "learned_lyrics";
@@ -2697,9 +2001,7 @@
         const req = indexedDB.open(DB_NAME, 1);
         req.onupgradeneeded = (e) => {
           const db = e.target.result;
-          if (!db.objectStoreNames.contains(STORE_NAME)) {
-            db.createObjectStore(STORE_NAME, { keyPath: "id" });
-          }
+          if (!db.objectStoreNames.contains(STORE_NAME)) db.createObjectStore(STORE_NAME, { keyPath: "id" });
         };
         req.onsuccess = () => resolve(req.result);
         req.onerror = () => reject(req.error);
@@ -2709,8 +2011,7 @@
     async function getAllLocalLyrics() {
       const db = await openLocalDB();
       return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_NAME, "readonly");
-        const req = tx.objectStore(STORE_NAME).getAll();
+        const req = db.transaction(STORE_NAME, "readonly").objectStore(STORE_NAME).getAll();
         req.onsuccess = () => resolve((req.result || []).sort((a, b) => (b.created_at || 0) - (a.created_at || 0)));
         req.onerror = () => reject(req.error);
       });
@@ -2757,12 +2058,7 @@
       if (!enabled) return false;
       const res = await fetch(`${url}/rest/v1/learned_lyrics`, {
         method: "POST",
-        headers: {
-          apikey: key,
-          Authorization: `Bearer ${key}`,
-          "Content-Type": "application/json",
-          Prefer: "resolution=merge-duplicates"
-        },
+        headers: { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json", Prefer: "resolution=merge-duplicates" },
         body: JSON.stringify(item)
       });
       return res.ok;
@@ -2772,8 +2068,7 @@
       const { url, key, enabled } = getSupabaseConfig();
       if (!enabled) return false;
       const res = await fetch(`${url}/rest/v1/learned_lyrics?id=eq.${encodeURIComponent(id)}`, {
-        method: "DELETE",
-        headers: { apikey: key, Authorization: `Bearer ${key}` }
+        method: "DELETE", headers: { apikey: key, Authorization: `Bearer ${key}` }
       });
       return res.ok;
     }
@@ -2787,73 +2082,44 @@
       const vowels = [];
       for (const ch of str) {
         const code = ch.charCodeAt(0);
-        if (code >= 0xAC00 && code <= 0xD7A3) {
-          const jung = Math.floor(((code - 0xAC00) % 588) / 28);
-          vowels.push(JUNG_LIST[jung]);
-        }
+        if (code >= 0xAC00 && code <= 0xD7A3) vowels.push(JUNG_LIST[Math.floor(((code - 0xAC00) % 588) / 28)]);
       }
       return vowels;
     }
 
     function countHangulSyllables(str) {
       let c = 0;
-      for (const ch of str) {
-        const code = ch.charCodeAt(0);
-        if (code >= 0xAC00 && code <= 0xD7A3) c++;
-      }
+      for (const ch of str) { const code = ch.charCodeAt(0); if (code >= 0xAC00 && code <= 0xD7A3) c++; }
       return c;
     }
 
     function countApproxLineSyllables(str) {
       const ko = countHangulSyllables(str);
-      const enWords = (str.match(/[A-Za-z]+/g) || []);
-      const enSyl = enWords.reduce((sum, w) => sum + Math.max(1, Math.round(w.length / 3)), 0);
-      return ko + enSyl;
+      const en = (str.match(/[A-Za-z]+/g) || []).reduce((s, w) => s + Math.max(1, Math.round(w.length / 3)), 0);
+      return ko + en;
     }
 
     function analyzeLyricsStructure(rawText, title = "", tags = [], note = "") {
       const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-      const syllableCounts = lines.map(countApproxLineSyllables).filter(n => n > 0);
-      const avgSyllables = syllableCounts.length
-        ? Math.round(syllableCounts.reduce((a, b) => a + b, 0) / syllableCounts.length)
-        : 12;
-
-      const tailVowels = lines.map(line => {
-        const v = extractHangulVowels(line);
-        return v.slice(-2).join("");
-      }).filter(Boolean);
+      const syls = lines.map(countApproxLineSyllables).filter(n => n > 0);
+      const avgSyllables = syls.length ? Math.round(syls.reduce((a, b) => a + b, 0) / syls.length) : 12;
 
       const freq = {};
-      tailVowels.forEach(v => { freq[v] = (freq[v] || 0) + 1; });
-      const topVowelAxes = Object.entries(freq)
-        .sort((a, b) => b[1] - a[1])
-        .slice(0, 4)
-        .map(([v]) => v);
+      lines.map(l => extractHangulVowels(l).slice(-2).join("")).filter(Boolean).forEach(v => { freq[v] = (freq[v] || 0) + 1; });
+      const topVowelAxes = Object.entries(freq).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([v]) => v);
 
-      const words = rawText.replace(/[^\w\s가-힣]/g, " ").split(/\s+/).filter(w => w.length >= 2);
-      const wordFreq = {};
-      words.forEach(w => { wordFreq[w] = (wordFreq[w] || 0) + 1; });
-      const signatureWords = Object.entries(wordFreq)
-        .sort((a, b) => b[1] - a[1])
-        .slice(0, 10)
-        .map(([w]) => w);
+      const wFreq = {};
+      rawText.replace(/[^\w\s가-힣]/g, " ").split(/\s+/).filter(w => w.length >= 2).forEach(w => { wFreq[w] = (wFreq[w] || 0) + 1; });
+      const signatureWords = Object.entries(wFreq).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([w]) => w);
 
-      return {
-        title: title || "무제 스타일",
-        tags,
-        note,
-        lineCount: lines.length,
-        avgSyllables,
-        topVowelAxes,
-        signatureWords,
-        sampleLines: lines.slice(0, 8),
-        rawText
-      };
+      return { title: title || "무제 스타일", tags, note, lineCount: lines.length, avgSyllables, topVowelAxes, signatureWords, sampleLines: lines.slice(0, 8), rawText };
     }
 
     /* =========================================================================
        4. DB SYNC & UI RENDERING
     ========================================================================= */
+    const escapeHtml = (s) => String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+
     async function refreshLearnedDB() {
       const localItems = await getAllLocalLyrics();
       const map = new Map();
@@ -2864,10 +2130,7 @@
         const cloudItems = await fetchSupabaseLyrics();
         if (Array.isArray(cloudItems)) {
           cloudActive = true;
-          cloudItems.forEach(item => {
-            map.set(item.id, { ...item, _source: "CLOUD" });
-            putLocalLyric(item).catch(() => {});
-          });
+          cloudItems.forEach(item => { map.set(item.id, { ...item, _source: "CLOUD" }); putLocalLyric(item).catch(() => {}); });
         }
       } catch (_) {}
 
@@ -2876,11 +2139,7 @@
       const dbBadge = $("dbBadge");
       dbBadge.className = "badge " + (cloudActive ? "cloud" : (LEARNED_DB.length > 0 ? "ok" : ""));
       dbBadge.innerHTML = `<span class="dot"></span>DB: ${LEARNED_DB.length}${cloudActive ? " CLOUD" : ""}`;
-
-      $("studioDbStripText").textContent = LEARNED_DB.length > 0
-        ? `STYLE DB: ${LEARNED_DB.length} LOADED`
-        : `STYLE DB: EMPTY`;
-
+      $("studioDbStripText").textContent = LEARNED_DB.length > 0 ? `STYLE DB: ${LEARNED_DB.length} LOADED` : "STYLE DB: EMPTY";
       $("dbSummaryText").textContent = `${LEARNED_DB.length} STYLES // ${cloudActive ? "LOCAL + CLOUD" : "LOCAL INDEXEDDB"}`;
 
       const select = $("pinnedCorpus");
@@ -2893,18 +2152,13 @@
         select.appendChild(opt);
       });
       if ([...select.options].some(o => o.value === prevVal)) select.value = prevVal;
-
       renderLearnedList();
     }
 
     function renderLearnedList() {
       const listEl = $("learnedList");
       const q = ($("dbSearchInput").value || "").trim().toLowerCase();
-      const filtered = LEARNED_DB.filter(item => {
-        if (!q) return true;
-        const blob = `${item.title} ${(item.tags || []).join(" ")} ${item.note || ""} ${item.rawText || ""}`.toLowerCase();
-        return blob.includes(q);
-      });
+      const filtered = LEARNED_DB.filter(item => !q || `${item.title} ${(item.tags || []).join(" ")} ${item.note || ""} ${item.rawText || ""}`.toLowerCase().includes(q));
 
       if (!filtered.length) {
         listEl.innerHTML = `<div class="mono-note" style="padding:18px; border:1px solid var(--line); text-align:center;">NO SAVED STYLES</div>`;
@@ -2917,9 +2171,7 @@
             <div>
               <strong>${escapeHtml(item.title)}</strong>
               <span class="source-pill ${item._source === "LOCAL" ? "local" : ""}">${item._source || "LOCAL"}</span>
-              <div class="learned-meta">
-                ${item.lineCount || 0}L // AVG ${item.avgSyllables || 12} SYL // AXES [${(item.topVowelAxes || []).join(", ") || "-"}]
-              </div>
+              <div class="learned-meta">${item.lineCount || 0}L // AVG ${item.avgSyllables || 12} SYL // AXES [${(item.topVowelAxes || []).join(", ") || "-"}]</div>
             </div>
             <button type="button" class="btn-danger" onclick="removeLearnedItem('${item.id}')">DEL</button>
           </div>
@@ -2940,101 +2192,50 @@
       await refreshLearnedDB();
     };
 
-    function escapeHtml(s) {
-      return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
-    }
-
     function renderPrompterLyrics(rawLyrics) {
       const outEl = $("verseOutput");
-      if (!rawLyrics) {
-        outEl.className = "prompter-screen empty";
-        outEl.textContent = "READY // PRESS GENERATE";
-        return;
-      }
+      if (!rawLyrics) { outEl.className = "prompter-screen empty"; outEl.textContent = "READY // PRESS GENERATE"; return; }
       outEl.className = "prompter-screen";
       let barNum = 0;
-      const html = rawLyrics.split(/\r?\n/).map(line => {
+      outEl.innerHTML = rawLyrics.split(/\r?\n/).map(line => {
         if (!line.trim()) return `<div class="lyric-gap"></div>`;
         barNum++;
-        const numStr = String(barNum).padStart(2, "0");
-        return `<div class="lyric-line"><span class="lyric-num">${numStr}</span><span class="lyric-text">${escapeHtml(line)}</span></div>`;
+        return `<div class="lyric-line"><span class="lyric-num">${String(barNum).padStart(2, "0")}</span><span class="lyric-text">${escapeHtml(line)}</span></div>`;
       }).join("");
-      outEl.innerHTML = html;
     }
 
     /* =========================================================================
-       5. PROMPT BUILDER v2 (ZERO AI-PROP GIMMICK + NATURAL ENG CODE-SWITCHING)
+       5. PROMPT BUILDER v2 & AI ENGINE CALLERS
     ========================================================================= */
     function getLineBreathSpec(mode) {
-      if (mode === "tight") {
-        return {
-          label: "한 줄당 8~13음절 (한 호흡에 툭 뱉는 짧은 컷)",
-          rule: "한 줄을 절대 길게 늘여 쓰지 마라. 모든 행을 한 번에 뱉기 편한 8~13음절(3~4어절) 안팎으로 짧게 끊어라."
-        };
-      }
-      if (mode === "loose") {
-        return {
-          label: "한 줄당 14~19음절 (여유로운 싱잉·서사 호흡)",
-          rule: "각 행을 14~19음절 이내로 유지하되, 문장이 설명문처럼 늘어지지 않게 리듬 중심으로 끊어라."
-        };
-      }
-      return {
-        label: "한 줄당 11~16음절 (표준 1마디 호흡)",
-        rule: "각 행을 11~16음절 내외로 맞춰 비트 위에 딱 떨어지게 작성하라."
-      };
+      if (mode === "tight") return { label: "한 줄당 8~13음절 (짧은 컷)", rule: "한 줄을 절대 길게 늘여 쓰지 마라. 모든 행을 한 번에 뱉기 편한 8~13음절(3~4어절) 안팎으로 짧게 끊어라." };
+      if (mode === "loose") return { label: "한 줄당 14~19음절 (여유 호흡)", rule: "각 행을 14~19음절 이내로 유지하되, 문장이 설명문처럼 늘어지지 않게 리듬 중심으로 끊어라." };
+      return { label: "한 줄당 11~16음절 (표준 1마디)", rule: "각 행을 11~16음절 내외로 맞춰 비트 위에 딱 떨어지게 작성하라." };
     }
 
     function getEnglishMixSpec(mode) {
-      if (mode === "heavy") {
-        return {
-          label: "트렌디 한영 하이브리드 (40~55%)",
-          rule: "전체 가사의 40~55% 정도에 자연스러운 영어 구절·짧은 영문 라인·힙합 슬랭을 적극 섞어라. (예: 짧은 영어 훅/끝라임, 한 줄 전체 영문 컷, 한영 라임 매칭). 단, 번역기 돌린 듯한 문어체 영어는 피하고 실제 래퍼들이 쓰는 짧고 감각적인 구어체 영어만 써라."
-        };
-      }
-      if (mode === "minimal") {
-        return {
-          label: "한국어 중심 (5~15% 포인트 영어)",
-          rule: "한국어 중심으로 쓰되, 라임이나 리듬이 확 살아나는 포인트에만 짧은 영어 단어 2~4개를 자연스럽게 섞어라."
-        };
-      }
-      return {
-        label: "자연스러운 국힙 믹스 (20~35%)",
-        rule: "실제 한국 힙합 곡처럼 전체 가사의 20~35% 비중으로 영어를 자연스럽게 섞어라. 2~3마디마다 한 번 이상은 짧은 영어 구절이나 영단어를 줄 끝 라임·펀치라인에 배치해 한국어와 영어의 모음 라임과 바운스를 붙여라. (예: 짧은 영어 리액션, 2~4단어 영어 컷, 한영 라임 연결 — 단, 문어체·교과서 영어 금지)."
-      };
+      if (mode === "heavy") return { label: "트렌디 한영 하이브리드 (40~55%)", rule: "전체 가사의 40~55% 정도에 자연스러운 영어 구절·짧은 영문 라인·힙합 슬랭을 적극 섞어라. 문어체 영어는 피하고 실제 래퍼들이 쓰는 짧고 감각적인 구어체 영어만 써라." };
+      if (mode === "minimal") return { label: "한국어 중심 (5~15% 포인트 영어)", rule: "한국어 중심으로 쓰되, 라임이나 리듬이 확 살아나는 포인트에만 짧은 영어 단어 2~4개를 자연스럽게 섞어라." };
+      return { label: "자연스러운 국힙 믹스 (20~35%)", rule: "실제 한국 힙합 곡처럼 전체 가사의 20~35% 비중으로 영어를 자연스럽게 섞어라. 2~3마디마다 한 번 이상 짧은 영어 구절이나 영단어를 줄 끝 라임·펀치라인에 배치해 한영 모음 라임과 바운스를 붙여라." };
     }
 
     function sanitizeKnowledgeForPrompt(kbList) {
       return (kbList || []).filter(item => {
-        if (!item) return false;
-        if (LEGACY_CLICHE_RULE_IDS.has(item.id)) return false;
-        const txt = `${item.title || ""} ${item.application || ""}`;
-        if (/미납|영수증|캔커피|삼각김밥|김밥|2호선|억지 영어/.test(txt)) return false;
-        return true;
+        if (!item || LEGACY_CLICHE_RULE_IDS.has(item.id)) return false;
+        return !/미납|영수증|캔커피|삼각김밥|김밥|2호선|억지 영어/.test(`${item.title || ""} ${item.application || ""}`);
       });
     }
 
     function buildHumanizeDirectives(enabled, extraAvoid, engSpec) {
       const userAvoid = extraAvoid ? extraAvoid.split(",").map(s => s.trim()).filter(Boolean) : [];
       const banned = [...AI_CLICHE_BLACKLIST, ...userAvoid];
-
-      if (!enabled) {
-        return `${engSpec.rule}\n${banned.length ? `금지 표현: ${banned.join(", ")}` : ""}`;
-      }
-
+      if (!enabled) return `${engSpec.rule}\n${banned.length ? `금지 표현: ${banned.join(", ")}` : ""}`;
       return `
 [AI티 완전 제거 · 실제 국힙 래퍼 메모장 톤 규칙 - 최우선 준수]
-1. 갑툭튀 사물·지명·숫자 강박 절대 금지:
-   - 사용자가 제시어·주제에 쓰지 않은 뜬금없는 지명(영등포역, 홍대, 강남, 신촌, 2호선 등), 고지서·미납 문자·편의점 영수증·식은 캔커피·삼각김밥·다 닳은 신발·반지하·배달 봉투 같은 'AI가 리얼한 척하려고 억지로 던지는 구질구질한 소품/지명'을 절대 넣지 마라.
-   - 갑자기 시간(새벽 3시 12분)이나 금액(3,800원)을 뜬금없이 끼워 넣지 마라. 오직 사용자가 준 제시어와 주제 맥락 안에서 자연스럽게 이어지는 말만 써라.
-2. AI 특유의 '시인/작문/대구법' 말투 금지:
-   - 모든 두 줄을 "A는 ~하고, B는 ~해" 식의 교과서 대구법이나 정갈한 비유로 맞추지 마라.
-   - "나는 ~해서 지쳐", "~인 것 같아", "~하는 걸까", "~일 뿐이야" 같은 감정 해설·일기장 어미를 금지한다.
-   - 마지막에 억지로 교훈을 주거나 뻔하게 희망을 외치며 끝내지 마라.
-3. 실제 녹음 부스 화법 (Attitude & Flow):
-   - 글짓기가 아니라 비트 틀어놓고 핸드폰 메모장에 뱉듯 써라. 조사(은/는/이/가/을/를)를 말하듯 자연스럽게 빼고, 짧은 단정문·반말 구어체·가벼운 호응어와 직설적인 태도로 리듬을 굴려라.
-   - 줄마다 호흡과 문장 구조에 살짝 변주를 줘서 기계처럼 균일해 보이지 않게 만들어라.
-4. 영어 가사 코드스위칭:
-   - ${engSpec.rule}
+1. 갑툭튀 사물·지명·숫자 강박 절대 금지: 사용자가 제시어·주제에 쓰지 않은 뜬금없는 지명(역 이름 등), 고지서·미납 문자·편의점 영수증·식은 캔커피·삼각김밥·다 닳은 신발·억지 시각/금액을 절대 넣지 마라.
+2. AI 특유의 시인/작문/대구법 말투 금지: 모든 두 줄을 교과서 대구법으로 맞추지 마라. "~인 것 같아", "~하는 듯해", "~하는 걸까", "~일 뿐이야" 같은 설명투 어미와 억지 교훈 마무리를 금지한다.
+3. 실제 녹음 부스 화법: 비트 틀어놓고 핸드폰 메모장에 뱉듯 조사(은/는/이/가/을/를)를 말하듯 빼고 짧은 단정문·반말 구어체와 직설적 태도로 리듬을 굴려라.
+4. 영어 가사 코드스위칭: ${engSpec.rule}
 5. 금지 상투어: ${banned.join(", ")}
 6. 출력 형식: 제목, [Verse 1], 마디 번호, 괄호 지문, 설명 없이 오직 순수 가사 본문만 출력하라.`;
     }
@@ -3042,23 +2243,16 @@
     function selectRelevantCorpus(keywords, topic) {
       if (!$("useLearnedCheck").checked || !LEARNED_DB.length) return [];
       const pinned = $("pinnedCorpus").value;
-      if (pinned !== "auto") {
-        const found = LEARNED_DB.find(x => x.id === pinned);
-        return found ? [found] : [];
-      }
-      const queryTokens = `${keywords} ${topic}`.toLowerCase().split(/[\s,]+/).filter(Boolean);
-      const scored = LEARNED_DB.map(item => {
+      if (pinned !== "auto") { const f = LEARNED_DB.find(x => x.id === pinned); return f ? [f] : []; }
+      const tokens = `${keywords} ${topic}`.toLowerCase().split(/[\s,]+/).filter(Boolean);
+      return LEARNED_DB.map(item => {
         let score = 1;
         const blob = `${item.title} ${(item.tags || []).join(" ")} ${item.rawText || ""}`.toLowerCase();
-        queryTokens.forEach(tok => { if (blob.includes(tok)) score += 3; });
+        tokens.forEach(tok => { if (blob.includes(tok)) score += 3; });
         return { item, score };
-      });
-      return scored.sort((a, b) => b.score - a.score).slice(0, 2).map(s => s.item);
+      }).sort((a, b) => b.score - a.score).slice(0, 2).map(s => s.item);
     }
 
-    /* =========================================================================
-       6. AI ENGINE CALLERS (GEMINI / OPENAI / WEBLLM)
-    ========================================================================= */
     async function callAI(systemPrompt, userPrompt, signal) {
       const provider = $("provider").value;
       const temp = Math.min(1.2, Math.max(0.2, Number($("temperature").value) || 0.90));
@@ -3067,24 +2261,12 @@
         const apiKey = $("geminiKey").value.trim();
         const model = ($("geminiModel").value.trim() || "gemini-3.5-flash-lite").replace(/^models\//, "");
         if (!apiKey) throw new Error("03 SETUP 탭에서 GEMINI API KEY를 입력해 주세요.");
-
-        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-        const res = await fetch(endpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          signal,
-          body: JSON.stringify({
-            systemInstruction: { parts: [{ text: systemPrompt }] },
-            contents: [{ role: "user", parts: [{ text: userPrompt }] }],
-            generationConfig: { temperature: temp }
-          })
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+          method: "POST", headers: { "Content-Type": "application/json" }, signal,
+          body: JSON.stringify({ systemInstruction: { parts: [{ text: systemPrompt }] }, contents: [{ role: "user", parts: [{ text: userPrompt }] }], generationConfig: { temperature: temp } })
         });
-
         const data = await res.json().catch(() => ({}));
-        if (!res.ok) {
-          const msg = data?.error?.message || `HTTP ${res.status}`;
-          throw new Error(`GEMINI ERR (${res.status}): ${msg}`);
-        }
+        if (!res.ok) throw new Error(`GEMINI ERR (${res.status}): ${data?.error?.message || res.statusText}`);
         return data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || "";
       }
 
@@ -3093,28 +2275,12 @@
         const apiKey = $("openaiKey").value.trim();
         const model = $("openaiModel").value.trim() || "gpt-4o-mini";
         if (!apiKey) throw new Error("03 SETUP 탭에서 API KEY를 입력해 주세요.");
-
         const res = await fetch(baseUrl, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${apiKey}`
-          },
-          signal,
-          body: JSON.stringify({
-            model,
-            temperature: temp,
-            messages: [
-              { role: "system", content: systemPrompt },
-              { role: "user", content: userPrompt }
-            ]
-          })
+          method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` }, signal,
+          body: JSON.stringify({ model, temperature: temp, messages: [{ role: "system", content: systemPrompt }, { role: "user", content: userPrompt }] })
         });
-
         const data = await res.json().catch(() => ({}));
-        if (!res.ok) {
-          throw new Error(`API ERR (${res.status}): ${data?.error?.message || res.statusText}`);
-        }
+        if (!res.ok) throw new Error(`API ERR (${res.status}): ${data?.error?.message || res.statusText}`);
         return data?.choices?.[0]?.message?.content?.trim() || "";
       }
 
@@ -3123,46 +2289,23 @@
         if (!webllmEngine || currentWebllmModel !== modelId) {
           showProgress("INIT WEBLLM ENGINE...");
           const webllm = await import("https://esm.run/@mlc-ai/web-llm");
-          webllmEngine = await webllm.CreateMLCEngine(modelId, {
-            initProgressCallback: (p) => showProgress(`WEBLLM: ${p.text || ""}`)
-          });
+          webllmEngine = await webllm.CreateMLCEngine(modelId, { initProgressCallback: (p) => showProgress(`WEBLLM: ${p.text || ""}`) });
           currentWebllmModel = modelId;
         }
         const reply = await webllmEngine.chat.completions.create({
-          messages: [
-            { role: "system", content: systemPrompt },
-            { role: "user", content: userPrompt }
-          ],
-          temperature: temp
+          messages: [{ role: "system", content: systemPrompt }, { role: "user", content: userPrompt }], temperature: temp
         });
         return reply?.choices?.[0]?.message?.content?.trim() || "";
       }
     }
 
     /* =========================================================================
-       7. 3-STEP VERSE PRODUCTION PIPELINE
+       6. 3-STEP VERSE PRODUCTION PIPELINE
     ========================================================================= */
-    function showProgress(msg) {
-      const box = $("progressBox");
-      box.textContent = msg;
-      box.classList.add("show");
-    }
-
-    function hideProgress() {
-      $("progressBox").classList.remove("show");
-    }
-
-    function showError(msg) {
-      const box = $("errorBox");
-      box.textContent = msg;
-      box.classList.add("show");
-    }
-
-    function clearMessages() {
-      hideProgress();
-      $("errorBox").classList.remove("show");
-      $("studioInfoBox").classList.remove("show");
-    }
+    const showProgress = (msg) => { $("progressBox").textContent = msg; $("progressBox").classList.add("show"); };
+    const hideProgress = () => $("progressBox").classList.remove("show");
+    const showError = (msg) => { $("errorBox").textContent = msg; $("errorBox").classList.add("show"); };
+    const clearMessages = () => { hideProgress(); $("errorBox").classList.remove("show"); $("studioInfoBox").classList.remove("show"); };
 
     async function generateVerse() {
       clearMessages();
@@ -3178,123 +2321,59 @@
       const humanizeOn = $("humanizeMode").checked;
       const threeStep = $("threeStepMode").checked && $("provider").value !== "webllm";
 
-      const currentBeatPreset = AutoBeatMachine.presets[AutoBeatMachine.currentBeat];
-      const currentBpm = Number($("drumBpm").value) || 92;
-      const beatContext = `${currentBeatPreset ? currentBeatPreset.name : "붐뱁"} / ${currentBpm} BPM`;
+      const preset = AutoBeatMachine.presets[AutoBeatMachine.currentBeat];
+      const currentBpm = Number($("drumBpm").value) || 90;
+      const beatContext = `${preset ? preset.name : "JAZZY BOOM BAP"} / ${currentBpm} BPM`;
 
       const matchedCorpus = selectRelevantCorpus(keywords, topic);
       const cleanPrinciples = sanitizeKnowledgeForPrompt(KNOWLEDGE_DB);
       const principlesText = cleanPrinciples.map(k => `- [${k.title}] ${k.application}`).join("\n");
       const corpusText = matchedCorpus.length
-        ? matchedCorpus.map(c =>
-            `[참고 스타일: ${c.title} / 평균 ${c.avgSyllables}음절 / 모음축: ${(c.topVowelAxes || []).join(",")}${c.note ? ` / 메모: ${c.note}` : ""}]\n말투·호흡 참고(구절 베끼지 말고 어투와 리듬만 흡수):\n${(c.sampleLines || []).slice(0, 6).join("\n")}`
-          ).join("\n\n")
+        ? matchedCorpus.map(c => `[참고 스타일: ${c.title} / 평균 ${c.avgSyllables}음절 / 모음축: ${(c.topVowelAxes || []).join(",")}${c.note ? ` / 메모: ${c.note}` : ""}]\n말투·호흡 참고(구절 베끼지 말고 어투와 리듬만 흡수):\n${(c.sampleLines || []).slice(0, 6).join("\n")}`).join("\n\n")
         : "없음 (현역 국힙 스튜디오 톤 적용)";
 
       $("knowledgeView").textContent = `PRINCIPLES (${cleanPrinciples.length}):\n${principlesText}\n\nENG MIX: ${engSpec.label}\nBEAT: ${beatContext}\n\nSTYLE DB:\n${corpusText}`;
 
-      const humanizeRules = buildHumanizeDirectives(humanizeOn, $("avoid").value, engSpec);
-      const sysPrompt = `너는 한국 힙합 씬에서 실제로 비트 위에 가사를 쓰는 현역 래퍼이자 고스트라이터다. 작문이나 시가 아니라, 실제 마이크 앞에서 뱉었을 때 가장 쿨하고 자연스럽게 꽂히는 날것의 국힙 가사만 쓴다.\n${humanizeRules}\n\n[핵심 작사 원칙]\n${principlesText}`;
+      const sysPrompt = `너는 한국 힙합 씬에서 실제로 비트 위에 가사를 쓰는 현역 래퍼이자 고스트라이터다. 작문이나 시가 아니라, 실제 마이크 앞에서 뱉었을 때 가장 쿨하고 자연스럽게 꽂히는 날것의 국힙 가사만 쓴다.\n${buildHumanizeDirectives(humanizeOn, $("avoid").value, engSpec)}\n\n[핵심 작사 원칙]\n${principlesText}`;
 
       abortController = new AbortController();
       $("generateBtn").disabled = true;
       $("stopBtn").disabled = false;
 
       try {
-        let blueprint = "";
         let finalLyrics = "";
-
         if (threeStep) {
           showProgress("[1/3] BLUEPRINT // ATTITUDE & RHYME AXES");
-          const step1Prompt = `
-다음 조건으로 ${bars}마디 국힙 벌스의 핵심 방향(화자 태도, 메인 한·영 라임 축 3~4개, 4마디별 텐션 변화)만 짧게 메모해라.
-주의: 제시어와 주제에 없는 뜬금없는 지명·고지서·편의점 소품 등은 절대 기획하지 마라.
-- 제시어: ${keywords || "자유"}
-- 주제/상황: ${topic || "제시어 기반 태도와 바이브"}
-- 장르/분위기: ${genre} / ${mood}
-- 현재 재생 비트 기준: ${beatContext}
-- 전개 방식: ${story}
-- 영어 믹스: ${engSpec.label}
-- 한 줄 호흡: ${breathSpec.label}
-- 참고 학습 DB:\n${corpusText}`;
-          blueprint = await callAI(sysPrompt, step1Prompt, abortController.signal);
+          const blueprint = await callAI(sysPrompt, `다음 조건으로 ${bars}마디 국힙 벌스의 핵심 방향(화자 태도, 메인 한·영 라임 축 3~4개, 4마디별 텐션 변화)만 짧게 메모해라.\n주의: 제시어와 주제에 없는 뜬금없는 지명·고지서·편의점 소품 등은 절대 기획하지 마라.\n- 제시어: ${keywords || "자유"}\n- 주제/상황: ${topic || "제시어 기반 태도와 바이브"}\n- 장르/분위기: ${genre} / ${mood}\n- 비트 기준: ${beatContext}\n- 전개: ${story}\n- 영어 믹스: ${engSpec.label}\n- 한 줄 호흡: ${breathSpec.label}\n- 참고 DB:\n${corpusText}`, abortController.signal);
           $("planView").textContent = blueprint;
 
           showProgress("[2/3] DRAFTING // FLOW & CODE-SWITCHING");
-          const step2Prompt = `
-아래 메모를 바탕으로 ${beatContext} 비트 위에 바로 뱉을 수 있는 정확히 ${bars}줄(${bars}마디)의 국힙 벌스 초안을 작성해라.
-[필수 규칙]
-1. ${breathSpec.rule}
-2. ${engSpec.rule}
-3. 라임 밀도: ${rhyme}
-4. 제시어(${keywords})는 자연스럽게 녹이되, 주제와 무관한 뜬금없는 역 이름·고지서·영수증·사물 나열은 절대 금지.
-5. 4마디마다 빈 줄(엔터 1번)로 연을 구분해 총 ${bars}줄을 맞춰라.
-6. 가사 본문 외 어떤 제목, 설명, 번호도 쓰지 마라.
-
-[태도·라임 메모]
-${blueprint}
-
-[참고 스타일]
-${corpusText}`;
-          const draft = await callAI(sysPrompt, step2Prompt, abortController.signal);
+          const draft = await callAI(sysPrompt, `아래 메모를 바탕으로 ${beatContext} 비트 위에 바로 뱉을 수 있는 정확히 ${bars}줄(${bars}마디) 국힙 벌스 초안을 작성해라.\n1. ${breathSpec.rule}\n2. ${engSpec.rule}\n3. 라임 밀도: ${rhyme}\n4. 제시어(${keywords})는 자연스럽게 녹이되 주제와 무관한 역 이름·고지서·영수증·사물 나열 금지.\n5. 4마디마다 빈 줄로 구분해 총 ${bars}줄, 가사 본문 외 출력 금지.\n\n[메모]\n${blueprint}\n\n[참고 스타일]\n${corpusText}`, abortController.signal);
 
           showProgress("[3/3] MASTERING // RAW FILTER & RHYME AUDIT");
-          const step3Prompt = `
-너는 프로듀서이자 까다로운 A&R이다. 아래 초안을 실제 래퍼가 쓴 것처럼 들리도록 싹 뜯어고쳐라.
-[최종 검열 체크리스트]
-1. 갑툭튀 사물/지명 제거: 주제와 상관없이 갑자기 튀어나온 지명(역 이름 등), 미납 고지서, 영수증, 식은 커피, 억지 숫자 같은 AI식 찌질한 디테일이 단 하나라도 있으면 즉시 삭제하고 화자의 태도·감정·움직임으로 바꿔라.
-2. AI 말투/대구법 파괴: 문어체, 번역투, 일기장 설명충(~것 같아, ~듯해, ~걸까), 기계적으로 똑같은 문장 구조 반복을 전부 실제 구어체 컷과 쿨한 어투로 교체해라.
-3. 영어 믹스 점검: ${engSpec.rule} 영어가 아예 없거나 너무 적다면, 흐름과 라임이 딱 붙는 자리에 세련된 짧은 영어 구절·단어를 자연스럽게 섞어라.
-4. 길이·호흡 압축: ${breathSpec.rule} 정확히 ${bars}줄(4마디마다 빈 줄)을 유지하고 오직 최종 가사만 출력해라.
-
-[초안]
-${draft}`;
-          finalLyrics = await callAI(sysPrompt, step3Prompt, abortController.signal);
+          finalLyrics = await callAI(sysPrompt, `너는 까다로운 A&R이다. 아래 초안을 실제 래퍼가 쓴 것처럼 뜯어고쳐라.\n1. 주제와 무관한 지명·고지서·영수증·식은 커피·억지 숫자가 있으면 삭제하고 태도·감정·움직임으로 교체.\n2. 문어체·번역투·설명충(~것 같아/~듯해/~걸까)·기계적 대구법을 구어체 컷과 쿨한 어투로 교체.\n3. 영어 믹스 점검: ${engSpec.rule}\n4. 길이·호흡: ${breathSpec.rule} 정확히 ${bars}줄(4마디마다 빈 줄), 오직 최종 가사만 출력.\n\n[초안]\n${draft}`, abortController.signal);
         } else {
           showProgress("GENERATING // SINGLE PASS");
           $("planView").textContent = "SINGLE PASS MODE";
-          const directPrompt = `
-${beatContext} 비트 위에 뱉을 정확히 ${bars}줄(${bars}마디)의 국힙 벌스를 작성해라.
-- 제시어: ${keywords || "자유"}
-- 주제/맥락: ${topic || "제시어 기반 태도와 바이브"}
-- 장르/분위기: ${genre} / ${mood}
-- 전개 방식: ${story}
-- 라임 밀도: ${rhyme}
-- 길이 제한: ${breathSpec.rule}
-- 영어 믹스: ${engSpec.rule}
-- 주제에 없는 뜬금없는 역 이름·고지서·영수증·생활 소품 억지 나열 금지.
-- 4마디마다 빈 줄로 구분하고, 가사 본문 외 어떤 말도 출력하지 마라.
-
-[참고 스타일]
-${corpusText}`;
-          finalLyrics = await callAI(sysPrompt, directPrompt, abortController.signal);
+          finalLyrics = await callAI(sysPrompt, `${beatContext} 비트 위에 뱉을 정확히 ${bars}줄(${bars}마디) 국힙 벌스를 작성해라.\n- 제시어: ${keywords || "자유"}\n- 주제/맥락: ${topic || "제시어 기반 태도와 바이브"}\n- 장르/분위기: ${genre} / ${mood}\n- 전개: ${story}\n- 라임: ${rhyme}\n- 호흡: ${breathSpec.rule}\n- 영어 믹스: ${engSpec.rule}\n- 뜬금없는 지명·고지서·영수증 나열 금지, 4마디마다 빈 줄, 가사 본문만 출력.\n\n[참고 스타일]\n${corpusText}`, abortController.signal);
         }
 
         finalLyrics = finalLyrics
           .replace(/^```[\s\S]*?\n|```$/g, "")
           .split(/\r?\n/)
-          .map(line => line.replace(/^\s*(\[.*?\]|\d+[\.\)]\s*)/, "").trim())
-          .join("\n")
-          .replace(/\n{3,}/g, "\n\n")
-          .trim();
+          .map(l => l.replace(/^\s*(\[.*?\]|\d+[\.\)]\s*)/, "").trim())
+          .join("\n").replace(/\n{3,}/g, "\n\n").trim();
 
         LAST_GENERATED_VERSE = finalLyrics;
         renderPrompterLyrics(finalLyrics);
 
         const actualLines = finalLyrics.split(/\r?\n/).filter(Boolean);
-        const avgSyl = actualLines.length
-          ? Math.round(actualLines.map(countApproxLineSyllables).reduce((a, b) => a + b, 0) / actualLines.length)
-          : 0;
+        const avgSyl = actualLines.length ? Math.round(actualLines.map(countApproxLineSyllables).reduce((a, b) => a + b, 0) / actualLines.length) : 0;
         const engLineCount = actualLines.filter(l => /[A-Za-z]{2,}/.test(l)).length;
-
         $("verseMeta").textContent = `${actualLines.length} BARS // AVG ${avgSyl} SYL // ENG ${engLineCount}/${actualLines.length} // ${currentBpm} BPM`;
         $("learnFromOutputBtn").disabled = false;
       } catch (err) {
-        if (err.name === "AbortError") {
-          showError("ABORTED");
-        } else {
-          showError(err.message || "GENERATION ERROR");
-        }
+        showError(err.name === "AbortError" ? "ABORTED" : (err.message || "GENERATION ERROR"));
       } finally {
         hideProgress();
         $("generateBtn").disabled = false;
@@ -3304,7 +2383,7 @@ ${corpusText}`;
     }
 
     /* =========================================================================
-       8. SETTINGS, DISPLAY & EVENT BINDINGS
+       7. SETTINGS, KNOB SYNC & EVENT BINDINGS
     ========================================================================= */
     function updateEngineBadge() {
       const p = $("provider").value;
@@ -3326,15 +2405,23 @@ ${corpusText}`;
 
     function applyVisualSettings() {
       const bright = $("bgBrightness").value;
-      const alpha = (Number($("panelOpacity").value) / 100).toFixed(2);
+      const opVal = $("panelOpacity").value;
+      const alpha = (Number(opVal) / 100).toFixed(2);
       const alpha2 = Math.min(0.96, Number(alpha) + 0.1).toFixed(2);
       $("bgBrightnessVal").textContent = `${bright}%`;
-      $("panelOpacityVal").textContent = `${$("panelOpacity").value}%`;
+      $("panelOpacityVal").textContent = `${opVal}%`;
       document.documentElement.style.setProperty("--bg-brightness", `${bright}%`);
       document.documentElement.style.setProperty("--panel-alpha", alpha);
       document.documentElement.style.setProperty("--panel-2-alpha", alpha2);
       safeStorage.set("gs_bg_bright", bright);
-      safeStorage.set("gs_panel_opacity", $("panelOpacity").value);
+      safeStorage.set("gs_panel_opacity", opVal);
+    }
+
+    function setDrumBpm(val) {
+      const clamped = Math.min(180, Math.max(60, Math.round(Number(val) || 90)));
+      $("drumBpm").value = clamped;
+      $("bpmLabel").textContent = `${clamped} BPM`;
+      if (KNOBS.bpmKnob) KNOBS.bpmKnob.set(clamped, false);
     }
 
     function loadSavedSettings() {
@@ -3349,39 +2436,36 @@ ${corpusText}`;
       $("openaiBaseUrl").value = safeStorage.get("gs_openai_url") || "https://api.openai.com/v1/chat/completions";
       $("openaiKey").value = safeStorage.get("gs_openai_key") || "";
       $("openaiModel").value = safeStorage.get("gs_openai_model") || "gpt-4o-mini";
-      $("temperature").value = safeStorage.get("gs_temp") || "0.90";
+
+      const savedTemp = Number(safeStorage.get("gs_temp") || 0.90);
+      $("temperature").value = savedTemp.toFixed(2);
+      $("tempVal").textContent = savedTemp.toFixed(2);
+      if (KNOBS.tempKnob) KNOBS.tempKnob.set(savedTemp, false);
 
       $("sbUrl").value = safeStorage.get("gs_sb_url") || DEFAULT_SUPABASE_URL;
       $("sbKey").value = safeStorage.get("gs_sb_key") || DEFAULT_SUPABASE_ANON_KEY;
 
-      const bright = safeStorage.get("gs_bg_bright") || "72";
-      const opacity = safeStorage.get("gs_panel_opacity") || "68";
+      const bright = Number(safeStorage.get("gs_bg_bright") || 72);
+      const opacity = Number(safeStorage.get("gs_panel_opacity") || 68);
       $("bgBrightness").value = bright;
       $("panelOpacity").value = opacity;
+      if (KNOBS.brightKnob) KNOBS.brightKnob.set(bright, false);
+      if (KNOBS.opacityKnob) KNOBS.opacityKnob.set(opacity, false);
       applyVisualSettings();
 
       const customBg = safeStorage.get("gs_custom_bg");
-      if (customBg) {
-        document.documentElement.style.setProperty("--bg-image", `url("${customBg}")`);
-      }
-
+      if (customBg) document.documentElement.style.setProperty("--bg-image", `url("${customBg}")`);
       updateEngineBadge();
     }
 
     async function loadKnowledgeFile() {
       try {
         const res = await fetch("./knowledge.json", { cache: "no-store" });
-        if (res.ok) {
-          const data = await res.json();
-          if (Array.isArray(data) && data.length) {
-            KNOWLEDGE_DB = data;
-          }
-        }
+        if (res.ok) { const data = await res.json(); if (Array.isArray(data) && data.length) KNOWLEDGE_DB = data; }
       } catch (_) {}
       const cleanCount = sanitizeKnowledgeForPrompt(KNOWLEDGE_DB).length;
-      const kbBadge = $("kbBadge");
-      kbBadge.className = "badge ok";
-      kbBadge.innerHTML = `<span class="dot"></span>KB: ${cleanCount}`;
+      $("kbBadge").className = "badge ok";
+      $("kbBadge").innerHTML = `<span class="dot"></span>KB: ${cleanCount}`;
       $("kbDetailStatus").textContent = `${cleanCount}/${KNOWLEDGE_DB.length} ACTIVE`;
     }
 
@@ -3390,40 +2474,46 @@ ${corpusText}`;
       document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === `tab-${tabName}`));
     }
 
-    function setDrumBpm(val) {
-      const clamped = Math.min(180, Math.max(60, Number(val) || 92));
-      $("drumBpm").value = clamped;
-      $("bpmLabel").textContent = `${clamped} BPM`;
-    }
-
     function syncBeatToFormIfIdle() {
       if (AutoBeatMachine.isPlaying) return;
-      const g = $("genre").value || "";
-      const m = $("mood").value || "";
+      const g = $("genre").value || "", m = $("mood").value || "";
       const isDark = m.includes("거칠") || m.includes("쓸쓸") || m.includes("냉소");
-      if (g.includes("트랩") || g.includes("드릴")) {
-        AutoBeatMachine.selectBeat(isDark ? "dark_trap" : "bright_trap", true);
-      } else {
-        AutoBeatMachine.selectBeat(isDark ? "dark_boombap" : "bright_boombap", true);
-      }
+      if (g.includes("트랩") || g.includes("드릴")) AutoBeatMachine.selectBeat(isDark ? "dark_trap" : "bright_trap", true);
+      else AutoBeatMachine.selectBeat(isDark ? "dark_boombap" : "bright_boombap", true);
     }
 
     document.addEventListener("DOMContentLoaded", async () => {
+      // Initialize All Analog Rotary Knobs
+      initAnalogKnob("bpmKnob", { min: 60, max: 180, step: 1, value: 90, defaultVal: 90, onChange: (v) => setDrumBpm(v) });
+      initAnalogKnob("volKnob", {
+        min: 0, max: 100, step: 1, value: 85, defaultVal: 85,
+        onChange: (v) => { $("abmVolume").value = v; $("volLabel").textContent = `${v}%`; AutoBeatMachine.setVolume(v); }
+      });
+      initAnalogKnob("tempKnob", {
+        min: 0.2, max: 1.2, step: 0.05, value: 0.90, defaultVal: 0.90, decimals: 2,
+        onChange: (v) => { $("temperature").value = v.toFixed(2); $("tempVal").textContent = v.toFixed(2); }
+      });
+      initAnalogKnob("brightKnob", {
+        min: 30, max: 100, step: 1, value: 72, defaultVal: 72,
+        onChange: (v) => { $("bgBrightness").value = v; applyVisualSettings(); }
+      });
+      initAnalogKnob("opacityKnob", {
+        min: 35, max: 92, step: 1, value: 68, defaultVal: 68,
+        onChange: (v) => { $("panelOpacity").value = v; applyVisualSettings(); }
+      });
+
       AutoBeatMachine.initLeds();
       loadSavedSettings();
       await loadKnowledgeFile();
       await refreshLearnedDB();
 
       // Tabs
-      document.querySelectorAll(".tab-btn").forEach(btn => {
-        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-      });
+      document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
       safeOn("studioOpenTrainerBtn", "click", () => switchTab("trainer"));
 
-      // Segmented Switches (BARS / ENG MIX / BREATH)
+      // Segmented Push-Button Switches
       document.querySelectorAll(".seg-group").forEach(group => {
-        const targetId = group.dataset.target;
-        const hiddenInput = $(targetId);
+        const hiddenInput = $(group.dataset.target);
         group.querySelectorAll(".seg-btn").forEach(btn => {
           btn.addEventListener("click", () => {
             group.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
@@ -3433,21 +2523,12 @@ ${corpusText}`;
         });
       });
 
-      // Auto Beat Machine Events
+      // AUTO BEAT MACHINE Controls
       safeOn("drumToggleBtn", "click", () => AutoBeatMachine.toggle());
-      safeOn("drumBpm", "input", () => setDrumBpm($("drumBpm").value));
       safeOn("bpmDownBtn", "click", () => setDrumBpm(Number($("drumBpm").value) - 1));
       safeOn("bpmUpBtn", "click", () => setDrumBpm(Number($("drumBpm").value) + 1));
-      safeOn("abmVolume", "input", () => AutoBeatMachine.setVolume($("abmVolume").value));
-
-      document.querySelectorAll(".abm-pad").forEach(pad => {
-        pad.addEventListener("click", () => AutoBeatMachine.selectBeat(pad.dataset.beat, true));
-      });
-
-      document.querySelectorAll(".abm-stem-btn").forEach(btn => {
-        btn.addEventListener("click", () => AutoBeatMachine.toggleStem(btn.dataset.stem));
-      });
-
+      document.querySelectorAll(".abm-pad").forEach(pad => pad.addEventListener("click", () => AutoBeatMachine.selectBeat(pad.dataset.beat, true)));
+      document.querySelectorAll(".abm-stem-btn").forEach(btn => btn.addEventListener("click", () => AutoBeatMachine.toggleStem(btn.dataset.stem)));
       safeOn("genre", "change", syncBeatToFormIfIdle);
       safeOn("mood", "change", syncBeatToFormIfIdle);
 
@@ -3461,8 +2542,7 @@ ${corpusText}`;
         document.documentElement.style.setProperty("--lyric-size", `${LYRIC_FONT_REM}rem`);
       });
       safeOn("boothToggleBtn", "click", () => {
-        const ws = $("studioWorkspace");
-        const on = ws.classList.toggle("booth-mode");
+        const on = $("studioWorkspace").classList.toggle("booth-mode");
         $("boothToggleBtn").classList.toggle("active", on);
       });
 
@@ -3494,13 +2574,8 @@ ${corpusText}`;
 
       // Trainer Actions
       safeOn("trainPreviewBtn", "click", () => {
-        const raw = $("trainLyrics").value.trim();
-        const box = $("trainPreviewBox");
-        if (!raw) {
-          box.textContent = "NO LYRICS INPUT";
-          box.classList.add("show");
-          return;
-        }
+        const raw = $("trainLyrics").value.trim(), box = $("trainPreviewBox");
+        if (!raw) { box.textContent = "NO LYRICS INPUT"; box.classList.add("show"); return; }
         const a = analyzeLyricsStructure(raw, $("trainTitle").value.trim());
         box.textContent = `LINES: ${a.lineCount}\nAVG BREATH: ${a.avgSyllables} SYL/L\nVOWEL AXES: ${a.topVowelAxes.join(", ") || "-"}\nKEY TERMS: ${a.signatureWords.join(", ")}`;
         box.classList.add("show");
@@ -3509,84 +2584,62 @@ ${corpusText}`;
       safeOn("trainSaveBtn", "click", async () => {
         $("trainStatusBox").classList.remove("show");
         $("trainErrorBox").classList.remove("show");
-        const title = $("trainTitle").value.trim();
-        const raw = $("trainLyrics").value.trim();
-        const lines = raw.split(/\r?\n/).filter(Boolean);
-        if (!title || lines.length < 2) {
+        const title = $("trainTitle").value.trim(), raw = $("trainLyrics").value.trim();
+        if (!title || raw.split(/\r?\n/).filter(Boolean).length < 2) {
           $("trainErrorBox").textContent = "STYLE LABEL AND AT LEAST 2 LINES REQUIRED";
           $("trainErrorBox").classList.add("show");
           return;
         }
-        const tags = $("trainTags").value.split(",").map(s => s.trim()).filter(Boolean);
-        const note = $("trainNote").value.trim();
-        const analyzed = analyzeLyricsStructure(raw, title, tags, note);
         const item = {
-          id: "lyr_" + Date.now(),
-          created_at: Date.now(),
-          ...analyzed
+          id: "lyr_" + Date.now(), created_at: Date.now(),
+          ...analyzeLyricsStructure(raw, title, $("trainTags").value.split(",").map(s => s.trim()).filter(Boolean), $("trainNote").value.trim())
         };
         await putLocalLyric(item);
         await upsertSupabaseLyric(item).catch(() => {});
         await refreshLearnedDB();
-
-        $("trainTitle").value = "";
-        $("trainTags").value = "";
-        $("trainNote").value = "";
-        $("trainLyrics").value = "";
+        $("trainTitle").value = ""; $("trainTags").value = ""; $("trainNote").value = ""; $("trainLyrics").value = "";
         $("trainPreviewBox").classList.remove("show");
         $("trainStatusBox").textContent = `SAVED // ${title}`;
         $("trainStatusBox").classList.add("show");
       });
 
       safeOn("trainTxtUpload", "change", (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          $("trainLyrics").value = String(reader.result || "");
-          if (!$("trainTitle").value) $("trainTitle").value = file.name.replace(/\.txt$/i, "");
-        };
-        reader.readAsText(file, "UTF-8");
+        const file = e.target.files?.[0]; if (!file) return;
+        const r = new FileReader();
+        r.onload = () => { $("trainLyrics").value = String(r.result || ""); if (!$("trainTitle").value) $("trainTitle").value = file.name.replace(/\.txt$/i, ""); };
+        r.readAsText(file, "UTF-8");
       });
 
       safeOn("dbSearchInput", "input", renderLearnedList);
       safeOn("refreshDbBtn", "click", refreshLearnedDB);
 
       safeOn("exportDbBtn", "click", () => {
-        const blob = new Blob([JSON.stringify(LEARNED_DB, null, 2)], { type: "application/json" });
         const a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
+        a.href = URL.createObjectURL(new Blob([JSON.stringify(LEARNED_DB, null, 2)], { type: "application/json" }));
         a.download = `gangster-lab-db-${new Date().toISOString().slice(0, 10)}.json`;
         a.click();
       });
 
       safeOn("importDbUpload", "change", (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = async () => {
+        const file = e.target.files?.[0]; if (!file) return;
+        const r = new FileReader();
+        r.onload = async () => {
           try {
-            const arr = JSON.parse(String(reader.result || "[]"));
+            const arr = JSON.parse(String(r.result || "[]"));
             if (!Array.isArray(arr)) throw new Error("INVALID BACKUP FORMAT");
             for (const item of arr) {
-              if (item && item.id && item.rawText) {
-                await putLocalLyric(item);
-                await upsertSupabaseLyric(item).catch(() => {});
-              }
+              if (item && item.id && item.rawText) { await putLocalLyric(item); await upsertSupabaseLyric(item).catch(() => {}); }
             }
             await refreshLearnedDB();
             alert(`${arr.length}건 복원 완료`);
-          } catch (err) {
-            alert("RESTORE ERR: " + err.message);
-          }
+          } catch (err) { alert("RESTORE ERR: " + err.message); }
         };
-        reader.readAsText(file, "UTF-8");
+        r.readAsText(file, "UTF-8");
       });
 
       safeOn("exportKbBtn", "click", () => {
-        const blob = new Blob([JSON.stringify(KNOWLEDGE_DB, null, 2)], { type: "application/json" });
         const a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
+        a.href = URL.createObjectURL(new Blob([JSON.stringify(KNOWLEDGE_DB, null, 2)], { type: "application/json" }));
         a.download = "knowledge.json";
         a.click();
       });
@@ -3612,27 +2665,16 @@ ${corpusText}`;
         setTimeout(() => { $("engineSaveMsg").textContent = ""; }, 2400);
       });
 
-      safeOn("bgBrightness", "input", applyVisualSettings);
-      safeOn("panelOpacity", "input", applyVisualSettings);
-
       safeOn("applyBgBtn", "click", () => {
         const url = $("bgUrlInput").value.trim();
-        if (url) {
-          document.documentElement.style.setProperty("--bg-image", `url("${url}")`);
-          safeStorage.set("gs_custom_bg", url);
-        }
+        if (url) { document.documentElement.style.setProperty("--bg-image", `url("${url}")`); safeStorage.set("gs_custom_bg", url); }
       });
 
       safeOn("bgFileUpload", "change", (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          const dataUrl = String(reader.result || "");
-          document.documentElement.style.setProperty("--bg-image", `url("${dataUrl}")`);
-          safeStorage.set("gs_custom_bg", dataUrl);
-        };
-        reader.readAsDataURL(file);
+        const file = e.target.files?.[0]; if (!file) return;
+        const r = new FileReader();
+        r.onload = () => { const u = String(r.result || ""); document.documentElement.style.setProperty("--bg-image", `url("${u}")`); safeStorage.set("gs_custom_bg", u); };
+        r.readAsDataURL(file);
       });
 
       safeOn("resetBgBtn", "click", () => {
@@ -3651,32 +2693,27 @@ ${corpusText}`;
 
       safeOn("syncToCloudBtn", "click", async () => {
         const localItems = await getAllLocalLyrics();
-        let okCount = 0;
-        for (const item of localItems) {
-          if (await upsertSupabaseLyric(item)) okCount++;
-        }
-        $("dbConnMsg").textContent = `SYNCED ${okCount}/${localItems.length} TO CLOUD`;
+        let ok = 0;
+        for (const item of localItems) if (await upsertSupabaseLyric(item)) ok++;
+        $("dbConnMsg").textContent = `SYNCED ${ok}/${localItems.length} TO CLOUD`;
         await refreshLearnedDB();
       });
 
       safeOn("kbManualUpload", "change", (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
+        const file = e.target.files?.[0]; if (!file) return;
+        const r = new FileReader();
+        r.onload = () => {
           try {
-            const parsed = JSON.parse(String(reader.result || "[]"));
+            const parsed = JSON.parse(String(r.result || "[]"));
             if (Array.isArray(parsed) && parsed.length) {
               KNOWLEDGE_DB = parsed;
-              const cleanCount = sanitizeKnowledgeForPrompt(KNOWLEDGE_DB).length;
-              $("kbBadge").innerHTML = `<span class="dot"></span>KB: ${cleanCount}`;
-              $("kbDetailStatus").textContent = `${cleanCount} ACTIVE`;
+              const c = sanitizeKnowledgeForPrompt(KNOWLEDGE_DB).length;
+              $("kbBadge").innerHTML = `<span class="dot"></span>KB: ${c}`;
+              $("kbDetailStatus").textContent = `${c} ACTIVE`;
             }
-          } catch (_) {
-            alert("INVALID JSON");
-          }
+          } catch (_) { alert("INVALID JSON"); }
         };
-        reader.readAsText(file, "UTF-8");
+        r.readAsText(file, "UTF-8");
       });
 
       safeOn("reloadKbBtn", "click", loadKnowledgeFile);
