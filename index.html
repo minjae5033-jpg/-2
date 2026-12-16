@@ -7,18 +7,22 @@
   <style>
     :root {
       --bg: #08090b;
-      --panel: rgba(11, 12, 16, 0.84);
-      --panel-2: rgba(18, 20, 26, 0.9);
-      --border: #323642;
-      --border-strong: #5a6072;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
+      --bg-brightness: 65%;
+      --panel-alpha: 0.62;
+      --panel-2-alpha: 0.72;
+      --panel: rgba(10, 11, 15, var(--panel-alpha));
+      --panel-2: rgba(16, 18, 24, var(--panel-2-alpha));
+      --border: rgba(90, 96, 114, 0.55);
+      --border-strong: rgba(140, 148, 170, 0.75);
+      --text: #f9fafb;
+      --muted: #cbd5e1;
       --accent: #e5a93c;
       --accent-hover: #f2b94e;
       --accent-text: #090a0d;
       --ok: #22c55e;
       --warn: #e5a93c;
       --err: #ef4444;
+      --cloud: #38bdf8;
       --mono: "JetBrains Mono", "Fira Code", Consolas, monospace;
     }
 
@@ -38,7 +42,7 @@
       overflow-x: hidden;
     }
 
-    /* 흑백 스눕독 흡연 배경 레이어 (IMG_0072.jpeg 자동 흑백·고대비 변환) */
+    /* 흑백 스눕독 흡연 배경 레이어 (가시성 향상: brightness 65%, 선명한 고대비) */
     body::before {
       content: "";
       position: fixed;
@@ -51,21 +55,22 @@
         url("./snoop-bg.jpg")
       );
       background-size: cover;
-      background-position: center 22%;
+      background-position: center 20%;
       background-repeat: no-repeat;
-      filter: grayscale(100%) contrast(130%) brightness(38%);
-      transform: scale(1.02);
+      filter: grayscale(100%) contrast(122%) brightness(var(--bg-brightness));
+      transform: scale(1.01);
+      transition: filter 0.2s ease;
     }
 
-    /* 비네팅 & 스튜디오 오버레이 */
+    /* 배경 디테일을 살리는 가벼운 비네팅 오버레이 */
     body::after {
       content: "";
       position: fixed;
       inset: 0;
       z-index: -1;
       background:
-        radial-gradient(circle at 75% 25%, rgba(0, 0, 0, 0.15) 0%, rgba(5, 6, 8, 0.82) 85%),
-        linear-gradient(to bottom, rgba(8, 9, 11, 0.45), rgba(8, 9, 11, 0.88));
+        radial-gradient(circle at 65% 24%, rgba(0, 0, 0, 0.04) 0%, rgba(5, 6, 8, 0.56) 88%),
+        linear-gradient(to bottom, rgba(8, 9, 11, 0.18), rgba(8, 9, 11, 0.58));
       pointer-events: none;
     }
 
@@ -86,7 +91,7 @@
       background: var(--panel);
       border: 1px solid var(--border);
       border-left: 4px solid var(--accent);
-      backdrop-filter: blur(6px);
+      backdrop-filter: blur(3px);
     }
 
     .brand .kicker {
@@ -104,6 +109,7 @@
       font-weight: 800;
       letter-spacing: 0.04em;
       text-transform: uppercase;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
     }
 
     .brand p {
@@ -125,7 +131,7 @@
       gap: 7px;
       padding: 6px 12px;
       font-family: var(--mono);
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       background: var(--panel-2);
       border: 1px solid var(--border);
       color: var(--muted);
@@ -139,33 +145,36 @@
     }
 
     .badge.ok .dot { background: var(--ok); }
+    .badge.cloud .dot { background: var(--cloud); }
     .badge.err .dot { background: var(--err); }
 
     .tabs {
       display: flex;
+      flex-wrap: wrap;
       gap: 0;
       margin-bottom: 18px;
       border-bottom: 1px solid var(--border);
     }
 
     .tab-btn {
-      padding: 11px 20px;
+      padding: 11px 18px;
       border: 1px solid var(--border);
       border-bottom: none;
       margin-right: -1px;
-      background: rgba(12, 13, 17, 0.78);
+      background: rgba(10, 11, 15, 0.64);
       color: var(--muted);
       font-family: var(--mono);
-      font-size: 0.85rem;
+      font-size: 0.83rem;
       font-weight: 700;
       letter-spacing: 0.03em;
       cursor: pointer;
+      backdrop-filter: blur(3px);
       transition: background 0.15s, color 0.15s;
     }
 
     .tab-btn:hover {
       color: var(--text);
-      background: rgba(24, 27, 35, 0.9);
+      background: rgba(24, 27, 35, 0.82);
     }
 
     .tab-btn.active {
@@ -191,7 +200,7 @@
       background: var(--panel);
       border: 1px solid var(--border);
       padding: 22px;
-      backdrop-filter: blur(6px);
+      backdrop-filter: blur(3px);
     }
 
     .card h2 {
@@ -207,6 +216,7 @@
       justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
     }
 
     .small {
@@ -230,10 +240,10 @@
     label {
       display: block;
       font-family: var(--mono);
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 700;
       letter-spacing: 0.03em;
-      color: #d1d5db;
+      color: #e5e7eb;
       margin-bottom: 6px;
       text-transform: uppercase;
     }
@@ -254,9 +264,15 @@
       outline: none;
     }
 
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
     input:focus, select:focus, textarea:focus {
       border-color: var(--accent);
-      background: rgba(24, 27, 36, 0.96);
+      background: rgba(18, 21, 28, 0.88);
     }
 
     textarea {
@@ -283,7 +299,7 @@
       color: var(--accent-text);
       border: 1px solid var(--accent);
       padding: 11px 18px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 800;
       text-transform: uppercase;
     }
@@ -303,7 +319,7 @@
       color: var(--text);
       border: 1px solid var(--border-strong);
       padding: 9px 14px;
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       font-weight: 700;
     }
 
@@ -312,38 +328,58 @@
       color: var(--accent);
     }
 
-    .progress-box, .error-box {
+    button.danger {
+      background: rgba(239, 68, 68, 0.18);
+      color: #fecaca;
+      border: 1px solid var(--err);
+      padding: 5px 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    button.danger:hover:not(:disabled) {
+      background: rgba(239, 68, 68, 0.34);
+    }
+
+    .progress-box, .error-box, .info-box {
       display: none;
       margin-bottom: 14px;
       padding: 12px 14px;
       font-family: var(--mono);
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       white-space: pre-wrap;
     }
 
     .progress-box {
-      background: rgba(229, 169, 60, 0.12);
+      background: rgba(229, 169, 60, 0.16);
       border: 1px solid var(--accent);
       color: #fde68a;
     }
 
     .error-box {
-      background: rgba(239, 68, 68, 0.14);
+      background: rgba(239, 68, 68, 0.18);
       border: 1px solid var(--err);
       color: #fecaca;
     }
 
-    .progress-box.show, .error-box.show { display: block; }
+    .info-box {
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid var(--ok);
+      color: #bbf7d0;
+    }
+
+    .progress-box.show, .error-box.show, .info-box.show { display: block; }
 
     .verse-output {
       min-height: 300px;
       padding: 20px;
-      background: rgba(7, 8, 11, 0.9);
+      background: rgba(7, 8, 11, 0.74);
       border: 1px solid var(--border-strong);
       border-left: 3px solid var(--accent);
       white-space: pre-wrap;
       font-size: 1.02rem;
       line-height: 1.9;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
     }
 
     .verse-output.empty {
@@ -374,7 +410,7 @@
       font-family: var(--mono);
       font-size: 0.81rem;
       font-weight: 700;
-      color: #d1d5db;
+      color: #e5e7eb;
     }
 
     .detail-body {
@@ -390,15 +426,114 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      margin: 10px 0 14px;
+      margin: 8px 0 12px;
       font-size: 0.86rem;
-      color: #d1d5db;
+      color: #e5e7eb;
       cursor: pointer;
       text-transform: none;
       font-family: inherit;
     }
 
     .checkbox-row input { width: auto; accent-color: var(--accent); }
+
+    .studio-db-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      background: rgba(229, 169, 60, 0.1);
+      border: 1px solid rgba(229, 169, 60, 0.45);
+      font-size: 0.82rem;
+    }
+
+    /* ===== 가사 학습 공간 전용 스타일 ===== */
+    .learned-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 12px;
+      max-height: 540px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .learned-item {
+      padding: 14px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+    }
+
+    .learned-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .source-pill {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      margin-left: 6px;
+      background: rgba(56, 189, 248, 0.18);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      color: #7dd3fc;
+      text-transform: uppercase;
+    }
+
+    .source-pill.local {
+      background: rgba(229, 169, 60, 0.18);
+      border-color: rgba(229, 169, 60, 0.5);
+      color: #fde68a;
+    }
+
+    .tag-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 8px;
+    }
+
+    .tag {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border);
+      color: #e5e7eb;
+    }
+
+    .preview-box {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      background: rgba(7, 8, 11, 0.8);
+      border: 1px solid var(--border-strong);
+      font-size: 0.83rem;
+      color: #e5e7eb;
+      white-space: pre-wrap;
+    }
+
+    .preview-box.show { display: block; }
+
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .slider-val {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--accent);
+    }
   </style>
 </head>
 <body>
@@ -407,17 +542,20 @@
       <div class="brand">
         <div class="kicker">PRO LYRIC ENGINE // MONOCHROME EDITION</div>
         <h1>K-HIPHOP VERSE STUDIO</h1>
-        <p>제시어와 서사 맥락을 설계해 한국어 랩 벌스를 작성합니다.</p>
+        <p>제시어와 영구 학습된 나만의 국힙 가사 DB를 결합해 다음 랩 벌스를 작성합니다.</p>
       </div>
       <div class="header-actions">
         <span id="kbBadge" class="badge"><span class="dot"></span>PRINCIPLES: LOADING</span>
+        <span id="dbBadge" class="badge"><span class="dot"></span>MY DB: 0</span>
         <span id="engineBadge" class="badge"><span class="dot"></span>ENGINE: NOT SET</span>
+        <button type="button" id="jumpTrainerBtn" class="primary" style="padding:7px 12px; font-size:0.77rem;">+ TRAIN LYRICS</button>
       </div>
     </header>
 
     <div class="tabs">
       <button type="button" class="tab-btn active" data-tab="studio">01 // VERSE STUDIO</button>
-      <button type="button" class="tab-btn" data-tab="settings">02 // ENGINE &amp; THEME SETUP</button>
+      <button type="button" class="tab-btn" data-tab="trainer">02 // LYRICS TRAINER (가사 학습 DB)</button>
+      <button type="button" class="tab-btn" data-tab="settings">03 // ENGINE &amp; DB SETUP</button>
     </div>
 
     <!-- TAB 1: VERSE STUDIO -->
@@ -425,7 +563,11 @@
       <div class="grid-2">
         <div class="card">
           <h2>INPUT PARAMETERS // 작성 조건</h2>
-          <p class="small">제시어와 상황 설명을 입력한 뒤 [GENERATE VERSE]를 실행하세요.</p>
+
+          <div class="studio-db-strip">
+            <span id="studioDbStripText">내 학습 DB: 확인 중...</span>
+            <button type="button" id="studioOpenTrainerBtn" class="secondary" style="padding:5px 10px; font-size:0.74rem;">가사 학습하러 가기 →</button>
+          </div>
 
           <div class="field">
             <label for="keywords">KEYWORDS // 제시어 (쉼표 구분)</label>
@@ -436,6 +578,18 @@
             <label for="topic">CONTEXT &amp; NARRATIVE // 주제 및 상황 맥락</label>
             <textarea id="topic" placeholder="예: 작업실에서 밤새 녹음하고 첫차 기다리며 느끼는 불안과 확신"></textarea>
           </div>
+
+          <div class="field">
+            <label for="pinnedCorpus">LEARNED DB STYLE // 다음 작사에 반영할 학습 가사 DB</label>
+            <select id="pinnedCorpus">
+              <option value="auto">AUTO MATCH // 내 학습 DB 전체에서 관련 맥락·라임 자동 반영</option>
+            </select>
+          </div>
+
+          <label class="checkbox-row">
+            <input id="useLearnedCheck" type="checkbox" checked />
+            내 학습 DB에 저장된 가사의 라임·음절 호흡·어휘 맥락을 작사에 활용
+          </label>
 
           <div class="field-row">
             <div class="field">
@@ -512,17 +666,19 @@
         <div class="card">
           <h2>
             <span>OUTPUT MONITOR // 생성 결과</span>
-            <div style="display:flex; gap:6px;">
-              <button type="button" id="copyBtn" class="secondary" style="padding:5px 10px; font-size:0.76rem;">COPY</button>
-              <button type="button" id="clearBtn" class="secondary" style="padding:5px 10px; font-size:0.76rem;">RESET</button>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" id="learnFromOutputBtn" class="secondary" style="padding:5px 10px; font-size:0.75rem;" disabled>SAVE TO MY DB</button>
+              <button type="button" id="copyBtn" class="secondary" style="padding:5px 10px; font-size:0.75rem;">COPY</button>
+              <button type="button" id="clearBtn" class="secondary" style="padding:5px 10px; font-size:0.75rem;">RESET</button>
             </div>
           </h2>
 
           <div id="progressBox" class="progress-box"></div>
           <div id="errorBox" class="error-box"></div>
+          <div id="studioInfoBox" class="info-box"></div>
 
           <div id="verseOutput" class="verse-output empty">제시어와 맥락을 입력하고 [GENERATE VERSE]를 누르세요.
-(처음 사용 시 상단 '02 // ENGINE & THEME SETUP' 탭에서 AI API 키 또는 WebLLM을 선택해 주세요.)</div>
+상단 '02 // LYRICS TRAINER' 탭에서 가사를 학습시키면 영구 데이터베이스에 저장되어 다음 작사에 자동 활용됩니다.</div>
 
           <div id="verseMeta" class="meta-bar"></div>
 
@@ -532,14 +688,83 @@
           </details>
 
           <details>
-            <summary>[02] APPLIED PRINCIPLES // 반영된 작사 원칙 보기</summary>
+            <summary>[02] APPLIED LEARNED DB &amp; PRINCIPLES // 반영된 학습 가사 DB 및 원칙 보기</summary>
             <div id="knowledgeView" class="detail-body">아직 검색된 데이터가 없습니다.</div>
           </details>
         </div>
       </div>
     </section>
 
-    <!-- TAB 2: AI ENGINE & BACKGROUND SETTINGS -->
+    <!-- TAB 2: LYRICS CORPUS TRAINER & PERMANENT DB -->
+    <section id="tab-trainer" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>LYRICS TRAINING STUDIO // 가사 학습 및 DB 저장</h2>
+          <p class="small">
+            가사를 입력하면 <strong>원문과 함께 모음 라임 축, 마디당 음절 호흡, 어휘장, 화법 패턴을 분석해 내 영구 데이터베이스에 저장</strong>합니다.
+            저장된 데이터는 다음 벌스 생성 시 자동으로 참고됩니다.
+          </p>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="trainTitle">STYLE / TRACK LABEL // 스타일·곡 이름 (필수)</label>
+              <input id="trainTitle" type="text" placeholder="예: 새벽 서울 붐뱁 스타일 #1" />
+            </div>
+            <div class="field">
+              <label for="trainTags">CONTEXT TAGS // 장르·분위기 태그 (쉼표 구분)</label>
+              <input id="trainTags" type="text" placeholder="예: 붐뱁, 새벽, 고독, 다음절라임" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="trainNote">STYLE MEMO // 강조할 특징 메모 (선택)</label>
+            <input id="trainNote" type="text" placeholder="예: 담담한 구어체 유지, 마지막 두 마디에 반전 펀치라인 배치" />
+          </div>
+
+          <div class="field">
+            <label for="trainLyrics">RAW LYRICS INPUT // 학습시킬 가사 입력 (줄바꿈으로 마디 구분, 최소 2행)</label>
+            <textarea id="trainLyrics" style="min-height: 220px;" placeholder="여기에 학습시킬 가사를 줄바꿈으로 구분해 붙여넣거나 아래 버튼으로 .txt 파일을 불러오세요."></textarea>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" id="trainSaveBtn" class="primary">TRAIN &amp; SAVE TO DB // 학습 후 영구 저장</button>
+            <button type="button" id="trainPreviewBtn" class="secondary">ANALYZE PREVIEW // 분석 미리보기</button>
+            <label class="secondary" style="display:inline-flex; align-items:center; cursor:pointer; margin:0;">
+              LOAD .TXT
+              <input id="trainTxtUpload" type="file" accept=".txt" style="display:none;" />
+            </label>
+          </div>
+
+          <div id="trainPreviewBox" class="preview-box"></div>
+          <div id="trainStatusBox" class="info-box" style="margin-top:12px;"></div>
+          <div id="trainErrorBox" class="error-box" style="margin-top:12px;"></div>
+        </div>
+
+        <div class="card">
+          <h2>
+            <span>MY PERMANENT LYRICS DB // 내 영구 가사 데이터베이스</span>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" id="exportDbBtn" class="secondary" style="padding:5px 9px; font-size:0.73rem;">BACKUP DB</button>
+              <label class="secondary" style="display:inline-flex; align-items:center; cursor:pointer; margin:0; padding:5px 9px; font-size:0.73rem;">
+                RESTORE DB
+                <input id="importDbUpload" type="file" accept=".json" style="display:none;" />
+              </label>
+              <button type="button" id="exportKbBtn" class="secondary" style="padding:5px 9px; font-size:0.73rem;">EXPORT KB</button>
+              <button type="button" id="refreshDbBtn" class="secondary" style="padding:5px 9px; font-size:0.73rem;">REFRESH</button>
+            </div>
+          </h2>
+          <p id="dbSummaryText" class="small">영구 데이터베이스 상태를 확인 중...</p>
+
+          <div class="field">
+            <input id="dbSearchInput" type="text" placeholder="저장된 스타일명, 태그, 가사 키워드 검색..." />
+          </div>
+
+          <div id="learnedList" class="learned-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: AI ENGINE, CLOUD DB & BACKGROUND SETTINGS -->
     <section id="tab-settings" class="tab-panel">
       <div class="grid-2">
         <div class="card">
@@ -604,21 +829,33 @@
         </div>
 
         <div class="card">
-          <h2>BACKGROUND &amp; KNOWLEDGE // 배경 이미지 및 DB</h2>
-          <p class="small">
-            기본 배경은 같은 폴더의 <code>IMG_0072.jpeg</code>를 자동으로 흑백 변환해 표시합니다.
-            다른 사진으로 바꾸려면 아래에 이미지 URL을 입력하거나 로컬 파일을 선택하세요.
-          </p>
+          <h2>BACKGROUND &amp; CLOUD DB // 배경 선명도 및 영구 DB</h2>
 
           <div class="field">
-            <label for="bgUrlInput">CUSTOM BACKGROUND URL // 배경 이미지 주소</label>
-            <input id="bgUrlInput" type="url" placeholder="https://... (비워두면 ./IMG_0072.jpeg 기본 사용)" />
+            <div class="slider-head">
+              <label for="bgBrightness" style="margin:0;">BG BRIGHTNESS // 배경 사진 밝기</label>
+              <span id="bgBrightnessVal" class="slider-val">65%</span>
+            </div>
+            <input id="bgBrightness" type="range" min="30" max="100" step="1" value="65" />
           </div>
 
-          <div class="btn-row" style="margin-bottom:18px;">
-            <button type="button" id="applyBgBtn" class="primary">APPLY BG // 배경 적용</button>
+          <div class="field">
+            <div class="slider-head">
+              <label for="panelOpacity" style="margin:0;">PANEL OPACITY // 패널 불투명도 (낮출수록 배경 잘 보임)</label>
+              <span id="panelOpacityVal" class="slider-val">62%</span>
+            </div>
+            <input id="panelOpacity" type="range" min="35" max="92" step="1" value="62" />
+          </div>
+
+          <div class="field">
+            <label for="bgUrlInput">BACKGROUND URL // 배경 이미지 (기본: ./IMG_0072.jpeg)</label>
+            <input id="bgUrlInput" type="url" placeholder="https://... (비워두면 ./IMG_0072.jpeg 흑백 배경 사용)" />
+          </div>
+
+          <div class="btn-row" style="margin-bottom:16px;">
+            <button type="button" id="applyBgBtn" class="secondary">APPLY BG</button>
             <label class="secondary" style="display:inline-flex; align-items:center; cursor:pointer; margin:0;">
-              LOCAL PHOTO // 내 사진 선택
+              LOCAL PHOTO
               <input id="bgFileUpload" type="file" accept="image/*" style="display:none;" />
             </label>
             <button type="button" id="resetBgBtn" class="secondary">DEFAULT</button>
@@ -626,7 +863,30 @@
 
           <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
 
-          <label>KNOWLEDGE.JSON // 작사 원칙 DB</label>
+          <p class="small">
+            기본적으로 브라우저 영구 DB(<code>IndexedDB</code>)에 자동 저장됩니다.
+            여러 기기에서 영구 동기화하려면 아래에 <strong>Supabase</strong> 정보를 연결하세요.
+          </p>
+
+          <div class="field">
+            <label for="sbUrl">SUPABASE PROJECT URL (선택)</label>
+            <input id="sbUrl" type="url" placeholder="https://xxxxxxxxxxxx.supabase.co" />
+          </div>
+
+          <div class="field">
+            <label for="sbKey">SUPABASE ANON PUBLIC KEY (선택)</label>
+            <input id="sbKey" type="password" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..." />
+          </div>
+
+          <div class="btn-row" style="margin-bottom:10px;">
+            <button type="button" id="saveDbBtn" class="primary">CONNECT DB</button>
+            <button type="button" id="syncToCloudBtn" class="secondary">SYNC LOCAL → CLOUD</button>
+          </div>
+          <div id="dbConnMsg" class="small" style="margin-bottom:14px;"></div>
+
+          <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
+
+          <label>KNOWLEDGE.JSON // 기본 작사 원칙 DB</label>
           <div class="btn-row">
             <label class="secondary" style="display:inline-flex; align-items:center; cursor:pointer; margin:0;">
               LOAD KNOWLEDGE.JSON
@@ -641,6 +901,12 @@
   </div>
 
   <script>
+    // =========================================================
+    // 0. 기본 설정 및 안전한 헬퍼
+    // =========================================================
+    const DEFAULT_SUPABASE_URL = "";
+    const DEFAULT_SUPABASE_ANON_KEY = "";
+
     const $ = (id) => document.getElementById(id);
 
     function safeOn(id, event, handler) {
@@ -693,17 +959,271 @@
       }
     ];
 
-    const ENGINE_STORAGE_KEY = "khiphop_studio_engine_v4";
+    const ENGINE_STORAGE_KEY = "khiphop_studio_engine_v5";
     const BG_STORAGE_KEY = "khiphop_studio_bg_v1";
+    const VISUAL_STORAGE_KEY = "khiphop_studio_visual_v1";
+    const SUPABASE_STORAGE_KEY = "khiphop_studio_supabase_v3";
+    const BACKUP_CORPUS_KEY = "khiphop_studio_corpus_backup_v1";
 
     let knowledgeEntries = [...FALLBACK_KNOWLEDGE];
     let knowledgeLoaded = true;
+    let learnedEntries = [];
+    let activeDbMode = "indexeddb";
     let abortController = null;
     let webllmEngine = null;
     let loadedWebllmModel = null;
 
     // =========================================================
-    // 1. 배경 이미지 적용 (흑백 필터는 CSS body::before에서 자동 처리)
+    // 1. 영구 저장소 어댑터 (IndexedDB + LocalStorage 백업 + Supabase)
+    // =========================================================
+    const IDB_NAME = "KHipHopPermanentLyricsDB";
+    const IDB_STORE = "learned_lyrics";
+
+    function openIDB() {
+      return new Promise((resolve, reject) => {
+        if (typeof indexedDB === "undefined") {
+          reject(new Error("IndexedDB 미지원 환경"));
+          return;
+        }
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) {
+            db.createObjectStore(IDB_STORE, { keyPath: "id" });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function idbGetAll() {
+      try {
+        const db = await openIDB();
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, "readonly");
+          const req = tx.objectStore(IDB_STORE).getAll();
+          req.onsuccess = () => {
+            const rows = (req.result || []).sort((a, b) =>
+              new Date(b.created_at || 0) - new Date(a.created_at || 0)
+            );
+            resolve(rows);
+          };
+          req.onerror = () => reject(req.error);
+        });
+      } catch (_) {
+        try {
+          const fallback = JSON.parse(safeStorage.get(BACKUP_CORPUS_KEY) || "[]");
+          return Array.isArray(fallback) ? fallback : [];
+        } catch (__) {
+          return [];
+        }
+      }
+    }
+
+    async function idbPut(record) {
+      try {
+        const db = await openIDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, "readwrite");
+          tx.objectStore(IDB_STORE).put(record);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch (_) {}
+      try {
+        const all = JSON.parse(safeStorage.get(BACKUP_CORPUS_KEY) || "[]");
+        const filtered = Array.isArray(all) ? all.filter(x => x.id !== record.id) : [];
+        filtered.unshift(record);
+        safeStorage.set(BACKUP_CORPUS_KEY, JSON.stringify(filtered.slice(0, 80)));
+      } catch (_) {}
+      return record;
+    }
+
+    async function idbDelete(id) {
+      try {
+        const db = await openIDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, "readwrite");
+          tx.objectStore(IDB_STORE).delete(id);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch (_) {}
+      try {
+        const all = JSON.parse(safeStorage.get(BACKUP_CORPUS_KEY) || "[]");
+        if (Array.isArray(all)) {
+          safeStorage.set(BACKUP_CORPUS_KEY, JSON.stringify(all.filter(x => x.id !== id)));
+        }
+      } catch (_) {}
+    }
+
+    function getSupabaseConfig() {
+      let saved = {};
+      try {
+        saved = JSON.parse(safeStorage.get(SUPABASE_STORAGE_KEY) || "{}");
+      } catch (_) {}
+      const url = (saved.url || DEFAULT_SUPABASE_URL || "").trim().replace(/\/+$/, "");
+      const key = (saved.key || DEFAULT_SUPABASE_ANON_KEY || "").trim();
+      return { url, key, enabled: Boolean(url && key) };
+    }
+
+    async function sbRequest(path, options = {}, overrideCfg = null) {
+      const cfg = overrideCfg || getSupabaseConfig();
+      if (!cfg.url || !cfg.key) throw new Error("Supabase URL과 Key가 설정되지 않았습니다.");
+      const res = await fetch(`${cfg.url}/rest/v1/${path}`, {
+        ...options,
+        headers: {
+          "apikey": cfg.key,
+          "Authorization": `Bearer ${cfg.key}`,
+          "Content-Type": "application/json",
+          ...(options.headers || {})
+        }
+      });
+      const text = await res.text();
+      let data = null;
+      try { data = text ? JSON.parse(text) : null; } catch (_) { data = text; }
+      if (!res.ok) {
+        const msg = (data && (data.message || data.hint || data.error_description)) || `HTTP ${res.status}`;
+        throw new Error(`Supabase 오류: ${msg}`);
+      }
+      return data;
+    }
+
+    const DBManager = {
+      async loadAll() {
+        const cfg = getSupabaseConfig();
+        if (cfg.enabled) {
+          try {
+            const rows = await sbRequest("learned_lyrics?select=*&order=created_at.desc");
+            activeDbMode = "supabase";
+            learnedEntries = (rows || []).map(r => ({
+              ...r,
+              category: "learned_context",
+              tags: Array.isArray(r.tags) ? r.tags : [],
+              _source: "cloud"
+            }));
+            return learnedEntries;
+          } catch (err) {
+            console.warn("Supabase 연결 실패 -> 로컬 영구 DB(IndexedDB)로 전환:", err);
+            activeDbMode = "indexeddb";
+          }
+        } else {
+          activeDbMode = "indexeddb";
+        }
+
+        const localRows = await idbGetAll();
+        learnedEntries = localRows.map(r => ({
+          ...r,
+          category: "learned_context",
+          tags: Array.isArray(r.tags) ? r.tags : [],
+          _source: "local"
+        }));
+        return learnedEntries;
+      },
+
+      async save(record) {
+        const cfg = getSupabaseConfig();
+        if (cfg.enabled) {
+          const payload = {
+            title: record.title,
+            tags: record.tags,
+            raw_lyrics: record.raw_lyrics,
+            knowledge: record.knowledge,
+            application: record.application,
+            avg_syllables: record.avg_syllables,
+            line_count: record.line_count
+          };
+          const inserted = await sbRequest("learned_lyrics", {
+            method: "POST",
+            headers: { "Prefer": "return=representation" },
+            body: JSON.stringify(payload)
+          });
+          const savedRow = Array.isArray(inserted) ? inserted[0] : inserted;
+          const normalized = {
+            ...savedRow,
+            category: "learned_context",
+            tags: Array.isArray(savedRow.tags) ? savedRow.tags : record.tags,
+            _source: "cloud"
+          };
+          await idbPut(normalized);
+          learnedEntries.unshift(normalized);
+          activeDbMode = "supabase";
+          return { saved: normalized, mode: "supabase" };
+        }
+
+        const localRec = {
+          ...record,
+          id: "local-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7),
+          category: "learned_context",
+          created_at: new Date().toISOString(),
+          _source: "local"
+        };
+        await idbPut(localRec);
+        learnedEntries.unshift(localRec);
+        activeDbMode = "indexeddb";
+        return { saved: localRec, mode: "indexeddb" };
+      },
+
+      async remove(id) {
+        const cfg = getSupabaseConfig();
+        if (cfg.enabled && activeDbMode === "supabase") {
+          await sbRequest(`learned_lyrics?id=eq.${encodeURIComponent(id)}`, { method: "DELETE" });
+        }
+        await idbDelete(id);
+        learnedEntries = learnedEntries.filter(item => item.id !== id);
+      },
+
+      async importRecords(records) {
+        let added = 0;
+        for (const item of records) {
+          if (!item || !item.title || (!item.raw_lyrics && !item.knowledge)) continue;
+          const rec = {
+            title: String(item.title),
+            tags: Array.isArray(item.tags) ? item.tags : ["국힙", "복원됨"],
+            raw_lyrics: String(item.raw_lyrics || ""),
+            knowledge: String(item.knowledge || ""),
+            application: String(item.application || ""),
+            avg_syllables: Number(item.avg_syllables) || 14,
+            line_count: Number(item.line_count) || (String(item.raw_lyrics || "").split("\n").filter(Boolean).length || 0)
+          };
+          await this.save(rec);
+          added++;
+        }
+        return added;
+      },
+
+      async syncLocalToCloud() {
+        const cfg = getSupabaseConfig();
+        if (!cfg.enabled) throw new Error("먼저 Supabase URL과 Anon Key를 입력해 연결하세요.");
+        const localRows = await idbGetAll();
+        const unsynced = localRows.filter(r => r._source === "local" || String(r.id).startsWith("local-"));
+        if (!unsynced.length) return 0;
+
+        let count = 0;
+        for (const row of unsynced) {
+          await sbRequest("learned_lyrics", {
+            method: "POST",
+            body: JSON.stringify({
+              title: row.title,
+              tags: Array.isArray(row.tags) ? row.tags : [],
+              raw_lyrics: row.raw_lyrics || "",
+              knowledge: row.knowledge || "",
+              application: row.application || "",
+              avg_syllables: row.avg_syllables || 0,
+              line_count: row.line_count || 0
+            })
+          });
+          await idbDelete(row.id);
+          count++;
+        }
+        await this.loadAll();
+        return count;
+      }
+    };
+
+    // =========================================================
+    // 2. 배경 이미지 및 시각 선명도 조절
     // =========================================================
     function applyCustomBackground(src) {
       const clean = String(src || "").trim();
@@ -715,9 +1235,45 @@
       document.documentElement.style.setProperty("--bg-image", `url("${safeCssUrl}")`);
     }
 
+    function applyVisualSettings(brightnessPct, panelPct) {
+      const b = Math.min(100, Math.max(30, parseInt(brightnessPct, 10) || 65));
+      const p = Math.min(92, Math.max(35, parseInt(panelPct, 10) || 62));
+      const p2 = Math.min(95, p + 10);
+      document.documentElement.style.setProperty("--bg-brightness", `${b}%`);
+      document.documentElement.style.setProperty("--panel-alpha", (p / 100).toFixed(2));
+      document.documentElement.style.setProperty("--panel-2-alpha", (p2 / 100).toFixed(2));
+
+      if ($("bgBrightness")) $("bgBrightness").value = String(b);
+      if ($("bgBrightnessVal")) $("bgBrightnessVal").textContent = `${b}%`;
+      if ($("panelOpacity")) $("panelOpacity").value = String(p);
+      if ($("panelOpacityVal")) $("panelOpacityVal").textContent = `${p}%`;
+    }
+
+    function saveVisualSettings() {
+      const b = $("bgBrightness") ? $("bgBrightness").value : "65";
+      const p = $("panelOpacity") ? $("panelOpacity").value : "62";
+      applyVisualSettings(b, p);
+      safeStorage.set(VISUAL_STORAGE_KEY, JSON.stringify({ brightness: Number(b), panelOpacity: Number(p) }));
+    }
+
     // =========================================================
-    // 2. 한국어 토큰화 및 지식 검색
+    // 3. 한국어 토큰화 & 국힙 가사 맥락/라임 분석기
     // =========================================================
+    const KOREAN_VOWELS = [
+      "ㅏ","ㅐ","ㅑ","ㅒ","ㅓ","ㅔ","ㅕ","ㅖ","ㅗ","ㅘ","ㅙ",
+      "ㅚ","ㅛ","ㅜ","ㅝ","ㅞ","ㅟ","ㅠ","ㅡ","ㅢ","ㅣ"
+    ];
+    const VOWEL_NORM = {
+      "ㅐ": "ㅔ", "ㅒ": "ㅖ", "ㅙ": "ㅔ", "ㅞ": "ㅔ", "ㅚ": "ㅔ",
+      "ㅘ": "ㅏ", "ㅝ": "ㅓ", "ㅟ": "ㅣ", "ㅢ": "ㅣ"
+    };
+    const STOPWORDS = new Set([
+      "나는","내가","너는","네가","우리","그냥","정말","진짜","너무","많이","다시",
+      "계속","항상","모든","지금","여기","저기","거기","이제","아직","이미","때문",
+      "처럼","같이","보다","까지","부터","에서","으로","하고","하는","했던","있는",
+      "없는","되는","되어","해서","해도","하며","그저","하지만","그리고","그러나"
+    ]);
+
     function stripKoreanParticle(word) {
       if (word.length < 3) return word;
       return word.replace(/(에서|으로|부터|까지|처럼|하고|보다|한테|에게|이나|라도|은|는|이|가|을|를|의|에|로|와|과|도|만)$/, "");
@@ -742,13 +1298,134 @@
       return [...expanded];
     }
 
+    function extractVowelSequence(word) {
+      let seq = "";
+      for (const ch of word) {
+        const code = ch.charCodeAt(0);
+        if (code >= 0xAC00 && code <= 0xD7A3) {
+          const medial = Math.floor(((code - 0xAC00) % 588) / 28);
+          const v = KOREAN_VOWELS[medial];
+          seq += VOWEL_NORM[v] || v;
+        }
+      }
+      return seq;
+    }
+
     function countKoreanSyllables(line) {
       const matches = String(line || "").match(/[가-힣A-Za-z0-9]/g);
       return matches ? matches.length : 0;
     }
 
-    function retrieveKnowledge(keywords, topic, genre, mood) {
-      if (!knowledgeLoaded || !knowledgeEntries.length) return [];
+    function analyzeKoreanLyricsCorpus(title, userTagsRaw, lyricsText, styleNote = "") {
+      const cleanedTitle = String(title || "").trim();
+      if (!cleanedTitle) {
+        throw new Error("스타일·곡 이름을 입력해 주세요.");
+      }
+
+      const lines = String(lyricsText || "")
+        .split(/\r?\n/)
+        .map(l => l.trim())
+        .filter(l => l.length >= 2 && !/^\[.*\]$/.test(l));
+
+      if (lines.length < 2) {
+        throw new Error("학습할 가사를 최소 2줄 이상 입력해 주세요.");
+      }
+
+      const syllableCounts = lines.map(countKoreanSyllables);
+      const avgSyllables = Math.round(
+        syllableCounts.reduce((a, b) => a + b, 0) / syllableCounts.length
+      );
+      const minSyl = Math.min(...syllableCounts);
+      const maxSyl = Math.max(...syllableCounts);
+
+      const rhymeFreq = {};
+      for (const line of lines) {
+        const words = line.replace(/[^\p{L}\p{N}\s]/gu, " ").trim().split(/\s+/).filter(Boolean);
+        for (const w of words.slice(-2)) {
+          const vSeq = extractVowelSequence(w);
+          if (vSeq.length >= 2) {
+            const p2 = vSeq.slice(-2);
+            rhymeFreq[p2] = (rhymeFreq[p2] || 0) + 1;
+          }
+          if (vSeq.length >= 3) {
+            const p3 = vSeq.slice(-3);
+            rhymeFreq[p3] = (rhymeFreq[p3] || 0) + 1;
+          }
+        }
+      }
+      const topRhymes = Object.entries(rhymeFreq)
+        .filter(([, cnt]) => cnt >= 2)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 6)
+        .map(([pat]) => pat);
+
+      const wordFreq = {};
+      for (const line of lines) {
+        for (const t of tokenize(line)) {
+          if (STOPWORDS.has(t) || /^\d+$/.test(t) || t.length < 2) continue;
+          wordFreq[t] = (wordFreq[t] || 0) + 1;
+        }
+      }
+      const topKeywords = Object.entries(wordFreq)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 12)
+        .map(([w]) => w);
+
+      const totalChars = lines.join("").replace(/\s/g, "").length || 1;
+      const engChars = (lines.join("").match(/[A-Za-z]/g) || []).length;
+      const engRatio = Math.round((engChars / totalChars) * 100);
+
+      const qLines = lines.filter(l => l.includes("?") || /(냐|니|까|지\?)$/.test(l)).length;
+      const toneStyle = qLines / lines.length >= 0.25
+        ? "자문·반문형 호흡이 섞인 대화적 어조"
+        : "단정적이고 직선적인 구어체 서술 어조";
+
+      const flowType = avgSyllables <= 11
+        ? "여백 중심 숏-플로우"
+        : avgSyllables <= 17
+          ? "표준 국힙 타이트 미드-플로우"
+          : "촘촘히 몰아치는 롱-플로우";
+
+      const userTags = String(userTagsRaw || "")
+        .split(",")
+        .map(s => s.trim())
+        .filter(Boolean);
+
+      const cleanedNote = String(styleNote || "").trim();
+      const mergedTags = [...new Set([...userTags, ...topKeywords.slice(0, 8), "국힙", "영구학습"])];
+
+      const knowledgeParts = [
+        `분석 분량: ${lines.length}마디`,
+        `호흡/플로우: 평균 ${avgSyllables}음절(${minSyl}~${maxSyl}음절, ${flowType})`,
+        `핵심 모음 라임 축: ${topRhymes.length ? topRhymes.join(", ") : "자유 모음 변주"}`,
+        `주요 어휘·맥락 키워드: ${topKeywords.length ? topKeywords.join(", ") : "일상 서술"}`,
+        `화법 특성: ${toneStyle}, 영문 혼용률 약 ${engRatio}%`
+      ];
+      if (cleanedNote) knowledgeParts.push(`사용자 강조 스타일: ${cleanedNote}`);
+
+      const application =
+        `학습된 원문 구절을 복제하지 말고, 마디당 약 ${avgSyllables}음절 리듬과 ` +
+        `${topRhymes.length ? `(${topRhymes.slice(0, 3).join(", ")}) 모음 라임 감각` : "자연스러운 모음 라임"} 및 ` +
+        `${toneStyle}를 반영해 새로운 한국어 문장으로 작성한다.` +
+        (cleanedNote ? ` 추가 지침: ${cleanedNote}` : "");
+
+      return {
+        title: cleanedTitle,
+        tags: mergedTags,
+        raw_lyrics: lines.join("\n"),
+        knowledge: knowledgeParts.join(" | "),
+        application,
+        avg_syllables: avgSyllables,
+        line_count: lines.length
+      };
+    }
+
+    // =========================================================
+    // 4. 기본 작사 원칙 & 내 영구 학습 DB 통합 검색
+    // =========================================================
+    function retrieveKnowledge(keywords, topic, genre, mood, pinnedId = "auto", includeLearned = true) {
+      const pool = includeLearned ? [...knowledgeEntries, ...learnedEntries] : [...knowledgeEntries];
+      if (!pool.length) return [];
 
       const inputWords = [...new Set([
         ...tokenize(keywords),
@@ -758,26 +1435,40 @@
       ])];
 
       const baseWeight = {
-        context: 3.2, structure: 3.0, writing: 2.8,
-        imagery: 2.4, rhyme: 2.2, flow: 2.0,
-        subgenre: 2.0, emotion: 1.8, originality: 1.6, punchline: 1.5
+        learned_context: 4.2,
+        context: 3.2,
+        structure: 3.0,
+        writing: 2.8,
+        imagery: 2.4,
+        rhyme: 2.2,
+        flow: 2.0,
+        subgenre: 2.0,
+        emotion: 1.8,
+        originality: 1.6,
+        punchline: 1.5
       };
 
-      const scored = knowledgeEntries.map(entry => {
+      const scored = pool.map(entry => {
         const tags = Array.isArray(entry.tags) ? entry.tags : [];
         const title = String(entry.title || "").toLowerCase();
         const category = String(entry.category || "writing").trim().toLowerCase();
         const tagText = tags.join(" ").toLowerCase();
         const knowledge = String(entry.knowledge || "").toLowerCase();
         const application = String(entry.application || "").toLowerCase();
+        const rawLyrics = String(entry.raw_lyrics || "").toLowerCase();
         let score = 0;
+
+        if (includeLearned && pinnedId !== "auto" && String(entry.id) === String(pinnedId)) {
+          score += 120;
+        }
 
         for (const word of inputWords) {
           if (tags.some(tag => String(tag).trim().toLowerCase() === word)) score += 9;
           else if (tagText.includes(word)) score += 5;
           if (title.includes(word)) score += 4;
-          if (knowledge.includes(word)) score += 1.5;
+          if (knowledge.includes(word)) score += 2;
           if (application.includes(word)) score += 1;
+          if (rawLyrics && rawLyrics.includes(word)) score += 2.5;
         }
 
         score += baseWeight[category] || 0;
@@ -789,8 +1480,8 @@
       const counts = {};
 
       for (const item of scored) {
-        if (selected.length >= 11) break;
-        const limit = item.score >= 7 ? 2 : 1;
+        if (selected.length >= 12) break;
+        const limit = item.category === "learned_context" ? 3 : (item.score >= 7 ? 2 : 1);
         if ((counts[item.category] || 0) >= limit) continue;
         selected.push(item.entry);
         selectedCats.add(item.category);
@@ -799,7 +1490,7 @@
 
       const required = ["context", "structure", "writing", "imagery", "rhyme"];
       for (const reqCat of required) {
-        if (selected.length >= 13) break;
+        if (selected.length >= 14) break;
         if (!selectedCats.has(reqCat)) {
           const fallback = scored.find(item => item.category === reqCat && !selected.includes(item.entry));
           if (fallback) {
@@ -808,18 +1499,27 @@
           }
         }
       }
+
+      if (includeLearned && learnedEntries.length && !selectedCats.has("learned_context")) {
+        const bestLearned = scored.find(item => item.category === "learned_context");
+        if (bestLearned) selected.unshift(bestLearned.entry);
+      }
+
       return selected;
     }
 
     function formatKnowledge(entries) {
       if (!entries.length) return "중심 주제, 장면, 인과관계, 이미지, 자연스러운 한국어 모음 라임을 우선한다.";
-      return entries.map((e, i) =>
-        `${i + 1}. [${e.category || "writing"}] ${e.title || "작사 원칙"}\n원칙: ${e.knowledge || ""}\n적용: ${e.application || ""}`
-      ).join("\n\n");
+      return entries.map((e, i) => {
+        const isLearned = e.category === "learned_context";
+        const header = `${i + 1}. [${isLearned ? "MY_LEARNED_DB" : (e.category || "writing")}] ${e.title || "작사 원칙"}`;
+        const body = `원칙/패턴: ${e.knowledge || ""}\n적용: ${e.application || ""}`;
+        return `${header}\n${body}`;
+      }).join("\n\n");
     }
 
     // =========================================================
-    // 3. 프롬프트 & 출력 정제
+    // 5. 프롬프트 & 출력 정제
     // =========================================================
     function makeSystemPrompt(settings, knowledgeText) {
       return `너는 한국어 힙합(국힙) 작사 전문 AI이자 엄격한 가사 편집자다.
@@ -840,6 +1540,10 @@
 - 도입에서 제시한 사물이나 이미지를 후반부에서 달라진 의미로 회수한다.
 - 마지막 행은 앞 내용을 정리하거나 관점을 뒤집어 여운을 남겨라.
 
+[영구 학습 DB 활용 및 독창성 규칙]
+- 아래 [참고 작사 지식 및 내 영구 학습 DB]에 포함된 'MY_LEARNED_DB' 항목은 사용자가 직접 학습시켜 데이터베이스에 저장한 가사의 호흡(마디당 음절 수), 모음 라임 축, 화법과 어휘 맥락이다.
+- 학습된 스타일의 리듬감·서사 전개·모음 라임 구조를 다음 작사에 적극 체화하되, 원문 구절을 그대로 복제하지 말고 모든 문장을 새롭게 창작하라.
+
 [이번 작업 설정]
 제시어: ${settings.keywords}
 주제 및 맥락: ${settings.topic || "제시어를 바탕으로 구체적이고 일관된 한국적 장면과 주제를 구성"}
@@ -849,7 +1553,7 @@
 라임 밀도: ${settings.rhyme}
 피할 표현: ${settings.avoid || "특별히 없음"}
 
-[참고 작사 지식]
+[참고 작사 지식 및 내 영구 학습 DB]
 ${knowledgeText}
 
 [출력 규칙]
@@ -874,7 +1578,7 @@ ${knowledgeText}
     }
 
     // =========================================================
-    // 4. AI 호출 어댑터
+    // 6. AI 호출 어댑터
     // =========================================================
     function getEngineConfig() {
       return {
@@ -895,7 +1599,7 @@ ${knowledgeText}
       if (cfg.provider === "gemini") {
         if (!cfg.geminiKey) {
           switchTab("settings");
-          throw new Error("Gemini API Key가 입력되지 않았습니다. '02 // ENGINE & THEME SETUP'에서 API 키를 입력하거나 WebLLM을 선택해 주세요.");
+          throw new Error("Gemini API Key가 입력되지 않았습니다. '03 // ENGINE & DB SETUP'에서 API 키를 입력하거나 WebLLM을 선택해 주세요.");
         }
         const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cfg.geminiModel)}:generateContent?key=${encodeURIComponent(cfg.geminiKey)}`;
         const res = await fetch(url, {
@@ -966,7 +1670,7 @@ ${knowledgeText}
     }
 
     // =========================================================
-    // 5. 벌스 생성 실행
+    // 7. 벌스 생성 실행
     // =========================================================
     function setProgress(msg) {
       const box = $("progressBox");
@@ -982,14 +1686,23 @@ ${knowledgeText}
       box.classList.toggle("show", Boolean(msg));
     }
 
+    function setStudioInfo(msg) {
+      const box = $("studioInfoBox");
+      if (!box) return;
+      box.textContent = msg || "";
+      box.classList.toggle("show", Boolean(msg));
+    }
+
     async function generateVerse() {
       setError("");
+      setStudioInfo("");
       const keywords = $("keywords").value.trim();
       if (!keywords) {
         setError("제시어를 1개 이상 입력해 주세요.");
         return;
       }
 
+      const includeLearned = $("useLearnedCheck") ? $("useLearnedCheck").checked : true;
       const settings = {
         keywords,
         topic: $("topic").value.trim(),
@@ -998,10 +1711,19 @@ ${knowledgeText}
         story: $("story").value,
         rhyme: $("rhyme").value,
         avoid: $("avoid").value.trim(),
+        pinnedId: $("pinnedCorpus") ? $("pinnedCorpus").value : "auto",
         length: parseInt($("length").value, 10) || 16
       };
 
-      const retrieved = retrieveKnowledge(settings.keywords, settings.topic, settings.genre, settings.mood);
+      const retrieved = retrieveKnowledge(
+        settings.keywords,
+        settings.topic,
+        settings.genre,
+        settings.mood,
+        settings.pinnedId,
+        includeLearned
+      );
+      const appliedLearnedCount = retrieved.filter(x => x.category === "learned_context").length;
       const knowledgeText = formatKnowledge(retrieved);
       $("knowledgeView").textContent = knowledgeText;
 
@@ -1015,11 +1737,11 @@ ${knowledgeText}
       try {
         let finalLyrics = "";
         if (useThreeStep) {
-          setProgress("[STEP 1/3] 화자·장면·서사 맥락 설계 중...");
+          setProgress(`[STEP 1/3] 학습 DB(${appliedLearnedCount}건 반영) 기반 화자·장면·서사 설계 중...`);
           const planPrompt =
             `${settings.length}행 한국어 랩 벌스를 쓰기 전에 설계하라. ` +
             `1) 화자의 구체적 상황과 장소 2) 제시어 연상 이미지 3) 인과관계·대조 ` +
-            `4) 4마디 단위 전개 5) 마지막에 회수할 중심 이미지 6) 핵심 모음 라임 축을 간결히 정리하라. 가사 문장은 쓰지 마라.`;
+            `4) 4마디 단위 전개 5) 마지막에 회수할 중심 이미지 6) 학습된 패턴을 반영한 핵심 모음 라임 축을 간결히 정리하라. 가사 문장은 쓰지 마라.`;
 
           const planText = (await askModel(systemPrompt, planPrompt, abortController.signal))
             .replace(/<think>[\s\S]*?<\/think>/gi, "").trim();
@@ -1041,7 +1763,7 @@ ${knowledgeText}
             `정확히 ${settings.length}행을 목표로 번호나 해설 없이 가사만 출력한다.\n[초안]\n${draft}`;
           finalLyrics = cleanOutput(await askModel(systemPrompt, revisePrompt, abortController.signal));
         } else {
-          setProgress("[FAST MODE] 벌스 작성 중...");
+          setProgress(`[FAST MODE] 학습 DB(${appliedLearnedCount}건 반영) 기반 벌스 작성 중...`);
           $("planView").textContent = "빠른 생성 모드에서는 별도 설계 출력을 생략합니다.";
           const quickPrompt =
             `설정에 맞춰 정확히 ${settings.length}행의 한국어 랩 벌스를 작성하라. ` +
@@ -1054,6 +1776,7 @@ ${knowledgeText}
           box.className = "verse-output empty";
           box.textContent = "출력된 가사가 비어 있습니다.";
           $("verseMeta").textContent = "";
+          if ($("learnFromOutputBtn")) $("learnFromOutputBtn").disabled = true;
         } else {
           box.className = "verse-output";
           box.textContent = finalLyrics;
@@ -1062,7 +1785,8 @@ ${knowledgeText}
           $("verseMeta").innerHTML =
             `<span>TOTAL: <strong>${lines.length} BARS</strong></span>` +
             `<span>// AVG: <strong>${avgSyl} SYLLABLES/BAR</strong></span>` +
-            `<span>// CHARS: ${finalLyrics.length}</span>`;
+            `<span>// APPLIED DB: ${appliedLearnedCount} / ${learnedEntries.length}</span>`;
+          if ($("learnFromOutputBtn")) $("learnFromOutputBtn").disabled = false;
         }
       } catch (err) {
         setError(err.name === "AbortError" ? "생성이 중단되었습니다." : (err.message || "생성 중 오류가 발생했습니다."));
@@ -1075,7 +1799,7 @@ ${knowledgeText}
     }
 
     // =========================================================
-    // 6. 탭 전환 & UI 상태 관리
+    // 8. UI 렌더링 및 상태 갱신
     // =========================================================
     function switchTab(tabName) {
       document.querySelectorAll(".tab-btn").forEach(b => {
@@ -1093,11 +1817,53 @@ ${knowledgeText}
       $("webllmFields").style.display = p === "webllm" ? "block" : "none";
     }
 
+    function syncPinnedCorpusOptions() {
+      const sel = $("pinnedCorpus");
+      if (!sel) return;
+      const prev = sel.value;
+      sel.innerHTML = `<option value="auto">AUTO MATCH // 내 학습 DB 전체에서 관련 맥락·라임 자동 반영 (${learnedEntries.length}곡)</option>`;
+      learnedEntries.forEach(item => {
+        const opt = document.createElement("option");
+        opt.value = String(item.id);
+        opt.textContent = `FOCUS // ${item.title} (${item.line_count || "?"}마디 · 평균 ${item.avg_syllables || "?"}음절)`;
+        sel.appendChild(opt);
+      });
+      if ([...sel.options].some(o => o.value === prev)) {
+        sel.value = prev;
+      }
+    }
+
     function updateStatusBadges() {
       const kbBadge = $("kbBadge");
       if (kbBadge) {
         kbBadge.className = "badge ok";
         kbBadge.innerHTML = `<span class="dot"></span>PRINCIPLES: ${knowledgeEntries.length}`;
+      }
+
+      const dbBadge = $("dbBadge");
+      const summary = $("dbSummaryText");
+      const strip = $("studioDbStripText");
+
+      if (dbBadge) {
+        if (activeDbMode === "supabase") {
+          dbBadge.className = "badge cloud";
+          dbBadge.innerHTML = `<span class="dot"></span>CLOUD DB: ${learnedEntries.length}`;
+        } else {
+          dbBadge.className = learnedEntries.length ? "badge ok" : "badge";
+          dbBadge.innerHTML = `<span class="dot"></span>MY DB: ${learnedEntries.length}`;
+        }
+      }
+
+      if (summary) {
+        summary.textContent = activeDbMode === "supabase"
+          ? `Supabase 클라우드 영구 DB 연결됨 · 총 ${learnedEntries.length}개의 학습 가사가 저장되어 있습니다.`
+          : `브라우저 영구 DB(IndexedDB) 활성 · 총 ${learnedEntries.length}개의 학습 가사가 저장되어 있습니다.`;
+      }
+
+      if (strip) {
+        strip.textContent = learnedEntries.length
+          ? `내 영구 가사 DB에 ${learnedEntries.length}개 스타일이 학습되어 다음 작사에 반영 대기 중입니다.`
+          : "아직 학습된 가사가 없습니다. 가사를 학습시키면 나만의 스타일이 영구 저장되어 다음 작사에 반영됩니다.";
       }
 
       const cfg = getEngineConfig();
@@ -1115,10 +1881,140 @@ ${knowledgeText}
         };
         engBadge.innerHTML = `<span class="dot"></span>${labelMap[cfg.provider] || "ENGINE NOT SET"}`;
       }
+
+      syncPinnedCorpusOptions();
     }
 
+    function renderLearnedList() {
+      const container = $("learnedList");
+      if (!container) return;
+      const query = ($("dbSearchInput")?.value || "").trim().toLowerCase();
+      container.innerHTML = "";
+
+      const filtered = learnedEntries.filter(item => {
+        if (!query) return true;
+        const hay = [
+          item.title,
+          (item.tags || []).join(" "),
+          item.knowledge,
+          item.raw_lyrics
+        ].join(" ").toLowerCase();
+        return hay.includes(query);
+      });
+
+      if (!filtered.length) {
+        const p = document.createElement("p");
+        p.className = "small";
+        p.textContent = learnedEntries.length
+          ? "검색어와 일치하는 학습 가사가 없습니다."
+          : "아직 저장된 가사가 없습니다. 왼쪽에서 가사를 학습시키면 영구 데이터베이스에 등록됩니다.";
+        container.appendChild(p);
+        return;
+      }
+
+      filtered.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "learned-item";
+
+        const head = document.createElement("div");
+        head.className = "learned-item-head";
+
+        const titleWrap = document.createElement("div");
+        const strong = document.createElement("strong");
+        strong.textContent = item.title || "이름 없음";
+        const pill = document.createElement("span");
+        pill.className = "source-pill" + (item._source === "local" ? " local" : "");
+        pill.textContent = item._source === "cloud" ? "SUPABASE" : "PERMANENT DB";
+        titleWrap.appendChild(strong);
+        titleWrap.appendChild(pill);
+
+        const actionsWrap = document.createElement("div");
+        actionsWrap.style.display = "flex";
+        actionsWrap.style.gap = "6px";
+
+        const useBtn = document.createElement("button");
+        useBtn.type = "button";
+        useBtn.className = "secondary";
+        useBtn.style.padding = "5px 8px";
+        useBtn.style.fontSize = "0.73rem";
+        useBtn.textContent = "USE NOW";
+        useBtn.addEventListener("click", () => {
+          if ($("pinnedCorpus")) $("pinnedCorpus").value = String(item.id);
+          if ($("useLearnedCheck")) $("useLearnedCheck").checked = true;
+          switchTab("studio");
+          setStudioInfo(`[STYLE SELECTED] "${item.title}" 학습 패턴이 다음 작사 대상으로 고정되었습니다.`);
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "danger";
+        delBtn.textContent = "DELETE";
+        delBtn.addEventListener("click", async () => {
+          if (!confirm(`"${item.title}" 학습 데이터를 영구 DB에서 삭제할까요?`)) return;
+          delBtn.disabled = true;
+          try {
+            await DBManager.remove(item.id);
+            updateStatusBadges();
+            renderLearnedList();
+          } catch (err) {
+            alert("삭제 오류: " + err.message);
+            delBtn.disabled = false;
+          }
+        });
+
+        actionsWrap.appendChild(useBtn);
+        actionsWrap.appendChild(delBtn);
+
+        head.appendChild(titleWrap);
+        head.appendChild(actionsWrap);
+
+        const info = document.createElement("div");
+        info.className = "small";
+        info.style.margin = "0";
+        info.textContent = item.knowledge || "";
+
+        const tagWrap = document.createElement("div");
+        tagWrap.className = "tag-wrap";
+        (item.tags || []).slice(0, 8).forEach(t => {
+          const s = document.createElement("span");
+          s.className = "tag";
+          s.textContent = "#" + t;
+          tagWrap.appendChild(s);
+        });
+
+        const details = document.createElement("details");
+        details.style.marginTop = "8px";
+        const summary = document.createElement("summary");
+        summary.textContent = `RAW LYRICS // 저장된 가사 원문 (${item.line_count || (item.raw_lyrics || "").split("\n").length}마디)`;
+        const pre = document.createElement("div");
+        pre.className = "detail-body";
+        pre.textContent = item.raw_lyrics || "(원문 없음)";
+        details.appendChild(summary);
+        details.appendChild(pre);
+
+        card.appendChild(head);
+        card.appendChild(info);
+        card.appendChild(tagWrap);
+        card.appendChild(details);
+        container.appendChild(card);
+      });
+    }
+
+    // =========================================================
+    // 9. 이벤트 바인딩
+    // =========================================================
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    safeOn("jumpTrainerBtn", "click", () => {
+      switchTab("trainer");
+      if ($("trainTitle")) $("trainTitle").focus();
+    });
+
+    safeOn("studioOpenTrainerBtn", "click", () => {
+      switchTab("trainer");
+      if ($("trainTitle")) $("trainTitle").focus();
     });
 
     safeOn("provider", "change", () => {
@@ -1136,6 +2032,226 @@ ${knowledgeText}
       }
     });
 
+    // 배경 선명도 / 투명도 슬라이더
+    safeOn("bgBrightness", "input", saveVisualSettings);
+    safeOn("panelOpacity", "input", saveVisualSettings);
+
+    // 가사 학습 공간 이벤트
+    safeOn("trainPreviewBtn", "click", () => {
+      const box = $("trainPreviewBox");
+      const errBox = $("trainErrorBox");
+      errBox.classList.remove("show");
+      try {
+        const analyzed = analyzeKoreanLyricsCorpus(
+          $("trainTitle").value || "미리보기",
+          $("trainTags").value,
+          $("trainLyrics").value,
+          $("trainNote") ? $("trainNote").value : ""
+        );
+        box.textContent =
+          `[추출된 맥락·라임·호흡 구조]\n${analyzed.knowledge}\n\n` +
+          `[추출된 검색 태그]\n${analyzed.tags.map(t => "#" + t).join(" ")}\n\n` +
+          `[다음 작사 반영 방식]\n${analyzed.application}`;
+        box.classList.add("show");
+      } catch (err) {
+        box.classList.remove("show");
+        errBox.textContent = err.message;
+        errBox.classList.add("show");
+      }
+    });
+
+    safeOn("trainSaveBtn", "click", async () => {
+      const okBox = $("trainStatusBox");
+      const errBox = $("trainErrorBox");
+      okBox.classList.remove("show");
+      errBox.classList.remove("show");
+      $("trainSaveBtn").disabled = true;
+
+      try {
+        const analyzed = analyzeKoreanLyricsCorpus(
+          $("trainTitle").value,
+          $("trainTags").value,
+          $("trainLyrics").value,
+          $("trainNote") ? $("trainNote").value : ""
+        );
+        const { mode } = await DBManager.save(analyzed);
+        updateStatusBadges();
+        renderLearnedList();
+
+        $("trainTitle").value = "";
+        $("trainTags").value = "";
+        if ($("trainNote")) $("trainNote").value = "";
+        $("trainLyrics").value = "";
+        $("trainPreviewBox").classList.remove("show");
+
+        okBox.textContent = mode === "supabase"
+          ? `[CLOUD SAVED] "${analyzed.title}" 가사가 Supabase 영구 DB에 저장되었습니다. 다음 작사에 즉시 반영됩니다.`
+          : `[PERMANENT SAVED] "${analyzed.title}" 가사가 내 영구 DB에 저장되었습니다. 이제 '01 // VERSE STUDIO'에서 바로 활용됩니다.`;
+        okBox.classList.add("show");
+      } catch (err) {
+        errBox.textContent = err.message;
+        errBox.classList.add("show");
+      } finally {
+        $("trainSaveBtn").disabled = false;
+      }
+    });
+
+    // 생성된 결과 벌스 즉시 내 DB에 재학습
+    safeOn("learnFromOutputBtn", "click", async () => {
+      const box = $("verseOutput");
+      if (!box || box.classList.contains("empty")) return;
+      const lyrics = box.textContent.trim();
+      if (!lyrics) return;
+
+      const defaultTitle = `내 생성 벌스 (${$("keywords").value.trim().slice(0, 24) || "무제"})`;
+      const title = prompt("내 영구 DB에 저장할 스타일·벌스 이름을 입력하세요:", defaultTitle);
+      if (!title || !title.trim()) return;
+
+      try {
+        const tags = `${$("genre").value}, ${$("mood").value}, ${$("keywords").value}`;
+        const analyzed = analyzeKoreanLyricsCorpus(title.trim(), tags, lyrics, "스튜디오에서 생성 후 재학습된 본인 스타일");
+        await DBManager.save(analyzed);
+        updateStatusBadges();
+        renderLearnedList();
+        setStudioInfo(`[SAVED TO MY DB] "${analyzed.title}" 가사가 영구 DB에 학습되어 다음 작사에 활용됩니다.`);
+      } catch (err) {
+        setError("DB 저장 오류: " + err.message);
+      }
+    });
+
+    safeOn("trainTxtUpload", "change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        $("trainLyrics").value = await file.text();
+        if (!$("trainTitle").value.trim()) {
+          $("trainTitle").value = file.name.replace(/\.txt$/i, "");
+        }
+      } catch (_) {}
+      e.target.value = "";
+    });
+
+    safeOn("dbSearchInput", "input", renderLearnedList);
+
+    safeOn("refreshDbBtn", "click", async () => {
+      await DBManager.loadAll();
+      updateStatusBadges();
+      renderLearnedList();
+    });
+
+    // 내 학습 DB만 별도 백업 / 복원
+    safeOn("exportDbBtn", "click", () => {
+      const blob = new Blob([JSON.stringify(learnedEntries, null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "my-lyrics-db-backup.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    safeOn("importDbUpload", "change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const okBox = $("trainStatusBox");
+      const errBox = $("trainErrorBox");
+      okBox.classList.remove("show");
+      errBox.classList.remove("show");
+      try {
+        const parsed = JSON.parse(await file.text());
+        const arr = Array.isArray(parsed) ? parsed : null;
+        if (!arr || !arr.length) throw new Error("유효한 백업 JSON 배열이 아닙니다.");
+        const count = await DBManager.importRecords(arr);
+        updateStatusBadges();
+        renderLearnedList();
+        okBox.textContent = `[RESTORED] 백업 파일에서 ${count}개의 학습 가사를 내 영구 DB에 복원했습니다.`;
+        okBox.classList.add("show");
+      } catch (err) {
+        errBox.textContent = "DB 복원 오류: " + err.message;
+        errBox.classList.add("show");
+      }
+      e.target.value = "";
+    });
+
+    // knowledge.json 통합 내보내기
+    safeOn("exportKbBtn", "click", () => {
+      const exportedLearned = learnedEntries.map(e => ({
+        id: e.id,
+        category: "learned_context",
+        title: e.title,
+        tags: e.tags,
+        knowledge: e.knowledge,
+        application: e.application
+      }));
+      const merged = [...knowledgeEntries, ...exportedLearned];
+      const blob = new Blob([JSON.stringify(merged, null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "knowledge.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    // Supabase 연결 이벤트
+    safeOn("saveDbBtn", "click", async () => {
+      const url = $("sbUrl").value.trim().replace(/\/+$/, "");
+      const key = $("sbKey").value.trim();
+      const msg = $("dbConnMsg");
+
+      if (!url && !key) {
+        safeStorage.remove(SUPABASE_STORAGE_KEY);
+        await DBManager.loadAll();
+        updateStatusBadges();
+        renderLearnedList();
+        msg.style.color = "#fde68a";
+        msg.textContent = "클라우드 설정이 해제되어 로컬 영구 DB(IndexedDB) 모드로 동작합니다.";
+        return;
+      }
+
+      if (!url || !key) {
+        msg.style.color = "#fecaca";
+        msg.textContent = "Supabase Project URL과 Anon Public Key를 모두 입력해 주세요.";
+        return;
+      }
+
+      msg.style.color = "#d1d5db";
+      msg.textContent = "Supabase 테이블 연결 확인 중...";
+      try {
+        await sbRequest("learned_lyrics?select=id&limit=1", {}, { url, key });
+        safeStorage.set(SUPABASE_STORAGE_KEY, JSON.stringify({ url, key }));
+        await DBManager.loadAll();
+        updateStatusBadges();
+        renderLearnedList();
+        msg.style.color = "#86efac";
+        msg.textContent = `연결 완료! Supabase 영구 DB에서 ${learnedEntries.length}개의 학습 가사를 불러왔습니다.`;
+      } catch (err) {
+        msg.style.color = "#fecaca";
+        msg.textContent = `연결 실패: ${err.message}`;
+      }
+    });
+
+    safeOn("syncToCloudBtn", "click", async () => {
+      const msg = $("dbConnMsg");
+      try {
+        const count = await DBManager.syncLocalToCloud();
+        updateStatusBadges();
+        renderLearnedList();
+        msg.style.color = "#86efac";
+        msg.textContent = count > 0
+          ? `로컬 영구 DB의 ${count}개 가사를 Supabase 클라우드로 영구 동기화했습니다.`
+          : "동기화할 로컬 전용 데이터가 없습니다.";
+      } catch (err) {
+        msg.style.color = "#fecaca";
+        msg.textContent = err.message;
+      }
+    });
+
+    // 배경 이미지 이벤트
     safeOn("applyBgBtn", "click", () => {
       const url = $("bgUrlInput").value.trim();
       safeStorage.set(BG_STORAGE_KEY, url);
@@ -1158,9 +2274,12 @@ ${knowledgeText}
     safeOn("resetBgBtn", "click", () => {
       $("bgUrlInput").value = "";
       safeStorage.remove(BG_STORAGE_KEY);
+      safeStorage.remove(VISUAL_STORAGE_KEY);
       applyCustomBackground("");
+      applyVisualSettings(65, 62);
     });
 
+    // 벌스 생성 및 유틸 이벤트
     safeOn("generateBtn", "click", generateVerse);
     safeOn("stopBtn", "click", () => { if (abortController) abortController.abort(); });
 
@@ -1182,7 +2301,9 @@ ${knowledgeText}
       box.textContent = "초기화되었습니다. 새로운 조건으로 벌스를 생성해 보세요.";
       $("verseMeta").textContent = "";
       $("planView").textContent = "아직 생성된 설계가 없습니다.";
+      if ($("learnFromOutputBtn")) $("learnFromOutputBtn").disabled = true;
       setError("");
+      setStudioInfo("");
     });
 
     safeOn("kbManualUpload", "change", async (e) => {
@@ -1223,7 +2344,7 @@ ${knowledgeText}
       updateStatusBadges();
     }
 
-    (function init() {
+    (async function init() {
       try {
         const saved = JSON.parse(safeStorage.get(ENGINE_STORAGE_KEY) || "{}");
         if (saved.provider) $("provider").value = saved.provider;
@@ -1236,6 +2357,17 @@ ${knowledgeText}
         if (saved.temperature) $("temperature").value = saved.temperature;
       } catch (_) {}
 
+      try {
+        const vis = JSON.parse(safeStorage.get(VISUAL_STORAGE_KEY) || "{}");
+        applyVisualSettings(vis.brightness || 65, vis.panelOpacity || 62);
+      } catch (_) {
+        applyVisualSettings(65, 62);
+      }
+
+      const sb = getSupabaseConfig();
+      if ($("sbUrl")) $("sbUrl").value = sb.url;
+      if ($("sbKey")) $("sbKey").value = sb.key;
+
       const savedBg = safeStorage.get(BG_STORAGE_KEY);
       if (savedBg) {
         if (!savedBg.startsWith("data:")) $("bgUrlInput").value = savedBg;
@@ -1243,8 +2375,12 @@ ${knowledgeText}
       }
 
       toggleProviderFields();
+      await Promise.all([
+        loadKnowledgeFromServer(),
+        DBManager.loadAll()
+      ]);
       updateStatusBadges();
-      loadKnowledgeFromServer();
+      renderLearnedList();
     })();
   </script>
 </body>
