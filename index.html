@@ -282,7 +282,7 @@
     }
 
     .abm-pads {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px;
       padding: 12px 16px; background: rgba(7, 8, 11, 0.72); border-bottom: 1px solid var(--line);
     }
     @media (max-width: 780px) { .abm-pads { grid-template-columns: repeat(2, 1fr); } }
@@ -674,6 +674,12 @@
             <div class="abm-pad-head"><span>PAD 04</span><span>144 BPM · C# MIN</span></div>
             <div class="abm-pad-name">DARK ATL TRAP</div>
             <div class="abm-pad-desc">METRO / CHANGMO · PHRYGIAN · SLIDE 808</div>
+          </button>
+
+          <button type="button" class="abm-pad" data-beat="freestyle">
+            <div class="abm-pad-head"><span>PAD 05</span><span id="fsPadMeta">LYRIC SYNC</span></div>
+            <div class="abm-pad-name">FREESTYLE</div>
+            <div class="abm-pad-desc">가사 마디 · 서브장르 · 분위기로 생성 · 같은 가사는 같은 비트</div>
           </button>
         </div>
 
@@ -1145,11 +1151,224 @@
     };
 
     const FALLBACK_KNOWLEDGE = [
-      { id: "fb-1", category: "vibe", title: "구어체 말맛과 생략의 미학", tags: ["말맛","구어체","대화체"], knowledge: "진짜 국힙 가사는 글쓰기 문장이 아니라 입으로 뱉는 말이다. 불필요한 조사와 주어를 덜어내고, 실제 말할 때의 어미(~거든, ~잖아, ~지 뭐, 체언 종결, 반문)를 써야 자연스럽다.", application: "설명조·번역투(~인 것 같아, 나의, 그대의)를 버리고 실제 사람에게 툭 던지듯 살아있는 구어체로 써라." },
-      { id: "fb-2", category: "rhythm", title: "어미 반복 금지 & 다음절 모음 라임", tags: ["라임","모음축","내부라임"], knowledge: "~했어/~됐어/~갔어처럼 동사 어미만 맞추면 유치한 작문이 된다. 명사·핵심 단어의 2~3음절 모음 축을 줄 안쪽과 끝에서 교차시켜야 프로 래퍼처럼 들린다.", application: "같은 종결어미를 3줄 이상 연속 반복하지 말고, 단어 자체의 모음 울림(예: 자존심/반응이/다 포기)으로 라임을 설계하라." },
-      { id: "fb-3", category: "structure", title: "4마디 Setup → Payoff 펀치라인", tags: ["구조","펀치라인","반전"], knowledge: "모든 줄에 힘을 주면 기억에 남는 줄이 없다. 1~2마디로 상황과 태도를 깔고, 3마디에서 시선을 꺾은 뒤 4마디에서 펀치라인이나 묵직한 한 방으로 회수해야 한다.", application: "4마디 묶음마다 최소 한 번은 허를 찌르는 비유, 언어유희, 또는 직설적 카운터 펀치를 배치하라." },
-      { id: "fb-4", category: "flow", title: "비대칭 플로우와 마디 넘김(Enjambment)", tags: ["플로우","엇박","변주"], knowledge: "매 줄이 비슷한 글자 수와 똑같은 어순으로 떨어지면 동요처럼 들린다.", application: "짧은 단타 컷(5~7음절), 다음 마디 첫 박으로 문장이 넘어가는 마디 넘김, 호흡을 한 번 끊어주는 쉼표를 섞어 그루브에 완급을 줘라." },
-      { id: "fb-5", category: "diction", title: "주제 몰입과 억지 소품·메타랩 배제", tags: ["태도","은어","이름"], knowledge: "키워드에 없는 소품 나열이나 비트·BPM 자기언급은 촌스럽다. 입력된 사람 이름·은어·속어를 정면으로 소화하며 태도와 관계에 몰입하라.", application: "요청하지 않은 풍경/물건 묘사와 비트·랩 자기언급을 빼고, 화자의 심리·태도·직설적 대화로 밀어붙여라." }
+        {
+            "id": "kr-flow-01",
+            "category": "flow",
+            "title": "말하듯 끊는 구어 호흡",
+            "tags": [
+                "구어체",
+                "호흡",
+                "말맛"
+            ],
+            "knowledge": "좋은 국내 랩 가사는 글로 읽을 때보다 입으로 뱉을 때 자연스럽다. 조사와 접속어를 생략하고 명사와 동사 어간으로 툭툭 던지는 방식이 실제 래퍼의 말투에 가깝다.",
+            "application": "문장을 완성된 글처럼 쓰지 말고, 눈앞의 상대에게 말하듯 주어와 조사를 덜어내 짧게 끊어라. 한 줄에는 생각 하나만 담아라."
+        },
+        {
+            "id": "kr-flow-02",
+            "category": "flow",
+            "title": "마디 넘김과 엇박 배치",
+            "tags": [
+                "플로우",
+                "마디넘김",
+                "엇박"
+            ],
+            "knowledge": "같은 길이의 줄이 같은 어순으로 반복되면 귀가 금방 지친다. 문장을 줄 끝에서 끊지 않고 다음 줄 첫 어절로 넘기면 긴장이 생긴다.",
+            "application": "4마디 중 한 번은 문장을 다음 줄로 걸어 넘겨라. 5음절 단타와 14음절 긴 호흡을 섞어 그루브에 완급을 줘라."
+        },
+        {
+            "id": "kr-rhyme-01",
+            "category": "rhyme",
+            "title": "멀티 음절 모음 라임",
+            "tags": [
+                "라임",
+                "모음",
+                "다음절"
+            ],
+            "knowledge": "한국어 라임은 받침보다 모음 배열이 귀에 더 강하게 남는다. 2~4음절 단어 묶음의 모음이 맞으면 같은 어미를 반복하는 것보다 훨씬 쫀득하게 붙는다.",
+            "application": "줄 끝 2~3음절의 모음 흐름을 맞추고, 같은 종결어미는 연속 두 줄을 넘기지 마라. 의미가 어색해지는 억지 단어는 버려라."
+        },
+        {
+            "id": "kr-rhyme-02",
+            "category": "rhyme",
+            "title": "내부 라임과 맞물림",
+            "tags": [
+                "내부라임",
+                "맞물림",
+                "플로우"
+            ],
+            "knowledge": "끝 라임만 있으면 평평하게 들린다. 줄 중간 단어와 끝 단어의 모음이 맞물리면 플로우가 입체적으로 굴러간다.",
+            "application": "한 줄 안에서 중간 어절과 끝 어절의 모음을 한 번 더 겹쳐라. 단어 하나가 두 뜻으로 읽히도록 고르면 효과가 커진다."
+        },
+        {
+            "id": "kr-punch-01",
+            "category": "punchline",
+            "title": "동음이의어·다의어 펀치",
+            "tags": [
+                "펀치라인",
+                "언어유희",
+                "다의어"
+            ],
+            "knowledge": "한국어의 동음이의어와 다의어를 한 줄에 겹치면 말장난이 자연스럽게 살아난다. 국내 래퍼들이 오래 써 온 방식이다.",
+            "application": "벌스 중반이나 마지막 줄에 두 가지 뜻으로 읽히는 단어를 놓아라. 억지로 맞추지 말고 의미가 실제로 두 겹이 되는지 확인하라."
+        },
+        {
+            "id": "kr-punch-02",
+            "category": "punchline",
+            "title": "자조와 냉소로 닫기",
+            "tags": [
+                "펀치라인",
+                "냉소",
+                "자조",
+                "끝맺음"
+            ],
+            "knowledge": "힘든 상황을 나열한 뒤 희망으로 끝내면 뻔해진다. 상황을 비틀어 보는 냉소나 자조, 허세 섞인 한마디가 더 오래 남는다.",
+            "application": "마지막 줄은 교훈 대신 화자의 태도로 닫아라. 자기 비하를 쓰더라도 웃음이나 오만함을 한 스푼 섞어라."
+        },
+        {
+            "id": "kr-persona-01",
+            "category": "persona",
+            "title": "1인칭 직설과 상대를 향한 대화체",
+            "tags": [
+                "화자",
+                "대화체",
+                "직설"
+            ],
+            "knowledge": "국내외 힙합의 힘은 화자가 누군가에게 직접 말을 거는 구조에서 나온다. 상황을 설명하는 시점보다 상대에게 던지는 시점이 살아 있다.",
+            "application": "'너', '니가', '들어봐' 같은 호명과 대화체를 쓰고, 자기 확신이나 도발은 설명 대신 행동과 말투로 드러내라."
+        },
+        {
+            "id": "kr-detail-01",
+            "category": "detail",
+            "title": "고유명사와 현실 수치는 근거로 쓰기",
+            "tags": [
+                "현실감",
+                "고유명사",
+                "숫자",
+                "맥락"
+            ],
+            "knowledge": "구체적인 지명, 금액, 시각은 곡에 현실감을 준다. 다만 아무 맥락 없이 던지면 설정 설명처럼 뜬금없이 들린다. 상황을 먼저 말하고 그 근거로 디테일을 붙일 때 실제 경험처럼 들린다.",
+            "application": "벌스 첫 두 줄에는 구체 명사를 쓰지 말고, 태도나 상황을 먼저 깐 뒤 셋째 줄 이후에 근거로 넣어라. 디테일마다 앞뒤 줄과 이어지는 이유(그래서, 그날, 근데)를 함께 써라."
+        },
+        {
+            "id": "kr-detail-02",
+            "category": "imagery",
+            "title": "감정 대신 행동으로 보여주기",
+            "tags": [
+                "감정",
+                "행동",
+                "장면"
+            ],
+            "knowledge": "외롭다, 불안하다 같은 감정 단어를 직접 쓰면 힘이 빠진다. 감정을 행동으로 보여주면 청자가 스스로 그 감정을 느낀다.",
+            "application": "감정 형용사 대신 그 감정이 드러나는 행동을 써라. 답장을 기다리며 같은 화면을 몇 번이고 다시 켜는 식으로, 상황을 말한 뒤에 붙여서 묘사하라."
+        },
+        {
+            "id": "kr-detail-03",
+            "category": "imagery",
+            "title": "감각 교차로 현장감 만들기",
+            "tags": [
+                "감각",
+                "현장감",
+                "묘사"
+            ],
+            "knowledge": "시각 묘사만 나열하면 평면적이다. 소리, 온도, 냄새를 섞으면 장면에 서 있는 듯한 입체감이 생긴다.",
+            "application": "벌스 하나에 소리, 온도, 냄새 중 두 가지 이상을 자연스럽게 섞어라. 감각 묘사는 상황을 말한 뒤 한두 줄로 짧게 붙여라."
+        },
+        {
+            "id": "kr-genre-01",
+            "category": "genre",
+            "title": "붐뱁 정박과 끝음절 무게",
+            "tags": [
+                "붐뱁",
+                "정박",
+                "타이트"
+            ],
+            "knowledge": "붐뱁은 스네어가 떨어지는 2박과 4박에 끝음절이 정확히 꽂혀야 살아난다. 90년대 국힙의 단단한 톤도 여기서 나온다.",
+            "application": "붐뱁이면 각 줄의 끝 두 음절을 또렷하게 끊고, 받침이 단단한 단어를 강박 위치에 놓아라."
+        },
+        {
+            "id": "kr-genre-02",
+            "category": "genre",
+            "title": "트랩 스타카토와 여백",
+            "tags": [
+                "트랩",
+                "스타카토",
+                "바운스"
+            ],
+            "knowledge": "트랩은 808 베이스와 하이햇이 울릴 자리가 필요하다. 길게 흐르는 문장보다 짧은 구절을 툭툭 끊는 방식이 맞다.",
+            "application": "트랩이면 2~3어절 구절 단위로 끊고, 구절 사이에 여백을 남겨 바운스를 만들어라."
+        },
+        {
+            "id": "kr-genre-03",
+            "category": "genre",
+            "title": "멜로딕·싱잉랩의 열린 모음",
+            "tags": [
+                "멜로딕",
+                "싱잉랩",
+                "멜로디"
+            ],
+            "knowledge": "선율이 얹히는 랩은 끝이 울림소리로 열리는 음절에서 멜로디가 자연스럽게 흐른다.",
+            "application": "싱잉이나 멜로딕 랩이면 줄 끝을 ㄴ, ㄹ, ㅁ, ㅇ 받침이나 받침 없는 음절로 두어라."
+        },
+        {
+            "id": "kr-lang-01",
+            "category": "language",
+            "title": "영어는 문장 속 양념으로",
+            "tags": [
+                "코드스위칭",
+                "영어",
+                "한영"
+            ],
+            "knowledge": "영어가 줄 끝마다 기계적으로 붙으면 어색하다. 이중 언어 래퍼들은 영어를 문장 중간이나 강조 지점에 단어와 짧은 구절 단위로 녹인다.",
+            "application": "영어는 단어나 짧은 구절로 넣고, 한 줄에 영어를 한 번 이하로 제한하라. 키워드에 들어 있는 영어는 그대로 살려라."
+        },
+        {
+            "id": "kr-struct-01",
+            "category": "structure",
+            "title": "4마디 셋업과 페이오프",
+            "tags": [
+                "구조",
+                "4마디",
+                "펀치라인"
+            ],
+            "knowledge": "네 줄이 하나의 호흡 단위여야 벌스 전체가 지루하지 않다. 앞 두 줄로 상황을 깔고, 셋째 줄에서 시선을 틀고, 넷째 줄에서 한 방을 터뜨려라.",
+            "application": "4줄마다 상황 제시, 전환, 펀치의 역할을 나눠 써라."
+        },
+        {
+            "id": "kr-struct-02",
+            "category": "structure",
+            "title": "초반 모티프 회수",
+            "tags": [
+                "회수",
+                "수미상관",
+                "완성도"
+            ],
+            "knowledge": "첫 줄에 가볍게 던진 단어나 행동을 마지막에서 다른 뜻으로 다시 꺼내면 완성도가 올라간다.",
+            "application": "벌스 초반의 단어 하나를 골라 마지막 두 줄에서 의미를 뒤집어 다시 등장시켜라."
+        },
+        {
+            "id": "kr-struct-03",
+            "category": "structure",
+            "title": "벌스 첫 두 줄의 여는 법",
+            "tags": [
+                "도입부",
+                "첫줄",
+                "몰입"
+            ],
+            "knowledge": "벌스의 첫 두 줄은 청자가 화자를 파악하는 자리다. 숫자나 지명으로 열면 설정 설명서처럼 들리고, 태도나 말투로 열면 바로 몰입된다.",
+            "application": "첫 두 줄은 화자의 태도, 상황, 상대에게 던지는 말로 시작하라. 나이, 지명, 사물 같은 구체 명사는 셋째 줄 이후에 근거로 등장시켜라."
+        },
+        {
+            "id": "kr-diction-01",
+            "category": "diction",
+            "title": "AI 티 나는 표현 피하기",
+            "tags": [
+                "AI티",
+                "번역투",
+                "해설어미"
+            ],
+            "knowledge": "시적 번역투, 감정 해설, 추측 어미는 AI 가사의 대표적 특징이다. '~인 것 같아', '하는 듯해'나 꿈, 빛, 어둠 같은 추상 은유가 여러 번 나오면 바로 티가 난다.",
+            "application": "해설하는 어미를 쓰지 말고 단정적인 구어체로 말하라. 같은 은유를 반복하지 말고, 추상 명사 대신 행동과 대화로 밀어붙여라."
+        }
     ];
 
     const AI_CLICHE_BLACKLIST = [
@@ -1168,6 +1387,15 @@
       "from the bottom","hustle hard","wishin' on me","no pain no gain",
       "push start","keep rolling","straight up","wake up","flash out","cash out","no way","get out","high beam","shift up","look up"
     ];
+
+    /* =====================================================================
+       SHARED RULES: 프롬프트와 감사 로직이 이 기준을 함께 쓴다
+    ===================================================================== */
+    const CONCRETE_DETAIL_RULE = "디테일 배치 원칙: 벌스의 첫 두 줄에는 키워드나 맥락에 없는 구체 명사(나이 숫자, 지명, 역 이름, 사물, 시각, 금액)를 뜬금없이 꺼내며 시작하지 마라. 첫 두 줄은 화자의 태도, 상황, 상대에게 던지는 말로 먼저 깔고, 구체 디테일은 그 상황을 뒷받침하는 근거로 셋째 줄 이후에 붙여라. 디테일을 넣을 때는 앞뒤 줄과 이어지는 이유(그래서, 그날, 근데)를 함께 써서 설명 없이도 자연스럽게 연결되게 하라. 키워드나 맥락에 이미 들어 있는 구체 명사는 이 제한과 상관없이 쓸 수 있다.";
+    const OPENING_WINDOW_LINES = 2;
+    const PROP_STACK_THRESHOLD = 3;
+    const OPENING_NUMBER_RE = /\d+|(?:스물|서른|마흔|쉰|예순|일흔|여든|아흔|스무|열|다섯|여섯|일곱|여덟|아홉)[가-힣]*\s*(?:살|시|분|원|층|개월|년|명|시간|초)|나이\s*(?:가|는|도)?\s*(?:스물|서른|마흔|쉰|예순|일흔|여든|아흔|스무|열)/g;
+    const OPENING_PLACE_RE = /[가-힣]{2,6}역(?=\s|에|앞|근처|$)|[가-힣]{2,4}(?:동|구|시)\s*(?:앞|근처|에서|골목|아파트|원룸)/g;
 
     const UNREQUESTED_PROP_WORDS = [
       "시계","초침","거울","룸미러","핸들","엑셀","페달","타이어","가드레일","전조등","속도계","브레이크","엔진","배기음","트렁크",
@@ -1706,7 +1934,7 @@
       scheduleStep(step, time) {
         const preset = this.presets[this.currentBeat] || this.presets.bright_boombap;
         const isTrap = preset.isTrap;
-        const drumStep = step % 32;
+        const drumStep = step % preset.kick.length;
         const bpm = Number($("drumBpm").value) || preset.defaultBpm;
         const sixteenth = 60.0 / bpm / 4;
         const swingOffset = (step % 2 === 1) ? (sixteenth * preset.swingRatio) : 0;
@@ -1723,10 +1951,10 @@
 
         if (isTrap && preset.bass808?.[step]) {
           const b = preset.bass808[step];
-          this.trigger808(t, b, b.dur * (140 / bpm), this.currentBeat === "dark_trap");
+          this.trigger808(t, b, b.dur * (140 / bpm), preset.dark || this.currentBeat === "dark_trap");
         } else if (!isTrap && preset.bass?.[step]) {
           const b = preset.bass[step];
-          this.triggerBoomBapBass(t, b, b.dur * (90 / bpm), this.currentBeat === "dark_boombap");
+          this.triggerBoomBapBass(t, b, b.dur * (90 / bpm), preset.dark || this.currentBeat === "dark_boombap");
         }
 
         const kickVel = preset.kick[drumStep];
@@ -1756,7 +1984,7 @@
           if (!this.isPlaying) return;
           const ledIdx = step % 16;
           const barIdx = Math.floor(step / 16);
-          if ($("barIndicator")) $("barIndicator").textContent = `BAR ${barIdx + 1}/4`;
+          if ($("barIndicator")) $("barIndicator").textContent = `BAR ${barIdx + 1}/${Math.max(1, Math.round((preset.loopSteps || 64) / 16))}`;
           if ($("abmChordReadout") && preset.chordNames[barIdx]) $("abmChordReadout").textContent = preset.chordNames[barIdx];
           for (let i = 0; i < 16; i++) $(`led-${i}`)?.classList.toggle("active", i === ledIdx);
         }, delayMs);
@@ -1769,7 +1997,7 @@
         while (this.nextNoteTime < this.ctx.currentTime + 0.1) {
           this.scheduleStep(this.currentStep, this.nextNoteTime);
           this.nextNoteTime += stepSec;
-          this.currentStep = (this.currentStep + 1) % 64;
+          this.currentStep = (this.currentStep + 1) % (preset.loopSteps || 64);
         }
       },
 
@@ -1820,6 +2048,7 @@
       },
 
       start() {
+        if (this.currentBeat === "freestyle") buildFreestylePreset(false);
         this.ensureAudio();
         this.isPlaying = true; this.currentStep = 0; this.nextNoteTime = this.ctx.currentTime + 0.03;
         const btn = $("drumToggleBtn"); btn.textContent = "■ STOP"; btn.classList.add("active");
@@ -1997,6 +2226,22 @@
       return lines.join("\n").replace(/\n{3,}/g, "\n\n").trim();
     }
 
+    function findOpeningViolations(lyrics, userContext) {
+      const ctx = String(userContext || "");
+      const head = lyrics.split(/\r?\n/).map(l => l.trim()).filter(Boolean).slice(0, OPENING_WINDOW_LINES).join(" ");
+      const hits = new Set();
+      for (const re of [OPENING_NUMBER_RE, OPENING_PLACE_RE]) {
+        for (const m of head.matchAll(re)) {
+          const token = m[0].trim();
+          if (token && !ctx.includes(token)) hits.add(token);
+        }
+      }
+      for (const word of UNREQUESTED_PROP_WORDS) {
+        if (!ctx.includes(word) && head.includes(word)) hits.add(word);
+      }
+      return Array.from(hits);
+    }
+
     function findUnrequestedProps(lyrics, userContext) {
       const ctx = String(userContext || "");
       const found = new Set();
@@ -2004,7 +2249,7 @@
         if (ctx.includes(word)) continue;
         if (lyrics.includes(word)) found.add(word);
       }
-      return found.size >= 3 ? Array.from(found) : [];
+      return Array.from(found);
     }
 
     function detectLazySuffixRun(lines) {
@@ -2064,6 +2309,13 @@
         }
       }
 
+      // Check unmotivated concrete details in the opening lines
+      const openingHits = findOpeningViolations(lyrics, userContext);
+      const openingIssue = openingHits.length > 0;
+      if (openingIssue) {
+        reasons.unshift(`벌스 첫 두 줄에 맥락 없이 구체 디테일 [${openingHits.join(", ")}]이 뜬금없이 나옴. 첫 두 줄은 화자의 태도나 상황을 먼저 말로 깔고, 구체 디테일은 셋째 줄 이후에 근거로 옮겨라. 디테일을 빼기보다 앞뒤 줄과 이어지는 이유를 붙여라.`);
+      }
+
       // Check lazy verb-ending repetition
       const maxSuffixRun = detectLazySuffixRun(lines);
       if (maxSuffixRun >= 4) {
@@ -2078,8 +2330,8 @@
 
       // Check excessive unrequested concrete objects / props
       const foundProps = findUnrequestedProps(lyrics, userContext);
-      if (foundProps.length >= 2) {
-        reasons.push(`요청하지 않은 사물·소품·풍경 단어 [${foundProps.join(", ")}]가 불필요하게 나열됨. 사물 묘사를 덜어내고 화자의 태도·심리·관계·대화체와 펀치라인으로 교체하라.`);
+      if (foundProps.length >= PROP_STACK_THRESHOLD) {
+        reasons.push(`요청하지 않은 사물·소품 단어 [${foundProps.join(", ")}]가 한 벌스에 여러 개 이유 없이 쌓임. 꼭 필요한 한두 개만 남기고 나머지는 화자의 행동이나 대화로 바꿔라.`);
       }
 
       // Check unrequested BPM / beat meta-rap
@@ -2096,7 +2348,7 @@
         reasons.push(`뻔한 영어 상투어(${clicheHits.length}줄)가 포함됨. 상투어를 제거하고 자연스러운 표현으로 교체하라.`);
       }
 
-      return { needsFix: reasons.length > 0, reasons, foundProps, engLineCount: engLines.length };
+      return { needsFix: reasons.length > 0, reasons, foundProps, engLineCount: engLines.length, openingIssue };
     }
 
     function analyzeLyricsStructure(rawText, title = "", tags = [], note = "") {
@@ -2236,6 +2488,7 @@
     }
 
     function renderPrompterLyrics(rawLyrics) {
+      if (AutoBeatMachine.currentBeat === "freestyle") buildFreestylePreset(false, rawLyrics);
       const outEl = $("verseOutput");
       if (!rawLyrics || !rawLyrics.trim()) {
         SELECTED_BAR_INDICES.clear();
@@ -2367,10 +2620,10 @@
         ? "사용자가 요청한 키워드 범위 내에서만 음악 관련 단어를 쓰고, BPM 숫자는 언급하지 마라."
         : "메타 랩(자기언급) 금지: 가사 안에서 BPM 숫자, '비트 위에서', '마이크를 쥐어', '랩을 뱉어', '플로우', '라임', '벌스' 같은 자기언급 표현을 쓰지 마라.";
 
-      const propRule = "나열용 소품 금지: 키워드·맥락과 무관한 물건과 배경을 이유 없이 깔지 마라. 대신 한 장면에 꽂히는 구체적 고유명사(브랜드, 지명, 금액, 시각, 동네 이름)는 적극적으로 써라. 설명 대신 행동과 대화로 밀어붙여라.";
+      const propRule = "소품 나열 금지: 한 벌스에 이유 없는 사물이나 배경 단어를 여러 개 쌓지 마라. 꼭 필요한 한두 개만 남기고, 나머지는 화자의 행동이나 대화로 보여줘라.";
 
       if (!enabled) {
-        return `1. 언어 규칙: ${engSpec.rule}\n2. ${propRule}\n3. ${metaRule}\n4. 줄 번호·태그 금지: (01), 1., [Verse] 등을 절대 쓰지 마라.`;
+        return `1. 언어 규칙: ${engSpec.rule}\n2. ${CONCRETE_DETAIL_RULE} ${propRule}\n3. ${metaRule}\n4. 줄 번호·태그 금지: (01), 1., [Verse] 등을 절대 쓰지 마라.`;
       }
 
       return `
@@ -2380,13 +2633,13 @@
 3. 4마디 Setup → Payoff 펀치라인: 매 4마디 묶음마다 1~2마디에서 상황·태도를 깔고, 3마디에서 시선을 비틀고, 4마디에서 기억에 박히는 펀치라인(이중 의미, 역설, 냉소적 반전, 직설적 카운터)으로 마무리하라.
 4. 비대칭 플로우 & 마디 넘김(Enjambment): 모든 줄이 비슷한 길이와 어순으로 떨어지게 쓰지 마라. 짧은 단타(5~7음절), 다음 마디 첫 박으로 문장이 넘어가는 엇박, 쉼표 호흡을 섞어 실제 래퍼의 그루브를 만들어라.
 5. 언어 & 코드스위칭 규칙 (최우선 준수): ${engSpec.rule}
-6. ${propRule}
+6. ${CONCRETE_DETAIL_RULE} ${propRule}
 7. 사람 이름·은어·속어 완전 수용: 사용자가 입력한 키워드(사람 이름, 별명, 힙합 은어, 속어, 신조어, 거친 표현 포함)는 창작 가사의 핵심 소재다. 순화·회피하지 말고 원래 단어의 뉘앙스를 살려 자연스럽게 녹여라.
 8. ${metaRule}
 9. 금지 상투어:
    - 한국어: ${bannedKo.join(", ")}
    - 영어: ${EN_CLICHE_BLACKLIST.join(", ")}
-10. 실제 힙합 작법: 한 마디에 의미 두 겹(이중 의미)을 심고, 2~4음절 단어로 내부 라임과 끝 라임을 겹쳐라. 자랑, 도발, 자조, 고백을 1인칭 직설로 밀고, 고유명사·지명·금액·시간처럼 현실에 못 박히는 디테일을 써라. 한 벌스 안에서 말투를 한 번 비틀어 청자를 놀라게 하라. 모든 줄을 같은 길이와 같은 어순으로 맞추지 마라.
+10. 실제 힙합 작법: 한 마디에 의미 두 겹(이중 의미)을 심고, 2~4음절 단어로 내부 라임과 끝 라임을 겹쳐라. 자랑, 도발, 자조, 고백을 1인칭 직설로 밀고, 말투를 한 번 비틀어 청자를 놀라게 하라. 모든 줄을 같은 길이와 같은 어순으로 맞추지 마라. 구체 디테일은 위 디테일 배치 원칙을 지키면서 상황을 실감나게 하는 데만 써라.
 11. 출력 형식 엄수: 줄 앞에 (01), 01, 1., [Verse 1] 등 어떤 숫자·기호·헤더도 붙이지 마라. 오직 순수 가사 본문만 출력하라.`;
     }
 
@@ -2531,18 +2784,18 @@
         let finalLyrics = "";
         if (threeStep) {
           showProgress(`[1/3] BLUEPRINT // RHYME CLUSTERS & PUNCHLINE ARC`);
-          const blueprint = await callAI(ctx.sysPrompt, `다음 조건으로 ${ctx.bars}마디 벌스 설계 메모만 간결하게 작성해라.\n- 포함할 키워드(사람 이름·은어 포함 전부 활용): ${ctx.keywords || "자유"}\n- 맥락/상황: ${ctx.topic || "키워드 중심의 태도와 이야기"}\n- 장르/분위기: ${ctx.genre} / ${ctx.mood}\n- 리듬감 참고: ${ctx.cadenceHint}\n- 전개: ${ctx.story}\n- 언어 모드 지침: ${ctx.engSpec.planRule}\n\n[필수 설계 항목]\n1. 화자 페르소나 & 말투 (누구에게 어떤 톤으로 말하는지)\n2. 4마디 단위 전개 & 각 4마디 끝을 장식할 핵심 펀치라인/반전 아이디어\n3. 실제로 쓸 2~3음절 한국어 모음 라임 단어 묶음 3~4세트 (어미 반복 금지, 명사·핵심어 위주)\n4. 주의: 키워드에 없는 사물 나열 금지, BPM/비트 자기언급 금지.\n\n[참고 DB]\n${ctx.corpusText}`, abortController.signal);
+          const blueprint = await callAI(ctx.sysPrompt, `다음 조건으로 ${ctx.bars}마디 벌스 설계 메모만 간결하게 작성해라.\n- 포함할 키워드(사람 이름·은어 포함 전부 활용): ${ctx.keywords || "자유"}\n- 맥락/상황: ${ctx.topic || "키워드 중심의 태도와 이야기"}\n- 장르/분위기: ${ctx.genre} / ${ctx.mood}\n- 리듬감 참고: ${ctx.cadenceHint}\n- 전개: ${ctx.story}\n- 언어 모드 지침: ${ctx.engSpec.planRule}\n\n[필수 설계 항목]\n1. 화자 페르소나 & 말투 (누구에게 어떤 톤으로 말하는지)\n2. 4마디 단위 전개 & 각 4마디 끝을 장식할 핵심 펀치라인/반전 아이디어\n3. 실제로 쓸 2~3음절 한국어 모음 라임 단어 묶음 3~4세트 (어미 반복 금지, 명사·핵심어 위주)\n4. 주의: ${CONCRETE_DETAIL_RULE} BPM/비트 자기언급 금지.\n\n[참고 DB]\n${ctx.corpusText}`, abortController.signal);
           $("planView").textContent = blueprint;
 
           showProgress(`[2/3] DRAFTING // SPOKEN FLOW & ${ctx.engMixMode.toUpperCase()}`);
-          const draft = await callAI(ctx.sysPrompt, `아래 설계 메모를 바탕으로 정확히 ${ctx.bars}줄(${ctx.bars}마디) 랩 벌스를 작성해라.\n1. 필수 반영 키워드: ${ctx.keywords || "자유"} (사람 이름·은어·속어는 빠뜨리거나 순화하지 말고 그대로 녹여라)\n2. 말맛과 리듬: 실제 사람이 입으로 뱉는 구어체로 써라. 동사 어미(~어/~아/~지)만 반복하지 말고, 설계한 다음절 모음 라임을 줄 안팎에 쫀득하게 배치하라.\n3. 4마디 구조: 매 4마디마다 1~2마디 빌드업 → 3마디 전환 → 4마디 펀치라인으로 타격감을 만들어라.\n4. 언어 모드(필수 준수): ${ctx.engSpec.rule}\n5. 호흡: ${ctx.breathSpec.rule}\n6. 라임 밀도: ${ctx.rhyme}\n7. 출력 형식: 줄 앞 번호((01), 1. 등)와 섹션 태그([Verse]) 없이, 4마디마다 빈 줄로 구분해 순수 가사 ${ctx.bars}줄만 출력하라.\n\n[설계 메모]\n${blueprint}\n\n[참고 스타일]\n${ctx.corpusText}`, abortController.signal);
+          const draft = await callAI(ctx.sysPrompt, `아래 설계 메모를 바탕으로 정확히 ${ctx.bars}줄(${ctx.bars}마디) 랩 벌스를 작성해라.\n1. 필수 반영 키워드: ${ctx.keywords || "자유"} (사람 이름·은어·속어는 빠뜨리거나 순화하지 말고 그대로 녹여라)\n2. 말맛과 리듬: 실제 사람이 입으로 뱉는 구어체로 써라. 동사 어미(~어/~아/~지)만 반복하지 말고, 설계한 다음절 모음 라임을 줄 안팎에 쫀득하게 배치하라.\n3. 4마디 구조: 매 4마디마다 1~2마디 빌드업 → 3마디 전환 → 4마디 펀치라인으로 타격감을 만들어라. ${CONCRETE_DETAIL_RULE}\n4. 언어 모드(필수 준수): ${ctx.engSpec.rule}\n5. 호흡: ${ctx.breathSpec.rule}\n6. 라임 밀도: ${ctx.rhyme}\n7. 출력 형식: 줄 앞 번호((01), 1. 등)와 섹션 태그([Verse]) 없이, 4마디마다 빈 줄로 구분해 순수 가사 ${ctx.bars}줄만 출력하라.\n\n[설계 메모]\n${blueprint}\n\n[참고 스타일]\n${ctx.corpusText}`, abortController.signal);
 
           showProgress(`[3/3] MASTERING // A&R POLISH & PUNCHLINE AUDIT`);
-          finalLyrics = await callAI(ctx.sysPrompt, `너는 까다로운 탑티어 국힙 A&R이자 가사 닥터다. 아래 초안을 소리 내어 읽어보며 어색하거나 밋밋한 줄을 프로 수준으로 끌어올려라.\n[필수 검열 및 업그레이드]\n1. 말맛 교정: 글쓰기 문장, 번역투("나의", "그대의", "~인 것 같아", "~하는 듯해"), 설명조가 있으면 즉시 살아있는 구어체·생략형·대화체로 바꿔라.\n2. 라임·어미 업그레이드: ~어/~아/~지 같은 어미가 3줄 이상 연속되면 어미를 깨고 명사/핵심어 기반 다음절 모음 라임으로 교체하라.\n3. 펀치라인 강화: 4마디 끝줄이 약하거나 뻔하면 비유·언어유희·직설적 반전으로 타격감을 확 올려라.\n4. 언어 모드 준수: ${ctx.engSpec.masterRule}\n5. 불필요한 사물 나열 및 메타 랩 제거: 키워드(${ctx.keywords || "자유"})는 원형 그대로 살리되, 요청 없는 소품 나열이나 BPM/비트/랩 자기언급은 전부 지워라.\n6. 출력 형식: 줄 앞 번호나 태그 없이, 4마디마다 빈 줄로 구분해 정확히 ${ctx.bars}줄의 순수 가사만 출력하라.\n\n[초안]\n${draft}`, abortController.signal);
+          finalLyrics = await callAI(ctx.sysPrompt, `너는 까다로운 탑티어 국힙 A&R이자 가사 닥터다. 아래 초안을 소리 내어 읽어보며 어색하거나 밋밋한 줄을 프로 수준으로 끌어올려라.\n[필수 검열 및 업그레이드]\n1. 말맛 교정: 글쓰기 문장, 번역투("나의", "그대의", "~인 것 같아", "~하는 듯해"), 설명조가 있으면 즉시 살아있는 구어체·생략형·대화체로 바꿔라.\n2. 라임·어미 업그레이드: ~어/~아/~지 같은 어미가 3줄 이상 연속되면 어미를 깨고 명사/핵심어 기반 다음절 모음 라임으로 교체하라.\n3. 펀치라인 강화: 4마디 끝줄이 약하거나 뻔하면 비유·언어유희·직설적 반전으로 타격감을 확 올려라.\n4. 언어 모드 준수: ${ctx.engSpec.masterRule}\n5. 불필요한 사물 나열 및 메타 랩 제거: 키워드(${ctx.keywords || "자유"})는 원형 그대로 살리되, 요청 없는 소품 나열이나 BPM/비트/랩 자기언급은 전부 지워라. ${CONCRETE_DETAIL_RULE}\n6. 출력 형식: 줄 앞 번호나 태그 없이, 4마디마다 빈 줄로 구분해 정확히 ${ctx.bars}줄의 순수 가사만 출력하라.\n\n[초안]\n${draft}`, abortController.signal);
         } else {
           showProgress("GENERATING // SINGLE PASS");
           $("planView").textContent = "SINGLE PASS MODE";
-          finalLyrics = await callAI(ctx.sysPrompt, `정확히 ${ctx.bars}줄(${ctx.bars}마디) 프로 국힙 랩 벌스를 작성해라.\n- 필수 키워드(사람 이름·은어 포함): ${ctx.keywords || "자유"}\n- 맥락: ${ctx.topic || "키워드 중심의 태도와 이야기"}\n- 장르/분위기: ${ctx.genre} / ${ctx.mood}\n- 리듬감: ${ctx.cadenceHint}\n- 전개: ${ctx.story}\n- 라임: ${ctx.rhyme} (어미 반복 라임 금지, 다음절 모음 라임 사용)\n- 호흡: ${ctx.breathSpec.rule}\n- 언어 모드(필수 준수): ${ctx.engSpec.rule}\n- 절대 금지: 번역투, AI 상투어, 줄 앞 번호((01), 1. 등), 요청 없는 사물 나열, BPM/비트 자기언급.\n- 4마디마다 빈 줄, 순수 가사 본문만 출력.\n\n[참고 스타일]\n${ctx.corpusText}`, abortController.signal);
+          finalLyrics = await callAI(ctx.sysPrompt, `정확히 ${ctx.bars}줄(${ctx.bars}마디) 프로 국힙 랩 벌스를 작성해라.\n- 필수 키워드(사람 이름·은어 포함): ${ctx.keywords || "자유"}\n- 맥락: ${ctx.topic || "키워드 중심의 태도와 이야기"}\n- 장르/분위기: ${ctx.genre} / ${ctx.mood}\n- 리듬감: ${ctx.cadenceHint}\n- 전개: ${ctx.story}\n- 라임: ${ctx.rhyme} (어미 반복 라임 금지, 다음절 모음 라임 사용)\n- 호흡: ${ctx.breathSpec.rule}\n- 언어 모드(필수 준수): ${ctx.engSpec.rule}\n- 절대 금지: 번역투, AI 상투어, 줄 앞 번호((01), 1. 등), 요청 없는 사물 나열, BPM/비트 자기언급. ${CONCRETE_DETAIL_RULE}\n- 4마디마다 빈 줄, 순수 가사 본문만 출력.\n\n[참고 스타일]\n${ctx.corpusText}`, abortController.signal);
         }
 
         finalLyrics = cleanGeneratedLyrics(finalLyrics);
@@ -2551,7 +2804,7 @@
           for (let pass = 1; pass <= 2; pass++) {
             const audit = detectLyricFlaws(finalLyrics, { engMixMode: ctx.engMixMode, keywords: ctx.keywords, topic: ctx.topic });
             if (!audit.needsFix) break;
-            if (!ctx.humanizeOn && ctx.engMixMode !== "heavy") break;
+            if (!ctx.humanizeOn && ctx.engMixMode !== "heavy" && !audit.openingIssue) break;
 
             showProgress(`[AUTO-FIX ${pass}/2] POLISHING FLOW & ${ctx.engMixMode.toUpperCase()} QUALITY...`);
             const fixed = await callAI(ctx.sysPrompt, `아래 가사에서 다음 개선 필요 사항이 감지되었다:\n- ${audit.reasons.join("\n- ")}\n\n위 문제를 100% 해결하면서도 기존 가사의 좋은 펀치라인과 태도는 살려 완성도를 끌어올려라.\n[절대 조건]\n1. 언어 모드: ${ctx.engSpec.rule}\n2. 실제 래퍼가 뱉는 구어체 말맛과 다음절 모음 라임을 극대화하고, 같은 어미 반복과 번역투를 없애라.\n3. 키워드(${ctx.keywords || "자유"})의 사람 이름·은어는 원래 단어 그대로 유지하라.\n4. 줄 번호((01), 1. 등)나 설명 없이 4마디마다 빈 줄로 구분해 정확히 ${ctx.bars}줄의 순수 가사만 출력하라.\n\n[수정 대상 가사]\n${finalLyrics}`, abortController.signal);
@@ -2743,7 +2996,174 @@
       document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === `tab-${tabName}`));
     }
 
+    /* =========================================================================
+       FREESTYLE BUILDER (PAD 05): 가사 마디 구조 + 서브장르 + 분위기 -> 비트
+    ========================================================================= */
+    const FS_PITCH = ["C", "Db", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"];
+    const FS_QUALITY = {
+      m9:   { iv: [0, 3, 7, 10, 14], name: "m9" },
+      maj9: { iv: [0, 4, 7, 11, 14], name: "maj9" },
+      dom9: { iv: [0, 4, 7, 10, 14], name: "9" },
+      m7:   { iv: [0, 3, 7, 10], name: "m7" },
+      maj7: { iv: [0, 4, 7, 11], name: "maj7" }
+    };
+    const FS_PROGS = {
+      minor:  [{ o: 0, q: "m9" }, { o: 8, q: "maj7" }, { o: 3, q: "maj7" }, { o: 10, q: "dom9" }],
+      dorian: [{ o: 0, q: "m9" }, { o: 5, q: "dom9" }, { o: 0, q: "m9" }, { o: 10, q: "maj7" }],
+      major:  [{ o: 0, q: "maj9" }, { o: 5, q: "dom9" }, { o: 9, q: "m9" }, { o: 7, q: "dom9" }],
+      jazz:   [{ o: 2, q: "m9" }, { o: 7, q: "dom9" }, { o: 0, q: "maj9" }, { o: 9, q: "m7" }]
+    };
+    const FS_MOODS = [
+      { test: /쓸쓸|내면/, tonic: 9, prog: "minor" },
+      { test: /거칠|공격/, tonic: 4, prog: "minor" },
+      { test: /냉소|위트/, tonic: 2, prog: "dorian" },
+      { test: /자신감|여유/, tonic: 10, prog: "major" },
+      { test: /희망|벅찬/, tonic: 7, prog: "major" },
+      { test: /덤덤|사실/, tonic: 0, prog: "jazz" }
+    ];
+    const FS_GENRES = {
+      boom:  { label: "BOOM BAP", isTrap: false, bpm: 90, swing: 0.28, tone: "fm_rhodes", density: 1.0, vinyl: 0.045 },
+      jazz:  { label: "JAZZ HOP", isTrap: false, bpm: 84, swing: 0.32, tone: "fm_rhodes", density: 0.7, vinyl: 0.06 },
+      story: { label: "OLD SKOOL", isTrap: false, bpm: 92, swing: 0.2, tone: "mpc_chop", density: 0.6, vinyl: 0.05 },
+      trap:  { label: "TRAP", isTrap: true, bpm: 140, swing: 0, tone: "plugg_pad", density: 1.0, vinyl: 0 },
+      sing:  { label: "MELODIC", isTrap: true, bpm: 130, swing: 0, tone: "plugg_pad", density: 0.8, vinyl: 0 },
+      drill: { label: "DRILL", isTrap: true, bpm: 144, swing: 0, tone: "dark_atl", density: 1.2, vinyl: 0 }
+    };
+    const FS_PLOSIVE_INITIALS = new Set([0, 1, 3, 4, 7, 8, 12, 13]); // ㄱ ㄲ ㄷ ㄸ ㅂ ㅃ ㅈ ㅉ
+
+    function fsGenreKey(g) {
+      if (g.includes("재즈") || g.includes("로파이")) return "jazz";
+      if (g.includes("스토리") || g.includes("올드")) return "story";
+      if (g.includes("드릴")) return "drill";
+      if (g.includes("트랩")) return "trap";
+      if (g.includes("싱잉") || g.includes("이모")) return "sing";
+      return "boom";
+    }
+
+    function fsRng(seedText) {
+      let h = 2166136261;
+      for (let i = 0; i < seedText.length; i++) { h ^= seedText.charCodeAt(i); h = Math.imul(h, 16777619); }
+      return function () {
+        h = (h + 0x6D2B79F5) | 0;
+        let t = Math.imul(h ^ (h >>> 15), 1 | h);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    // 한 마디(한 줄)의 음절을 16분음표 위치에 펼치고, 파열음 초성과 받침 여부를 기록
+    function fsAnalyzeBar(line) {
+      const chars = String(line || "").match(/[가-힣]/g) || [];
+      if (!chars.length) return { density: 0.25, onsets: [{ step: 0, strong: false, closed: false }] };
+      const n = Math.min(16, chars.length);
+      const onsets = [];
+      for (let k = 0; k < n; k++) {
+        const code = chars[k].charCodeAt(0) - 0xAC00;
+        onsets.push({
+          step: Math.round((k * 16) / n),
+          strong: FS_PLOSIVE_INITIALS.has(Math.floor(code / 588)),
+          closed: code % 28 > 0
+        });
+      }
+      return { density: Math.min(1, chars.length / 14), onsets };
+    }
+
+    function buildFreestylePreset(updateBpm = false, lyricsText) {
+      const text = lyricsText === undefined ? LAST_GENERATED_VERSE : lyricsText;
+      const genreKey = fsGenreKey($("genre").value || "");
+      const G = FS_GENRES[genreKey];
+      const mood = $("mood").value || "";
+      const M = FS_MOODS.find(m => m.test.test(mood)) || FS_MOODS[5];
+      const dark = /거칠|쓸쓸|냉소/.test(mood);
+      const lines = String(text || "").split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const bars = Math.max(4, Math.min(32, lines.length || Number($("length").value) || 16));
+      const loopSteps = bars * 16;
+      const bpm = G.bpm + (/거칠/.test(mood) ? 4 : 0) - (/쓸쓸/.test(mood) ? 4 : 0);
+      const tone = (genreKey === "trap" || genreKey === "drill") ? (dark ? "dark_atl" : "plugg_pad") : G.tone;
+      const rnd = fsRng(`${text}|${genreKey}|${mood}`);
+
+      const kick = new Array(loopSteps).fill(0), snare = new Array(loopSteps).fill(0);
+      const hat = new Array(loopSteps).fill(0), openHat = new Array(loopSteps).fill(0);
+      const chords = {}, melody = {}, bass = {}, bass808 = {}, chordNames = [];
+      const progs = FS_PROGS[M.prog];
+      const put = (arr, idx, v) => { arr[idx] = Math.max(arr[idx], v); };
+
+      for (let b = 0; b < bars; b++) {
+        const base = b * 16;
+        const A = fsAnalyzeBar(lines[b]);
+        const d = A.density * G.density;
+        const p = progs[b % progs.length];
+        const rootPc = (M.tonic + p.o) % 12;
+        const Q = FS_QUALITY[p.q];
+        const notes = Q.iv.map(iv => 52 + ((rootPc + iv) % 12));
+        chordNames.push(FS_PITCH[rootPc] + Q.name);
+        chords[base] = { notes, dur: 3.2, vel: 0.86, strum: 0.02 };
+        if (!G.isTrap && rnd() < 0.6) chords[base + 11] = { notes, dur: 0.5, vel: 0.56, strum: 0.015 };
+
+        if (G.isTrap) {
+          bass808[base] = { note: 29 + rootPc, dur: 0.58 };
+          if (d > 0.45) bass808[base + 6] = { note: 29 + rootPc, dur: 0.44 };
+          if (rnd() < 0.7) bass808[base + 11] = { note: 29 + ((rootPc + 7) % 12), dur: 0.36, glideFrom: 29 + rootPc };
+        } else {
+          bass[base] = { note: 36 + rootPc, dur: 0.78 };
+          if (rnd() < 0.6 + 0.3 * d) bass[base + 10] = { note: 36 + ((rootPc + 7) % 12), dur: 0.45 };
+          if (d > 0.6) bass[base + 14] = { note: 36 + ((rootPc + 10) % 12), dur: 0.3 };
+        }
+
+        if (!G.isTrap) {
+          put(kick, base, 1.0);
+          if (b % 2 === 1 || d > 0.5) put(kick, base + 10, 0.9);
+          put(snare, base + 4, 1.0); put(snare, base + 12, 1.0);
+          for (let s = 0; s < 16; s += 2) put(hat, base + s, s % 4 === 0 ? 0.82 : 0.44);
+          if (d > 0.55) for (let s = 1; s < 16; s += 2) put(hat, base + s, 0.2 + 0.1 * rnd());
+          if (d > 0.75) put(openHat, base + 14, 0.62);
+          if (d > 0.5) put(snare, base + 15, 0.3);
+          let kickCount = 0;
+          for (const o of A.onsets) {
+            if (o.strong && o.step % 2 === 0 && o.step !== 0 && o.step !== 10 && kickCount < 2) {
+              put(kick, base + o.step, 0.66); kickCount++;
+            }
+          }
+        } else {
+          put(kick, base, 1.0);
+          for (const o of A.onsets) if (o.strong && (o.step === 6 || o.step === 10 || o.step === 14)) put(kick, base + o.step, 0.8);
+          put(snare, base + 8, 1.0);
+          for (let s = 0; s < 16; s += 4) put(hat, base + s, 0.55);
+          for (const o of A.onsets) {
+            if (o.strong && rnd() < 0.2) hat[base + o.step] = 3;
+            else put(hat, base + o.step, 0.5 + 0.3 * rnd());
+          }
+          if (d > 0.5) put(openHat, base + 14, 0.6);
+        }
+
+        if (!dark && (M.prog === "major" || M.prog === "jazz") && d > 0.4) {
+          const slot = A.onsets.find(o => o.strong && o.step % 4 === 2);
+          if (slot && rnd() < 0.5) {
+            melody[base + slot.step] = { note: 72 + ((rootPc + Q.iv[Math.floor(rnd() * Q.iv.length)]) % 12), dur: 0.36, vel: 0.36 + 0.06 * rnd() };
+          }
+        }
+      }
+
+      const preset = {
+        name: `FREESTYLE // ${G.label} · ${M.prog.toUpperCase()}`,
+        isTrap: G.isTrap, dark, defaultBpm: bpm, swingRatio: G.swing, vinylLevel: G.vinyl,
+        chordTone: tone, chordNames, chords, melody, bass, bass808,
+        kick, snare, hat, openHat, loopSteps
+      };
+      AutoBeatMachine.presets.freestyle = preset;
+
+      const meta = $("fsPadMeta");
+      if (meta) meta.textContent = `${bpm} BPM · ${FS_PITCH[M.tonic]} ${M.prog.toUpperCase()} · ${bars} BARS`;
+      if (updateBpm) setDrumBpm(bpm);
+      if (AutoBeatMachine.currentBeat === "freestyle") {
+        if ($("abmChordReadout")) $("abmChordReadout").textContent = chordNames[0];
+        AutoBeatMachine.updateVinylBed();
+      }
+      return preset;
+    }
+
     function syncBeatToFormIfIdle() {
+      if (AutoBeatMachine.currentBeat === "freestyle") { buildFreestylePreset(!AutoBeatMachine.isPlaying); return; }
       if (AutoBeatMachine.isPlaying) return;
       const g = $("genre").value || "", m = $("mood").value || "";
       const isDark = m.includes("거칠") || m.includes("쓸쓸") || m.includes("냉소");
@@ -2792,9 +3212,13 @@
       safeOn("drumToggleBtn", "click", () => AutoBeatMachine.toggle());
       safeOn("bpmDownBtn", "click", () => setDrumBpm(Number($("drumBpm").value) - 1));
       safeOn("bpmUpBtn", "click", () => setDrumBpm(Number($("drumBpm").value) + 1));
-      document.querySelectorAll(".abm-pad").forEach(pad => pad.addEventListener("click", () => AutoBeatMachine.selectBeat(pad.dataset.beat, true)));
+      document.querySelectorAll(".abm-pad").forEach(pad => pad.addEventListener("click", () => {
+        if (pad.dataset.beat === "freestyle") buildFreestylePreset(false);
+        AutoBeatMachine.selectBeat(pad.dataset.beat, true);
+      }));
       document.querySelectorAll(".abm-stem-btn").forEach(btn => btn.addEventListener("click", () => AutoBeatMachine.toggleStem(btn.dataset.stem)));
       safeOn("genre", "change", syncBeatToFormIfIdle);
+      safeOn("mood", "change", () => { if (AutoBeatMachine.currentBeat === "freestyle") buildFreestylePreset(!AutoBeatMachine.isPlaying); });
       safeOn("mood", "change", syncBeatToFormIfIdle);
 
       safeOn("fontDownBtn", "click", () => {
