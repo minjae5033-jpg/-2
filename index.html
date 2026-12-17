@@ -43,6 +43,7 @@
       -webkit-font-smoothing: antialiased; overflow-x: hidden;
     }
 
+    /* Monochrome Studio Backdrop (Fixed Layer 0) */
     body::before {
       content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
       background-color: #08090b;
@@ -186,12 +187,12 @@
     .brand-titles h1 { margin: 0; font-family: var(--font-display); font-size: 1.32rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; line-height: 1.1; }
     .brand-sub { font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.2em; color: var(--text-dim); text-transform: uppercase; }
 
-    .nav-modes { display: flex; align-items: center; gap: 6px; padding: 8px 12px; flex: 1; flex-wrap: wrap; }
+    .nav-modes { display: flex; align-items: center; gap: 6px; padding: 8px 12px; flex: 1; }
     .tab-btn {
-      position: relative; padding: 9px 13px; border-radius: 3px; border: 1px solid #08090b;
+      position: relative; padding: 9px 15px; border-radius: 3px; border: 1px solid #08090b;
       background: linear-gradient(180deg, #2a2f39 0%, #191d24 58%, #12151b 100%);
-      color: var(--text-dim); font-size: 0.71rem; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 7px;
+      color: var(--text-dim); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
       box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 3px 0 #07080a, 0 4px 7px rgba(0,0,0,0.5);
       transition: transform 0.06s ease, box-shadow 0.06s ease, color 0.12s;
     }
@@ -199,7 +200,7 @@
       content: ""; width: 6px; height: 6px; border-radius: 50%;
       background: #272d38; border: 1px solid #090a0d; box-shadow: inset 0 1px 2px rgba(0,0,0,0.85);
     }
-    .tab-btn .tab-idx { color: var(--text-mute); font-size: 0.62rem; }
+    .tab-btn .tab-idx { color: var(--text-mute); font-size: 0.64rem; }
     .tab-btn:hover { color: var(--text); background: linear-gradient(180deg, #333945 0%, #20252e 60%, #161a21 100%); }
     .tab-btn:active { transform: translateY(2px); box-shadow: inset 0 2px 4px rgba(0,0,0,0.78), 0 1px 0 #07080a; }
     .tab-btn.active {
@@ -221,7 +222,7 @@
     .badge.cloud .dot { background: var(--cloud); box-shadow: 0 0 7px rgba(56,189,248,0.85); }
     .badge.err .dot { background: var(--err); box-shadow: 0 0 7px rgba(239,68,68,0.85); }
 
-    @media (max-width: 1020px) {
+    @media (max-width: 980px) {
       .brand-unit { width: 100%; border-right: none; border-bottom: 1px solid var(--line); }
       .nav-modes { width: 100%; border-bottom: 1px solid var(--line); }
       .tab-btn { flex: 1; justify-content: center; padding: 10px 8px; }
@@ -452,7 +453,7 @@
     .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
     /* =====================================================================
-       BOOTH PROMPTER, MENTOR ENGINE, TRAINER & SETTINGS
+       BOOTH PROMPTER, TRAINER & SETTINGS
     ===================================================================== */
     .status-strip { display: none; margin-bottom: 12px; padding: 9px 12px; font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.04em; white-space: pre-wrap; border-radius: 2px; }
     .status-strip.progress { background: rgba(229,169,60,0.12); border: 1px solid var(--accent); color: #fde68a; }
@@ -481,73 +482,7 @@
       color: var(--accent-bright); text-transform: uppercase; min-height: 30px; align-items: center;
     }
     .log-stack { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
-    .detail-body { padding: 10px 12px; font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-dim); white-space: pre-wrap; max-height: 240px; overflow-y: auto; line-height: 1.6; }
-
-    /* MENTOR TAB SPECIFIC STYLES */
-    .engine-pills {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 13px;
-    }
-    @media (max-width: 520px) { .engine-pills { grid-template-columns: 1fr; } }
-    .engine-pill {
-      display: flex; align-items: center; justify-content: center; gap: 7px; padding: 7px 8px;
-      background: rgba(6, 7, 10, 0.8); border: 1px solid rgba(229, 169, 60, 0.35); border-radius: 2px;
-      font-family: var(--font-mono); font-size: 0.63rem; font-weight: 700; letter-spacing: 0.1em; color: var(--accent-bright);
-      text-transform: uppercase;
-    }
-    .engine-pill .led { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 7px rgba(34,197,94,0.9); }
-
-    .mentor-report-wrap { display: none; flex-direction: column; gap: 12px; }
-    .mentor-report-wrap.show { display: flex; }
-
-    .mentor-score-header {
-      display: flex; align-items: center; justify-content: space-between; gap: 14px;
-      padding: 14px 16px; background: var(--surface-well); border: 1px solid var(--line-strong);
-      border-left: 3px solid var(--accent);
-    }
-    .mentor-grade-box { display: flex; align-items: center; gap: 14px; }
-    .mentor-grade-badge {
-      width: 54px; height: 54px; display: flex; align-items: center; justify-content: center;
-      font-family: var(--font-display); font-size: 1.7rem; font-weight: 700;
-      color: #0b0803; background: linear-gradient(180deg, #f8cb6f 0%, #d49426 100%);
-      border: 1px solid #2b1a04; border-radius: 3px;
-      box-shadow: 0 0 16px rgba(229,169,60,0.42), inset 0 1px 0 rgba(255,250,220,0.75);
-      flex-shrink: 0;
-    }
-    .mentor-total-title { font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.16em; color: var(--text-mute); text-transform: uppercase; }
-    .mentor-total-score { font-family: var(--font-display); font-size: 1.38rem; font-weight: 700; color: var(--text); line-height: 1.15; }
-    .mentor-summary-meta { font-family: var(--font-mono); font-size: 0.66rem; color: var(--accent-bright); letter-spacing: 0.08em; text-align: right; }
-
-    .mentor-engine-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
-    }
-    @media (max-width: 640px) { .mentor-engine-grid { grid-template-columns: 1fr; } }
-    .mentor-engine-card {
-      padding: 11px 12px; background: var(--surface-well); border: 1px solid var(--line); border-radius: 2px;
-      display: flex; flex-direction: column; gap: 6px;
-    }
-    .mec-head { display: flex; align-items: center; justify-content: space-between; font-family: var(--font-mono); font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; color: var(--text-dim); }
-    .mec-score { font-family: var(--font-display); font-size: 1.12rem; font-weight: 700; color: var(--accent-bright); }
-    .mec-meter { height: 6px; background: #14171d; border: 1px solid rgba(255,255,255,0.08); border-radius: 1px; overflow: hidden; }
-    .mec-meter-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #b57a16 0%, #f7c766 100%); transition: width 0.35s ease; }
-    .mec-stat { font-family: var(--font-mono); font-size: 0.63rem; color: var(--text-mute); line-height: 1.45; }
-
-    .mentor-card {
-      padding: 13px 15px; background: var(--surface-well); border: 1px solid var(--line); border-radius: 2px;
-    }
-    .mentor-card.pros { border-left: 2px solid var(--ok); }
-    .mentor-card.cons { border-left: 2px solid var(--err); }
-    .mentor-card.overall { border-left: 2px solid var(--accent); }
-    .mentor-card-label {
-      font-family: var(--font-mono); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.14em;
-      text-transform: uppercase; margin-bottom: 8px; display: flex; align-items: center; gap: 7px;
-    }
-    .mentor-card.overall .mentor-card-label { color: var(--accent-bright); }
-    .mentor-card.pros .mentor-card-label { color: #86efac; }
-    .mentor-card.cons .mentor-card-label { color: #fca5a5; }
-    .mentor-prose { font-size: 0.89rem; line-height: 1.7; color: var(--text); white-space: pre-wrap; margin: 0; }
-    .mentor-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 0.87rem; line-height: 1.62; color: #e2e8f0; }
-    .mentor-split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    @media (max-width: 680px) { .mentor-split { grid-template-columns: 1fr; } }
+    .detail-body { padding: 10px 12px; font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-dim); white-space: pre-wrap; max-height: 220px; overflow-y: auto; line-height: 1.6; }
 
     .db-mini-bar {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
@@ -587,8 +522,7 @@
       <nav class="nav-modes" aria-label="Console Modes">
         <button type="button" class="tab-btn active" data-tab="studio"><span class="tab-idx">01</span>STUDIO</button>
         <button type="button" class="tab-btn" data-tab="trainer"><span class="tab-idx">02</span>TRAINER</button>
-        <button type="button" class="tab-btn" data-tab="mentor"><span class="tab-idx">03</span>MENTOR</button>
-        <button type="button" class="tab-btn" data-tab="settings"><span class="tab-idx">04</span>SETUP</button>
+        <button type="button" class="tab-btn" data-tab="settings"><span class="tab-idx">03</span>SETUP</button>
       </nav>
 
       <div class="telemetry-strip">
@@ -702,7 +636,7 @@
           <div class="module-body">
             <div class="db-mini-bar">
               <span id="studioDbStripText">DB: CHECKING...</span>
-              <span style="color:var(--accent-bright);">FLOW ENGINE v6</span>
+              <span style="color:var(--accent-bright);">SYNC READY</span>
             </div>
 
             <div class="field">
@@ -788,12 +722,12 @@
                 <span class="hw-led"></span>
                 <span class="hw-toggle-label">MY DB</span>
               </label>
-              <label class="hw-toggle" title="사물 나열·상투어·어색한 번역투 자동 검열">
+              <label class="hw-toggle" title="사물 나열·상투어·메타랩 자동 검열 및 교정">
                 <input id="humanizeMode" type="checkbox" checked />
                 <span class="hw-led"></span>
                 <span class="hw-toggle-label">RAW FILTER</span>
               </label>
-              <label class="hw-toggle" title="설계 → 초안 → 플로우 마스터링 3단계 생성">
+              <label class="hw-toggle" title="설계 → 초안 → 검열 3단계 정밀 생성">
                 <input id="threeStepMode" type="checkbox" checked />
                 <span class="hw-led"></span>
                 <span class="hw-toggle-label">3-STEP PRO</span>
@@ -807,9 +741,9 @@
                   <div class="field">
                     <label class="silk" for="rhyme">RHYME DENSITY</label>
                     <select id="rhyme">
-                      <option value="자연스러운 중밀도 (모음 라임과 구어체 의미 균형)">중밀도 (의미 우선)</option>
-                      <option value="고밀도 다음절 라임 (내부 라임·연속 각운 포함)">고밀도 다음절</option>
-                      <option value="저밀도 스토리텔링 (실제 대화체 리듬 강조)">저밀도 구어체</option>
+                      <option value="자연스러운 중밀도 (모음 라임과 의미 균형)">중밀도 (의미 우선)</option>
+                      <option value="고밀도 다음절 라임 (내부 라임 포함)">고밀도 다음절</option>
+                      <option value="저밀도 스토리텔링 (구어체 리듬 강조)">저밀도 구어체</option>
                     </select>
                   </div>
                   <div class="field">
@@ -843,7 +777,6 @@
               <button type="button" id="fontDownBtn" class="btn-ghost" title="글자 작게">A−</button>
               <button type="button" id="fontUpBtn" class="btn-ghost" title="글자 크게">A+</button>
               <button type="button" id="boothToggleBtn" class="btn-ghost" title="가사 집중 모드">BOOTH</button>
-              <button type="button" id="sendToMentorBtn" class="btn-ghost" title="03 MENTOR로 보내서 평가받기" disabled>MENTOR</button>
               <button type="button" id="learnFromOutputBtn" class="btn-ghost" disabled>SAVE DB</button>
               <button type="button" id="copyBtn" class="btn-ghost">COPY</button>
               <button type="button" id="clearBtn" class="btn-ghost">CLR</button>
@@ -944,144 +877,7 @@
     </section>
 
     <!-- =================================================================
-         TAB 03: MENTOR (RHYME / PUNCHLINE / FLOW ENGINE CRITIQUE)
-    ================================================================== -->
-    <section id="tab-mentor" class="tab-panel">
-      <div class="console-grid">
-        <div class="module">
-          <div class="module-head">
-            <h2 class="module-title">LYRIC AUDIT INPUT</h2>
-            <div class="head-tools">
-              <button type="button" id="mentorLoadStudioBtn" class="btn-ghost" title="Studio 결과 불러오기">FROM STUDIO</button>
-              <label class="btn-ghost" style="margin:0;">
-                LOAD .TXT
-                <input id="mentorTxtUpload" type="file" accept=".txt" style="display:none;" />
-              </label>
-              <button type="button" id="mentorClearBtn" class="btn-ghost">CLR</button>
-            </div>
-          </div>
-
-          <div class="module-body">
-            <div class="engine-pills" aria-label="Active Evaluation Engines">
-              <div class="engine-pill"><span class="led"></span>RHYME ENGINE</div>
-              <div class="engine-pill"><span class="led"></span>PUNCHLINE ENGINE</div>
-              <div class="engine-pill"><span class="led"></span>FLOW ENGINE</div>
-            </div>
-
-            <div class="field-row">
-              <div class="field">
-                <label class="silk" for="mentorGenre">TARGET GENRE</label>
-                <select id="mentorGenre">
-                  <option value="붐뱁 (Boom Bap)">붐뱁 (Boom Bap)</option>
-                  <option value="트랩 (Trap)">트랩 (Trap)</option>
-                  <option value="싱잉랩 / 이모힙합">싱잉랩 / 이모힙합</option>
-                  <option value="재즈힙합 / 로파이">재즈힙합 / 로파이</option>
-                  <option value="드릴 / 하드코어">드릴 / 하드코어</option>
-                  <option value="스토리텔링 / 올드스쿨">스토리텔링 / 올드스쿨</option>
-                </select>
-              </div>
-              <div class="field">
-                <label class="silk" for="mentorBpm"><span>TARGET BPM</span><span>FLOW FIT</span></label>
-                <input id="mentorBpm" type="number" min="60" max="180" value="90" />
-              </div>
-            </div>
-
-            <div class="field">
-              <label class="silk" for="mentorIntent"><span>INTENT / MEMO</span><span>OPTIONAL</span></label>
-              <input id="mentorIntent" type="text" placeholder="예: 엇박으로 힘 빼고 뱉는 벌스, 펀치라인 타격감 중점" />
-            </div>
-
-            <div class="field" style="flex:1; display:flex; flex-direction:column;">
-              <label class="silk" for="mentorLyrics"><span>YOUR LYRICS</span><span>MIN 2 LINES · LINE = BAR</span></label>
-              <textarea id="mentorLyrics" style="min-height:270px; flex:1;" placeholder="평가받을 가사를 붙여넣으세요.&#10;줄바꿈 기준으로 마디(Bar)를 인식해 라임·펀치라인·플로우 구조를 정밀 분석합니다."></textarea>
-            </div>
-
-            <div class="action-bar">
-              <button type="button" id="mentorAnalyzeBtn" class="btn-primary">ANALYZE &amp; CRITIQUE</button>
-              <button type="button" id="mentorStopBtn" class="btn-ghost" style="padding:0 16px;" disabled>ABORT</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="module">
-          <div class="module-head">
-            <h2 class="module-title">MENTOR REPORT</h2>
-            <div class="head-tools">
-              <button type="button" id="mentorCopyReportBtn" class="btn-ghost" disabled>COPY REPORT</button>
-            </div>
-          </div>
-
-          <div class="module-body">
-            <div id="mentorProgressBox" class="status-strip progress"></div>
-            <div id="mentorErrorBox" class="status-strip error"></div>
-
-            <div id="mentorEmptyState" class="prompter-screen empty" style="min-height:430px;">
-              PASTE LYRICS &amp; RUN 3-ENGINE MENTOR AUDIT
-            </div>
-
-            <div id="mentorReportWrap" class="mentor-report-wrap">
-              <div class="mentor-score-header">
-                <div class="mentor-grade-box">
-                  <div id="mentorGradeBadge" class="mentor-grade-badge">--</div>
-                  <div>
-                    <div class="mentor-total-title">OVERALL RATING</div>
-                    <div id="mentorTotalScore" class="mentor-total-score">-- / 100</div>
-                  </div>
-                </div>
-                <div id="mentorSummaryMeta" class="mentor-summary-meta">STANDBY</div>
-              </div>
-
-              <div class="mentor-engine-grid">
-                <div class="mentor-engine-card">
-                  <div class="mec-head"><span>RHYME ENGINE</span><span id="scoreRhyme" class="mec-score">--</span></div>
-                  <div class="mec-meter"><div id="barRhyme" class="mec-meter-fill"></div></div>
-                  <div id="statRhyme" class="mec-stat">-</div>
-                </div>
-                <div class="mentor-engine-card">
-                  <div class="mec-head"><span>PUNCHLINE</span><span id="scorePunch" class="mec-score">--</span></div>
-                  <div class="mec-meter"><div id="barPunch" class="mec-meter-fill"></div></div>
-                  <div id="statPunch" class="mec-stat">-</div>
-                </div>
-                <div class="mentor-engine-card">
-                  <div class="mec-head"><span>FLOW ENGINE</span><span id="scoreFlow" class="mec-score">--</span></div>
-                  <div class="mec-meter"><div id="barFlow" class="mec-meter-fill"></div></div>
-                  <div id="statFlow" class="mec-stat">-</div>
-                </div>
-              </div>
-
-              <div class="mentor-card overall">
-                <div class="mentor-card-label">01 // 총평 (OVERALL CRITIQUE)</div>
-                <p id="mentorOverallText" class="mentor-prose"></p>
-              </div>
-
-              <div class="mentor-split">
-                <div class="mentor-card pros">
-                  <div class="mentor-card-label">02 // 좋은 점 (STRENGTHS)</div>
-                  <ul id="mentorProsList" class="mentor-list"></ul>
-                </div>
-                <div class="mentor-card cons">
-                  <div class="mentor-card-label">03 // 개선할 점 (IMPROVEMENTS)</div>
-                  <ul id="mentorConsList" class="mentor-list"></ul>
-                </div>
-              </div>
-
-              <details class="hw-drawer" open style="margin-bottom:0;">
-                <summary>04 // 3-ENGINE STRUCTURAL BREAKDOWN</summary>
-                <div id="mentorEngineDetails" class="detail-body" style="max-height:280px;">NO DATA</div>
-              </details>
-
-              <details class="hw-drawer" style="margin-bottom:0;">
-                <summary>05 // MENTOR REWRITE SUGGESTION (FLOW &amp; PUNCH FIX)</summary>
-                <div id="mentorRewriteBox" class="detail-body" style="max-height:280px; color:#f4f5f7;">NO DATA</div>
-              </details>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================
-         TAB 04: ENGINE, VISUAL & CLOUD DB SETUP
+         TAB 03: ENGINE, VISUAL & CLOUD DB SETUP
     ================================================================== -->
     <section id="tab-settings" class="tab-panel">
       <div class="console-grid">
@@ -1139,17 +935,17 @@
             </div>
 
             <div class="field">
-              <label class="silk"><span>TEMPERATURE DIAL</span><span>0.20 — 1.20 (REC 0.88)</span></label>
-              <div class="knob-unit" style="width:fit-content;" title="드래그·휠 조절 / 더블클릭 0.88">
+              <label class="silk"><span>TEMPERATURE DIAL</span><span>0.20 — 1.20 (REC 0.90)</span></label>
+              <div class="knob-unit" style="width:fit-content;" title="드래그·휠 조절 / 더블클릭 0.90">
                 <div class="analog-knob lg" id="tempKnob" tabindex="0" role="slider" aria-label="AI Temperature">
                   <div class="knob-ticks"></div>
                   <div class="knob-cap"><div class="knob-pointer"></div></div>
                 </div>
                 <div class="knob-meta">
                   <span class="knob-label">CREATIVITY</span>
-                  <span id="tempVal" class="knob-val">0.88</span>
+                  <span id="tempVal" class="knob-val">0.90</span>
                 </div>
-                <input id="temperature" type="hidden" value="0.88" />
+                <input id="temperature" type="hidden" value="0.90" />
               </div>
             </div>
 
@@ -1253,7 +1049,7 @@
 
     const FALLBACK_KNOWLEDGE = [
       { id: "fb-1", category: "vibe", title: "태도·심리·대화체 100%", tags: ["태도","대화","심리"], knowledge: "진짜 힙합 가사는 눈앞의 물건이나 풍경을 묘사하지 않고 화자의 태도, 속마음, 상대방과의 대화로 밀어붙인다.", application: "제시어에 없는 물건·소품·배경을 일절 언급하지 말고 화자의 생각·태도·직설적 대화로만 전개하라." },
-      { id: "fb-2", category: "rhythm", title: "구어체 어순과 변칙 플로우", tags: ["플로우","변주","구어체"], knowledge: "모든 줄이 같은 글자 수나 딱딱한 문어체 어순으로 떨어지면 랩이 아니라 번역문·동요처럼 들린다.", application: "조사 생략, 자연스러운 말줄임, 짧은 단타 컷과 마디 넘김(enjambment), 반문, 엇박 호흡 전환을 4마디마다 섞어 실제 입에서 바로 뱉어지는 리듬을 만들어라." },
+      { id: "fb-2", category: "rhythm", title: "비대칭 플로우와 문장 변주", tags: ["플로우","변주","엇박"], knowledge: "모든 줄이 같은 글자 수나 같은 문장 구조로 떨어지면 동요처럼 단조로워진다.", application: "짧은 단타 컷, 다음 줄로 이어지는 마디 넘김(enjambment), 반문, 툭 던지는 구어체 독백을 4마디마다 섞어 리듬 구조를 계속 바꿔라." },
       { id: "fb-3", category: "structure", title: "주제 몰입과 메타 랩 배제", tags: ["구조","몰입","펀치라인"], knowledge: "비트나 BPM을 언급하며 자신이 랩을 잘한다고 설명하는 자기언급은 촌스럽다.", application: "주제와 제시어 속 이야기·관계·태도에만 집중하고, 요청받지 않은 비트·BPM·랩 자기언급을 하지 마라." },
       { id: "fb-4", category: "diction", title: "구어체·은어·고유명사 자연 소화", tags: ["구어체","은어","이름"], knowledge: "실제 래퍼는 사람 이름, 별명, 은어, 속어를 순화하거나 피하지 않고 대화체와 펀치라인의 핵심으로 쓴다.", application: "입력된 사람 이름과 은어를 빠뜨리지 말고 실제 말투 그대로 자연스럽게 녹여라." }
     ];
@@ -1274,6 +1070,7 @@
       "push start","keep rolling","straight up","wake up","flash out","cash out","no way","get out","high beam","shift up","look up"
     ];
 
+    // Unambiguous concrete object/scenery words blocked unless explicitly entered in keywords/topic
     const UNREQUESTED_PROP_WORDS = [
       "시계","초침","거울","룸미러","핸들","엑셀","페달","타이어","가드레일","전조등","속도계","브레이크","엔진","배기음","트렁크",
       "신발","운동화","밑창","구두","가로등","신호등","아스팔트","보도블록","골목","빌딩","셔터","간판","창문","창밖","유리창","커튼",
@@ -1288,10 +1085,8 @@
     let KNOWLEDGE_DB = [...FALLBACK_KNOWLEDGE];
     let LEARNED_DB = [];
     let LAST_GENERATED_VERSE = "";
-    let LAST_MENTOR_REPORT_TEXT = "";
     let LYRIC_FONT_REM = 1.04;
     let abortController = null;
-    let mentorAbortController = null;
     let webllmEngine = null;
     let currentWebllmModel = "";
 
@@ -1348,7 +1143,7 @@
     }
 
     /* =========================================================================
-       1. PRO AUDIO ENGINE // AUTO BEAT MACHINE
+       1. PRO AUDIO ENGINE // AUTO BEAT MACHINE (4 STUDIO HIP-HOP INSTRUMENTALS)
     ========================================================================= */
     const midiToFreq = (m) => 440 * Math.pow(2, (m - 69) / 12);
 
@@ -1948,865 +1743,573 @@
 
       toggle() { if (this.isPlaying) this.stop(); else this.start(); }
     };
-    // ====== PART 1 END // 바로 아래에 PART 2 이어붙이기 ======
-        /* =========================================================================
-       2. HANGUL PHONETIC & 3-ENGINE STRUCTURAL ANALYZER
-          (RHYME ENGINE / PUNCHLINE ENGINE / FLOW ENGINE)
+
+    /* =========================================================================
+       2. INDEXEDDB & SUPABASE PERMANENT STORAGE
     ========================================================================= */
-    const CHO_LIST = ["ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ","ㅅ","ㅆ","ㅇ","ㅈ","ㅉ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
-    const JUNG_LIST = ["ㅏ","ㅐ","ㅑ","ㅒ","ㅓ","ㅔ","ㅕ","ㅖ","ㅗ","ㅘ","ㅙ","ㅚ","ㅛ","ㅜ","ㅝ","ㅞ","ㅟ","ㅠ","ㅡ","ㅢ","ㅣ"];
-    const JONG_LIST = ["","ㄱ","ㄲ","ㄳ","ㄴ","ㄵ","ㄶ","ㄷ","ㄹ","ㄺ","ㄻ","ㄼ","ㄽ","ㄾ","ㄿ","ㅀ","ㅁ","ㅂ","ㅄ","ㅅ","ㅆ","ㅇ","ㅈ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
-    const VOWEL_NORM = {
-      "ㅏ":"ㅏ","ㅑ":"ㅏ","ㅘ":"ㅏ","ㅓ":"ㅓ","ㅕ":"ㅓ","ㅝ":"ㅓ",
-      "ㅗ":"ㅗ","ㅛ":"ㅗ","ㅜ":"ㅜ","ㅠ":"ㅜ","ㅡ":"ㅡ","ㅣ":"ㅣ","ㅟ":"ㅣ","ㅢ":"ㅣ",
-      "ㅐ":"ㅔ","ㅔ":"ㅔ","ㅒ":"ㅔ","ㅖ":"ㅔ","ㅙ":"ㅔ","ㅞ":"ㅔ","ㅚ":"ㅔ"
-    };
+    const DB_NAME = "GangsterStudioDB";
+    const STORE_NAME = "learned_lyrics";
 
-    function escapeHtml(str) {
-      return String(str ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
-    }
-
-    function decomposeHangulChar(ch) {
-      const code = ch.charCodeAt(0);
-      if (code < 0xAC00 || code > 0xD7A3) return null;
-      const off = code - 0xAC00;
-      const cho = Math.floor(off / 588);
-      const jung = Math.floor((off % 588) / 28);
-      const jong = off % 28;
-      const rawV = JUNG_LIST[jung];
-      return { ch, cho: CHO_LIST[cho], vowel: rawV, normVowel: VOWEL_NORM[rawV] || rawV, jong: JONG_LIST[jong] };
-    }
-
-    function countEnglishSyllables(word) {
-      const w = word.toLowerCase().replace(/[^a-z]/g, "");
-      if (!w) return 0;
-      if (w.length <= 3) return 1;
-      const stripped = w.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/, "").replace(/^y/, "");
-      const m = stripped.match(/[aeiouy]{1,2}/g);
-      return Math.max(1, m ? m.length : 1);
-    }
-
-    function extractLineProfile(rawLine) {
-      const clean = rawLine.replace(/\[.*?\]|\(.*?\)/g, "").trim();
-      const hangul = [];
-      for (const ch of clean) {
-        const d = decomposeHangulChar(ch);
-        if (d) hangul.push(d);
-      }
-      const engWords = clean.match(/[A-Za-z]+(?:'[A-Za-z]+)?/g) || [];
-      const engSyl = engWords.reduce((s, w) => s + countEnglishSyllables(w), 0);
-      const vowelSeq = hangul.map(h => h.normVowel).join("");
-      const end2 = vowelSeq.slice(-2);
-      const end3 = vowelSeq.slice(-3);
-      const words = clean.split(/\s+/).filter(Boolean);
-      const wordVowelTails = words.map(w => {
-        let v = "";
-        for (const ch of w) { const d = decomposeHangulChar(ch); if (d) v += d.normVowel; }
-        return v.slice(-2);
-      }).filter(v => v.length >= 2);
-      return {
-        raw: rawLine.trim(),
-        clean,
-        syllables: hangul.length + engSyl,
-        hangulCount: hangul.length,
-        engCount: engWords.length,
-        vowelSeq,
-        end2,
-        end3,
-        lastJong: hangul.length ? hangul[hangul.length - 1].jong : "",
-        wordCount: words.length,
-        wordVowelTails
-      };
-    }
-
-    function parseBars(text) {
-      return String(text || "")
-        .split(/\r?\n/)
-        .map(l => l.trim())
-        .filter(l => l && !/^\[.+\]$/.test(l) && !/^[-=]{3,}$/.test(l));
-    }
-
-    // ENGINE 1: RHYME ENGINE (각운 연쇄, 다음절 모음 라임, 내부 라임, 받침 결속)
-    function analyzeRhymeEngine(profiles) {
-      let end2Hits = 0, end3Hits = 0, internalHits = 0, codaHits = 0;
-      const chains = [];
-      const endCounts = {};
-
-      profiles.forEach((p, i) => {
-        if (p.end2.length === 2) endCounts[p.end2] = (endCounts[p.end2] || 0) + 1;
-        if (i > 0) {
-          const prev = profiles[i - 1];
-          const prev2 = i > 1 ? profiles[i - 2] : null;
-          const match3 = p.end3.length === 3 && (p.end3 === prev.end3 || (prev2 && p.end3 === prev2.end3));
-          const match2 = p.end2.length === 2 && (p.end2 === prev.end2 || (prev2 && p.end2 === prev2.end2));
-          if (match3) {
-            end3Hits++; end2Hits++;
-            chains.push(`B${i}-B${i + 1}: 3음절 각운 [${p.end3}]`);
-          } else if (match2) {
-            end2Hits++;
-            chains.push(`B${i}-B${i + 1}: 2음절 각운 [${p.end2}]`);
-          }
-          if (p.lastJong && p.lastJong === prev.lastJong) codaHits++;
-        }
-        // 내부 라임 검사
-        const seen = new Set();
-        let lineInternal = 0;
-        for (const tail of p.wordVowelTails) {
-          if (seen.has(tail)) lineInternal++;
-          seen.add(tail);
-        }
-        if (lineInternal > 0) internalHits += Math.min(2, lineInternal);
+    function openLocalDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) db.createObjectStore(STORE_NAME, { keyPath: "id" });
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
       });
-
-      const n = Math.max(1, profiles.length);
-      const endRatio = end2Hits / Math.max(1, n - 1);
-      const multiRatio = end3Hits / Math.max(1, n - 1);
-      const internalRatio = internalHits / n;
-      const topEndings = Object.entries(endCounts).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, v]) => `${k}(${v}회)`);
-
-      const rawScore = 44 + Math.min(28, endRatio * 34) + Math.min(14, multiRatio * 30) + Math.min(14, internalRatio * 20) + Math.min(4, (codaHits / n) * 6);
-      const score = Math.round(Math.max(25, Math.min(98, rawScore)));
-
-      return {
-        score,
-        end2Hits,
-        end3Hits,
-        internalHits,
-        endRatio: Math.round(endRatio * 100),
-        topEndings,
-        chains: chains.slice(0, 8),
-        summary: `각운 연결 ${Math.round(endRatio * 100)}% · 3음절+ ${end3Hits}회 · 내부라임 ${internalHits}회`
-      };
     }
 
-    // ENGINE 2: PUNCHLINE ENGINE (반전/대조, 은유/비유, 태도 밀도, 상투어/미요청 사물 감점)
-    function analyzePunchlineEngine(profiles) {
-      const fullText = profiles.map(p => p.clean).join("\n");
-      const contrastMarkers = /(근데|하지만|반면|대신|말고|아니라|오히려|결국|그래도|차라리|근데도|실은|사실)/g;
-      const directMarkers = /(넌|니가|네가|너네|걔네|다들|전부|솔직히|까놓고|야|봐봐|웃기|미친|제대로|똑바로|어쩌라고|상관없)/g;
-      const metaphorMarkers = /(처럼|마냥|같은|급|판|무대|게임|카드|칼|불|독|왕관|무게|계산|대가|값어치|타이밍|배팅|체크메이트)/g;
-      const questionCount = (fullText.match(/\?/g) || []).length;
-
-      const contrastHits = (fullText.match(contrastMarkers) || []).length;
-      const directHits = (fullText.match(directMarkers) || []).length;
-      const metaphorHits = (fullText.match(metaphorMarkers) || []).length;
-
-      // 상투어 & 어색한 표현 탐지
-      const foundCliches = [];
-      AI_CLICHE_BLACKLIST.forEach(w => {
-        const cleanW = w.replace(/^~/, "");
-        if (cleanW.length >= 2 && fullText.includes(cleanW)) foundCliches.push(cleanW);
+    async function getAllLocalLyrics() {
+      const db = await openLocalDB();
+      return new Promise((resolve, reject) => {
+        const req = db.transaction(STORE_NAME, "readonly").objectStore(STORE_NAME).getAll();
+        req.onsuccess = () => resolve((req.result || []).sort((a, b) => (b.created_at || 0) - (a.created_at || 0)));
+        req.onerror = () => reject(req.error);
       });
-      EN_CLICHE_BLACKLIST.forEach(w => {
-        if (fullText.toLowerCase().includes(w)) foundCliches.push(w);
-      });
-
-      // 과도한 사물 나열 탐지
-      const foundProps = UNREQUESTED_PROP_WORDS.filter(w => fullText.includes(w));
-
-      // 단어 반복/동어반복 및 펀치 후보 마디 추출
-      const punchCandidates = [];
-      profiles.forEach((p, idx) => {
-        let hit = 0;
-        if (contrastMarkers.test(p.clean)) hit += 2;
-        if (directMarkers.test(p.clean)) hit += 1;
-        if (metaphorMarkers.test(p.clean)) hit += 2;
-        if (/[?!]/.test(p.clean)) hit += 1;
-        if (p.engCount >= 1 && p.hangulCount >= 4) hit += 1;
-        if (hit >= 3) punchCandidates.push(`Bar ${idx + 1}: "${p.clean}"`);
-      });
-
-      const n = Math.max(1, profiles.length);
-      const density = (contrastHits * 1.4 + metaphorHits * 1.2 + directHits * 0.8 + questionCount) / n;
-      const penalty = foundCliches.length * 6 + Math.max(0, foundProps.length - 3) * 3;
-      const rawScore = 50 + Math.min(34, density * 24) + Math.min(12, punchCandidates.length * 3) - penalty;
-      const score = Math.round(Math.max(25, Math.min(97, rawScore)));
-
-      return {
-        score,
-        contrastHits,
-        metaphorHits,
-        directHits,
-        foundCliches: [...new Set(foundCliches)],
-        foundProps: [...new Set(foundProps)],
-        punchCandidates: punchCandidates.slice(0, 5),
-        summary: `펀치후보 ${punchCandidates.length}줄 · 반전/비유 ${contrastHits + metaphorHits}회 · 상투어 ${foundCliches.length}건`
-      };
     }
 
-    // ENGINE 3: FLOW ENGINE (음절 밀도, BPM 적합도, 리듬 변주, 구어체 자연스러움)
-    function analyzeFlowEngine(profiles, bpm = 90, genre = "") {
-      const syls = profiles.map(p => p.syllables);
-      const n = Math.max(1, syls.length);
-      const avg = syls.reduce((a, b) => a + b, 0) / n;
-      const variance = syls.reduce((a, b) => a + Math.pow(b - avg, 2), 0) / n;
-      const std = Math.sqrt(variance);
-      const minSyl = Math.min(...syls);
-      const maxSyl = Math.max(...syls);
-
-      // BPM / 장르별 적정 음절 구간
-      const isTrap = /트랩|드릴/i.test(genre) || bpm >= 125;
-      const idealMin = isTrap ? 7 : 9;
-      const idealMax = isTrap ? 15 : 17;
-
-      const overPacked = [];
-      const tooShort = [];
-      let stiffCount = 0;
-      let colloquialCount = 0;
-      const stiffRegex = /(것이다|하였다|이었다|하는 듯|인 것 같|할 뿐이|마치 .*처럼|되어버린|속에서)/;
-      const colloquialRegex = /(거든|잖아|는데|라고|니까|야$|어$|지$|네$|봐$|해$|돼$|줘$|말야|진짜|그냥|딱|뭐|왜|안 )/;
-
-      profiles.forEach((p, idx) => {
-        if (p.syllables > idealMax + 4) overPacked.push(`Bar ${idx + 1}(${p.syllables}음절)`);
-        if (p.syllables < 4) tooShort.push(`Bar ${idx + 1}(${p.syllables}음절)`);
-        if (stiffRegex.test(p.clean)) stiffCount++;
-        if (colloquialRegex.test(p.clean)) colloquialCount++;
+    async function putLocalLyric(item) {
+      const db = await openLocalDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        tx.objectStore(STORE_NAME).put(item);
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => reject(tx.error);
       });
-
-      // 4마디 블록별 리듬 전환 체크 (단조로움 감점)
-      let flatBlocks = 0;
-      for (let i = 0; i < syls.length - 3; i += 4) {
-        const blk = syls.slice(i, i + 4);
-        const span = Math.max(...blk) - Math.min(...blk);
-        if (span <= 1) flatBlocks++;
-      }
-
-      let rawScore = 62;
-      // 평균 음절 적합도
-      if (avg >= idealMin && avg <= idealMax) rawScore += 12;
-      else rawScore -= Math.min(18, Math.abs(avg - (idealMin + idealMax) / 2) * 2.2);
-      // 리듬 변주(표준편차 1.6~4.4가 가장 랩다운 다이내믹)
-      if (std >= 1.5 && std <= 4.6) rawScore += 12;
-      else if (std < 1.2) rawScore -= 10; // 너무 똑같은 글자수 = 동요/인공 플로우
-      else rawScore -= 6;
-      // 구어체 보너스 & 문어체 감점
-      rawScore += Math.min(10, (colloquialCount / n) * 16);
-      rawScore -= stiffCount * 5 + overPacked.length * 4 + flatBlocks * 4;
-
-      const score = Math.round(Math.max(25, Math.min(98, rawScore)));
-      return {
-        score,
-        avg: Number(avg.toFixed(1)),
-        std: Number(std.toFixed(1)),
-        minSyl,
-        maxSyl,
-        idealRange: `${idealMin}~${idealMax}`,
-        overPacked,
-        tooShort,
-        stiffCount,
-        colloquialRatio: Math.round((colloquialCount / n) * 100),
-        flatBlocks,
-        syllableMap: profiles.map((p, i) => `B${String(i + 1).padStart(2, "0")}[${String(p.syllables).padStart(2, "0")}음절|${p.end2 || "--"}]`).join(" "),
-        summary: `평균 ${avg.toFixed(1)}음절(±${std.toFixed(1)}) · 구어체 ${Math.round((colloquialCount / n) * 100)}% · 과밀 ${overPacked.length}줄`
-      };
     }
 
-    function scoreToGrade(score) {
-      if (score >= 92) return "S";
-      if (score >= 86) return "A+";
-      if (score >= 80) return "A";
-      if (score >= 74) return "B+";
-      if (score >= 67) return "B";
-      if (score >= 58) return "C+";
-      return "C";
+    async function deleteLocalLyric(id) {
+      const db = await openLocalDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        tx.objectStore(STORE_NAME).delete(id);
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => reject(tx.error);
+      });
     }
 
-    function runLocalThreeEngineAudit(lyricsText, bpm = 90, genre = "") {
-      const bars = parseBars(lyricsText);
-      const profiles = bars.map(extractLineProfile);
-      const rhyme = analyzeRhymeEngine(profiles);
-      const punch = analyzePunchlineEngine(profiles);
-      const flow = analyzeFlowEngine(profiles, bpm, genre);
-      const total = Math.round(rhyme.score * 0.34 + punch.score * 0.33 + flow.score * 0.33);
-      return { bars, profiles, rhyme, punch, flow, total, grade: scoreToGrade(total) };
+    function getSupabaseConfig() {
+      const url = ($("sbUrl")?.value || safeStorage.get("gs_sb_url") || DEFAULT_SUPABASE_URL).trim().replace(/\/$/, "");
+      const key = ($("sbKey")?.value || safeStorage.get("gs_sb_key") || DEFAULT_SUPABASE_ANON_KEY).trim();
+      return { url, key, enabled: Boolean(url && key) };
+    }
+
+    async function fetchSupabaseLyrics() {
+      const { url, key, enabled } = getSupabaseConfig();
+      if (!enabled) return null;
+      const res = await fetch(`${url}/rest/v1/learned_lyrics?select=*&order=created_at.desc`, {
+        headers: { apikey: key, Authorization: `Bearer ${key}` }
+      });
+      if (!res.ok) throw new Error(`Supabase 조회 실패 (${res.status})`);
+      return await res.json();
+    }
+
+    async function upsertSupabaseLyric(item) {
+      const { url, key, enabled } = getSupabaseConfig();
+      if (!enabled) return false;
+      const res = await fetch(`${url}/rest/v1/learned_lyrics`, {
+        method: "POST",
+        headers: { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json", Prefer: "resolution=merge-duplicates" },
+        body: JSON.stringify(item)
+      });
+      return res.ok;
+    }
+
+    async function deleteSupabaseLyric(id) {
+      const { url, key, enabled } = getSupabaseConfig();
+      if (!enabled) return false;
+      const res = await fetch(`${url}/rest/v1/learned_lyrics?id=eq.${encodeURIComponent(id)}`, {
+        method: "DELETE", headers: { apikey: key, Authorization: `Bearer ${key}` }
+      });
+      return res.ok;
     }
 
     /* =========================================================================
-       3. AI ENGINE CONNECTOR (GEMINI / OPENAI / WEBLLM)
+       3. KOREAN RHYME & SYLLABLE ANALYZER + STRICT LYRIC AUDIT
     ========================================================================= */
-    function getEngineConfig() {
+    const JUNG_LIST = ["ㅏ","ㅐ","ㅑ","ㅒ","ㅓ","ㅔ","ㅕ","ㅖ","ㅗ","ㅘ","ㅙ","ㅚ","ㅛ","ㅜ","ㅝ","ㅞ","ㅟ","ㅠ","ㅡ","ㅢ","ㅣ"];
+
+    function extractHangulVowels(str) {
+      const vowels = [];
+      for (const ch of str) {
+        const code = ch.charCodeAt(0);
+        if (code >= 0xAC00 && code <= 0xD7A3) vowels.push(JUNG_LIST[Math.floor(((code - 0xAC00) % 588) / 28)]);
+      }
+      return vowels;
+    }
+
+    function countHangulSyllables(str) {
+      let c = 0;
+      for (const ch of str) { const code = ch.charCodeAt(0); if (code >= 0xAC00 && code <= 0xD7A3) c++; }
+      return c;
+    }
+
+    function countApproxLineSyllables(str) {
+      const ko = countHangulSyllables(str);
+      const en = (str.match(/[A-Za-z]+/g) || []).reduce((s, w) => s + Math.max(1, Math.round(w.length / 3)), 0);
+      return ko + en;
+    }
+
+    function cleanGeneratedLyrics(raw) {
+      const stripped = String(raw || "").replace(/^```[^\n]*\n?|\n?```$/g, "").trim();
+      let lines = stripped.split(/\r?\n/).map((line) => {
+        let s = line.trim();
+        if (!s) return "";
+        if (/^(?:\[[^\]]+\]|\((?:verse|hook|chorus|bridge|intro|outro|pre-hook)[^)]*\)|#{1,4}\s*.*|(?:verse|hook|chorus)\s*\d*\s*:?)$/i.test(s)) {
+          return "";
+        }
+        let prev;
+        do {
+          prev = s;
+          s = s
+            .replace(/^\*{1,2}\s*/, "")
+            .replace(/^\[[^\]]*\]\s*/, "")
+            .replace(/^[\(（]\s*\d{1,3}\s*[\)）]\s*[\.\:\-–—]?\s*/, "")
+            .replace(/^(?:bar|마디|line)\s*\d{1,3}\s*[\.\)\:\-–—]?\s*/i, "")
+            .replace(/^#?\d{1,3}\s*[\.\)\:\-–—]\s*/, "")
+            .replace(/^[①-⑳]\s*/, "")
+            .replace(/^[-•*]\s+/, "")
+            .replace(/\*{1,2}$/, "")
+            .trim();
+        } while (s !== prev);
+        return s;
+      });
+
+      const nonEmpty = lines.filter(Boolean);
+      const bareNumCount = nonEmpty.filter(l => /^(?:0\d|[12]\d)\s+(?=\S)/.test(l)).length;
+      if (nonEmpty.length >= 4 && bareNumCount >= Math.floor(nonEmpty.length * 0.5)) {
+        lines = lines.map(l => l.replace(/^\d{1,2}\s+/, "").trim());
+      }
+      return lines.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+    }
+
+    function findUnrequestedProps(lyrics, userContext) {
+      const ctx = String(userContext || "");
+      const found = new Set();
+      for (const word of UNREQUESTED_PROP_WORDS) {
+        if (ctx.includes(word)) continue;
+        if (lyrics.includes(word)) found.add(word);
+      }
+      return Array.from(found);
+    }
+
+    function detectLyricFlaws(lyrics, { engMixMode, keywords, topic }) {
+      const lines = lyrics.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      if (!lines.length) return { needsFix: false, reasons: [], foundProps: [], engLineCount: 0 };
+
+      const reasons = [];
+      const userContext = `${keywords} ${topic}`;
+      const userEngWords = new Set((userContext.match(/[A-Za-z]{2,}/g) || []).map(w => w.toLowerCase()));
+
+      // Count lines containing English words (excluding user-input English keywords only in minimal mode)
+      const engLines = lines.filter(l => {
+        const words = (l.match(/[A-Za-z]{2,}/g) || []).map(w => w.toLowerCase());
+        if (engMixMode === "minimal") return words.some(w => !userEngWords.has(w));
+        return words.length > 0;
+      });
+
+      // Detect robotic "[Korean ... + 1~2 English words at the very end]" formula
+      const roboticEngEndLines = lines.filter(l => /[가-힣]/.test(l) && /[가-힣][^\nA-Za-z]*\s+[A-Za-z]+(?:\s+[A-Za-z]+)?[.!?,"'’)\]]*$/.test(l));
+
+      if (engMixMode === "minimal") {
+        if (engLines.length > 0) {
+          reasons.push(`KR(순수 한국어) 모드인데 영어가 포함됨(${engLines.length}줄). 키워드에 없는 영어를 모두 자연스러운 한국어 구어체와 한국어 모음 라임으로 바꿔라.`);
+        }
+      } else if (engMixMode === "natural") {
+        const maxRobotic = Math.max(1, Math.floor(lines.length * 0.15));
+        if (roboticEngEndLines.length > maxRobotic) {
+          reasons.push(`줄 끝을 영단어로 끝내는 단순 패턴이 너무 많음(${roboticEngEndLines.length}/${lines.length}줄). 줄 끝은 한국어 모음 라임으로 마무리하고, 영어는 문장 중간에만 자연스럽게 섞어라.`);
+        }
+        if (engLines.length < Math.min(2, Math.floor(lines.length * 0.15))) {
+          reasons.push(`MIX 모드인데 영어가 너무 부족함(${engLines.length}/${lines.length}줄). 전체에서 3~5개 마디의 문장 중간에 자연스러운 영어 단어나 짧은 표현을 섞어라.`);
+        }
+      } else if (engMixMode === "heavy") {
+        const minHybridEng = Math.ceil(lines.length * 0.45);
+        if (engLines.length < minHybridEng) {
+          reasons.push(`HYBRID(한영 하이브리드) 모드인데 영어 비중이 심각하게 부족함(${engLines.length}/${lines.length}줄). 반드시 전체의 50% 이상(${minHybridEng}줄 이상)에 자연스러운 영어 구절, 한영 코드스위칭(문두·문중 영어), 또는 전체 영어 마디를 직접 넣어 다시 작성하라.`);
+        }
+        const maxRobotic = Math.ceil(lines.length * 0.45);
+        if (roboticEngEndLines.length >= maxRobotic) {
+          reasons.push(`[한글 + 끝 영단어 1~2개] 식의 단조로운 공식이 너무 반복됨(${roboticEngEndLines.length}줄). 영어 비중은 50% 이상 유지하되, 영어 문장·문두 영어·중간 코드스위칭 등 다양한 구조로 재배치하라.`);
+        }
+      }
+
+      // Check unrequested concrete objects / props
+      const foundProps = findUnrequestedProps(lyrics, userContext);
+      if (foundProps.length > 0) {
+        reasons.push(`요청하지 않은 구체적 사물·소품·풍경 단어 [${foundProps.join(", ")}]가 포함됨. 이 단어들을 단 하나도 남기지 말고 전부 삭제한 뒤, 사물 묘사 대신 화자의 태도·심리·관계·대화체 문장으로 완전히 교체하라.`);
+      }
+
+      // Check unrequested BPM / beat meta-rap
+      const userAskedMeta = /bpm|비트|마이크|랩|라임|플로우|벌스/i.test(userContext);
+      if (!userAskedMeta) {
+        const metaLeak = lines.filter(l => /\bbpm\b|\d{2,3}\s*bpm|비트\s*위|비트\s*타|마이크\s*(?:를|을)?\s*쥐|랩\s*게임|rap\s*game/i.test(l));
+        if (metaLeak.length > 0) {
+          reasons.push(`요청하지 않은 BPM/비트/랩 자기언급이 포함됨. 해당 표현을 모두 삭제하고 주제·태도 내용으로 교체하라.`);
+        }
+      }
+
+      // Check stale English cliches
+      const clicheHits = lines.filter(l => EN_CLICHE_BLACKLIST.some(c => l.toLowerCase().includes(c)));
+      if (clicheHits.length > 0) {
+        reasons.push(`뻔한 영어 상투어(${clicheHits.length}줄)가 포함됨. 상투어를 제거하고 자연스러운 표현으로 교체하라.`);
+      }
+
+      return { needsFix: reasons.length > 0, reasons, foundProps, engLineCount: engLines.length };
+    }
+
+    function analyzeLyricsStructure(rawText, title = "", tags = [], note = "") {
+      const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const syls = lines.map(countApproxLineSyllables).filter(n => n > 0);
+      const avgSyllables = syls.length ? Math.round(syls.reduce((a, b) => a + b, 0) / syls.length) : 12;
+
+      const freq = {};
+      lines.map(l => extractHangulVowels(l).slice(-2).join("")).filter(Boolean).forEach(v => { freq[v] = (freq[v] || 0) + 1; });
+      const topVowelAxes = Object.entries(freq).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([v]) => v);
+
+      const wFreq = {};
+      rawText.replace(/[^\w\s가-힣]/g, " ").split(/\s+/).filter(w => w.length >= 2).forEach(w => { wFreq[w] = (wFreq[w] || 0) + 1; });
+      const signatureWords = Object.entries(wFreq).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([w]) => w);
+
+      return { title: title || "무제 스타일", tags, note, lineCount: lines.length, avgSyllables, topVowelAxes, signatureWords, sampleLines: lines.slice(0, 8), rawText };
+    }
+
+    /* =========================================================================
+       4. DB SYNC & UI RENDERING
+    ========================================================================= */
+    const escapeHtml = (s) => String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+
+    async function refreshLearnedDB() {
+      const localItems = await getAllLocalLyrics();
+      const map = new Map();
+      localItems.forEach(item => map.set(item.id, { ...item, _source: "LOCAL" }));
+
+      let cloudActive = false;
+      try {
+        const cloudItems = await fetchSupabaseLyrics();
+        if (Array.isArray(cloudItems)) {
+          cloudActive = true;
+          cloudItems.forEach(item => { map.set(item.id, { ...item, _source: "CLOUD" }); putLocalLyric(item).catch(() => {}); });
+        }
+      } catch (_) {}
+
+      LEARNED_DB = Array.from(map.values()).sort((a, b) => (b.created_at || 0) - (a.created_at || 0));
+
+      const dbBadge = $("dbBadge");
+      dbBadge.className = "badge " + (cloudActive ? "cloud" : (LEARNED_DB.length > 0 ? "ok" : ""));
+      dbBadge.innerHTML = `<span class="dot"></span>DB: ${LEARNED_DB.length}${cloudActive ? " CLOUD" : ""}`;
+      $("studioDbStripText").textContent = LEARNED_DB.length > 0 ? `STYLE DB: ${LEARNED_DB.length} LOADED` : "STYLE DB: EMPTY";
+      $("dbSummaryText").textContent = `${LEARNED_DB.length} STYLES // ${cloudActive ? "LOCAL + CLOUD" : "LOCAL INDEXEDDB"}`;
+
+      const select = $("pinnedCorpus");
+      const prevVal = select.value;
+      select.innerHTML = `<option value="auto">AUTO MATCH</option>`;
+      LEARNED_DB.forEach(item => {
+        const opt = document.createElement("option");
+        opt.value = item.id;
+        opt.textContent = `${item.title} (${item.avgSyllables || 12}SYL)`;
+        select.appendChild(opt);
+      });
+      if ([...select.options].some(o => o.value === prevVal)) select.value = prevVal;
+      renderLearnedList();
+    }
+
+    function renderLearnedList() {
+      const listEl = $("learnedList");
+      const q = ($("dbSearchInput").value || "").trim().toLowerCase();
+      const filtered = LEARNED_DB.filter(item => !q || `${item.title} ${(item.tags || []).join(" ")} ${item.note || ""} ${item.rawText || ""}`.toLowerCase().includes(q));
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="mono-note" style="padding:18px; border:1px solid var(--line); text-align:center;">NO SAVED STYLES</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(item => `
+        <div class="learned-item">
+          <div class="learned-item-head">
+            <div>
+              <strong>${escapeHtml(item.title)}</strong>
+              <span class="source-pill ${item._source === "LOCAL" ? "local" : ""}">${item._source || "LOCAL"}</span>
+              <div class="learned-meta">${item.lineCount || 0}L // AVG ${item.avgSyllables || 12} SYL // AXES [${(item.topVowelAxes || []).join(", ") || "-"}]</div>
+            </div>
+            <button type="button" class="btn-danger" onclick="removeLearnedItem('${item.id}')">DEL</button>
+          </div>
+          ${item.note ? `<div class="mono-note" style="color:#fde68a; margin-bottom:6px;">${escapeHtml(item.note)}</div>` : ""}
+          <div class="learned-excerpt">${escapeHtml((item.sampleLines || []).slice(0, 4).join("\n"))}</div>
+          <div class="tag-wrap">
+            ${(item.tags || []).map(t => `<span class="tag">#${escapeHtml(t)}</span>`).join("")}
+            ${(item.signatureWords || []).slice(0, 5).map(w => `<span class="tag">${escapeHtml(w)}</span>`).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.removeLearnedItem = async function(id) {
+      if (!confirm("영구 DB에서 삭제할까요?")) return;
+      await deleteLocalLyric(id);
+      await deleteSupabaseLyric(id).catch(() => {});
+      await refreshLearnedDB();
+    };
+
+    function renderPrompterLyrics(rawLyrics) {
+      const outEl = $("verseOutput");
+      if (!rawLyrics) { outEl.className = "prompter-screen empty"; outEl.textContent = "READY // PRESS GENERATE"; return; }
+      outEl.className = "prompter-screen";
+      outEl.innerHTML = rawLyrics.split(/\r?\n/).map(line => {
+        if (!line.trim()) return `<div class="lyric-gap"></div>`;
+        return `<div class="lyric-line"><span class="lyric-text">${escapeHtml(line)}</span></div>`;
+      }).join("");
+    }
+
+    /* =========================================================================
+       5. PROMPT BUILDER v5 (STRICT NO-PROPS + MODE-ALIGNED KR/MIX/HYBRID)
+    ========================================================================= */
+    function getLineBreathSpec(mode) {
+      if (mode === "tight") return { label: "한 줄당 8~13음절 (변칙 컷)", rule: "기본 8~13음절 안에서 끊되, 모든 줄을 같은 길이로 맞추지 말고 짧은 단타(5~7음절)와 마디 넘김을 섞어 리듬에 완급을 줘라." };
+      if (mode === "loose") return { label: "한 줄당 14~19음절 (여유 호흡)", rule: "14~19음절 안에서 구어체 호흡을 길게 쓰되, 중간중간 짧게 꺾어주는 컷을 넣어 지루함을 깨라." };
+      return { label: "한 줄당 10~16음절 (표준 변주)", rule: "10~16음절을 중심으로 쓰되, 짧은 컷과 긴 호흡을 불규칙하게 섞어 실제 랩 그루브를 만들어라." };
+    }
+
+    function getEnglishMixSpec(mode) {
+      if (mode === "heavy") {
+        return {
+          label: "HYBRID // 한영 50:50 바이링구얼 코드스위칭",
+          rule: "반드시 한국어와 영어를 절반씩(45~60%) 과감하게 섞는 바이링구얼 국힙(코드스위칭)으로 작성하라. 전체 마디의 최소 절반 이상에 자연스러운 영어 구절·영어 문장·문두/문중 코드스위칭을 반드시 포함해야 한다(예: 'I don't care 누가 뭐래도 내 방식대로 가', '이미 level up 끝냈어 이제 와서 왜 callin' me', 'No cap, I never switch sides'). 단, 모든 줄을 [한글 2~3어절 + 맨 끝 영단어 1개]로 똑같이 끝내는 기계적 공식만 피하고, 문두·문중·통영어 마디를 다채롭게 섞어라.",
+          planRule: "한영 하이브리드(50:50) 모드다. 한국어 라임과 영어 코드스위칭 구절, 영어 펀치라인을 절반 이상 비중으로 미리 설계하라.",
+          masterRule: "HYBRID 모드다. 절대로 영어를 삭제하거나 한국어로 번역하지 마라! 영어 포함 줄이 전체의 절반 미만이라면 오히려 자연스러운 영어 구절과 한영 코드스위칭을 과감히 추가하라. 오직 [한글 2어절 + 끝 영단어 1개]가 연속 반복되는 단조로운 구조만 다양한 코드스위칭 형태로 다듬어라."
+        };
+      }
+      if (mode === "minimal") {
+        return {
+          label: "KR // 100% 순수 한국어",
+          rule: "영어 단어를 절대 쓰지 말고 100% 순수 한국어 구어체와 한국어 모음 라임으로만 작성하라(사용자가 영어를 키워드로 직접 입력한 경우만 예외).",
+          planRule: "순수 한국어(KR) 모드다. 영어 없이 한국어 모음 라임 축 3~4개와 플로우 변주만 기획하라.",
+          masterRule: "KR 모드다. 키워드에 없는 영어 단어가 한 글자라도 섞였다면 전부 자연스러운 한국어 구어체와 한국어 모음 라임으로 교체하라."
+        };
+      }
       return {
-        provider: $("provider")?.value || "gemini",
-        geminiKey: ($("geminiKey")?.value || "").trim(),
-        geminiModel: ($("geminiModel")?.value || "gemini-2.5-flash").trim(),
-        openaiBaseUrl: ($("openaiBaseUrl")?.value || "https://api.openai.com/v1/chat/completions").trim(),
-        openaiKey: ($("openaiKey")?.value || "").trim(),
-        openaiModel: ($("openaiModel")?.value || "gpt-4o-mini").trim(),
-        webllmModel: $("webllmModel")?.value || "Qwen2.5-3B-Instruct-q4f16_1-MLC",
-        temperature: Number($("temperature")?.value || 0.88)
+        label: "MIX // 한국어 80% + 자연 영어 20%",
+        rule: "기본은 한국어 구어체와 한국어 모음 라임으로 끌고 가되, 전체 마디 중 25~35% 정도의 문장 중간·문두에 자연스러운 영어 단어나 짧은 구절을 섞어라. 단, 줄 끝마다 영어 단어 하나씩 붙여 라임 맞추는 단순 패턴([한글 + 끝 영단어])은 금지하며 줄 끝은 한국어로 마무리하라.",
+        planRule: "MIX 모드다. 한국어 모음 라임 축을 중심으로 기획하되, 4~5개 지점에 문장 중간으로 자연스럽게 들어갈 영어 표현을 배치하라.",
+        masterRule: "MIX 모드다. 줄 끝마다 영어 단어 하나씩 붙이는 단조로운 패턴만 한국어 모음 라임으로 고치고, 문장 중간에 자연스럽게 녹아든 영어 표현(20~30%)은 살려두라."
       };
     }
 
-    function hasConfiguredAI() {
-      const cfg = getEngineConfig();
-      if (cfg.provider === "gemini") return Boolean(cfg.geminiKey);
-      if (cfg.provider === "openai") return Boolean(cfg.openaiKey && cfg.openaiBaseUrl);
-      return cfg.provider === "webllm";
+    function getAbstractCadenceHint(bpm) {
+      if (bpm <= 96) return "느긋하고 묵직한 그루브 (단어 사이 여백과 강한 액센트)";
+      if (bpm <= 125) return "탄력 있는 미드템포 바운스 (말하듯 끊어 치기)";
+      return "빠르고 타이트한 리듬감 (짧은 컷과 엇박 전환)";
     }
 
-    function updateEngineBadge() {
-      const badge = $("engineBadge");
-      if (!badge) return;
-      const cfg = getEngineConfig();
-      badge.classList.remove("ok", "cloud", "err");
-      if (cfg.provider === "gemini" && cfg.geminiKey) {
-        badge.classList.add("ok");
-        badge.innerHTML = `<span class="dot"></span>ENGINE: GEMINI`;
-      } else if (cfg.provider === "openai" && cfg.openaiKey) {
-        badge.classList.add("ok");
-        badge.innerHTML = `<span class="dot"></span>ENGINE: OPENAI`;
-      } else if (cfg.provider === "webllm") {
-        badge.classList.add("cloud");
-        badge.innerHTML = `<span class="dot"></span>ENGINE: WEBGPU`;
-      } else {
-        badge.classList.add("err");
-        badge.innerHTML = `<span class="dot"></span>ENGINE: NO KEY`;
+    // Aggressively filter out any knowledge.json rules that push concrete objects/imagery/scenery
+    function sanitizeKnowledgeForPrompt(kbList) {
+      return (kbList || []).filter(item => {
+        if (!item || LEGACY_CLICHE_RULE_IDS.has(item.id)) return false;
+        const cat = String(item.category || "").toLowerCase();
+        if (cat === "imagery" || cat === "scene" || cat === "visual") return false;
+        const text = `${item.title || ""} ${item.knowledge || ""} ${item.application || ""}`;
+        return !/사물|소품|오브제|시각|풍경|장면|물건|질감|정물|이미지화|구체적\s*(?:대상|묘사|디테일|이미지|배경|장소)|일상\s*도구|배경\s*묘사|미납|영수증|캔커피|삼각김밥|김밥|2호선|억지 영어|줄 끝 영어/.test(text);
+      });
+    }
+
+    function buildHumanizeDirectives(enabled, extraAvoid, engSpec, keywords, topic) {
+      const userAvoid = extraAvoid ? extraAvoid.split(",").map(s => s.trim()).filter(Boolean) : [];
+      const bannedKo = [...AI_CLICHE_BLACKLIST, ...userAvoid];
+      const userAskedMeta = /bpm|비트|마이크|랩|라임|플로우|벌스/i.test(`${keywords} ${topic}`);
+      const metaRule = userAskedMeta
+        ? "사용자가 요청한 키워드 범위 내에서만 음악 관련 단어를 쓰고, BPM 숫자는 언급하지 마라."
+        : "메타 랩(자기언급) 절대 금지: 가사 안에서 BPM 숫자, '비트 위에서', '마이크를 쥐어', '랩을 뱉어', '플로우', '라임', '벌스' 같은 자기언급 표현을 단 한 번도 쓰지 마라.";
+
+      const propBanRule = "구체적 사물·소품·풍경 묘사 절대 금지 (NO PROPS / NO SCENERY): 사용자가 KEYWORDS나 CONTEXT에 직접 적지 않은 어떤 물건·기계·소품·의류·차량부품·도시배경(예: 시계, 거울, 신발, 핸들, 타이어, 가로등, 신호등, 아스팔트, 빌딩, 셔터, 창문, 창밖, 술잔, 담배, 커피, 지갑, 영수증, 휴대폰, 액정, 책상, 의자, 계단, 가방, 목걸이, 체인, 열쇠 등)도 절대 등장시키지 마라. 눈앞의 사물을 묘사하지 말고 100% 화자의 태도, 심리, 갈등, 신념, 상대방에게 직접 내뱉는 대화체와 직설적 행동 선언으로만 모든 마디를 채워라.";
+
+      if (!enabled) {
+        return `1. 언어 규칙: ${engSpec.rule}\n2. ${propBanRule}\n3. ${metaRule}\n4. 줄 번호·태그 금지: (01), 1., [Verse] 등을 절대 쓰지 마라.`;
       }
+
+      return `
+[현역 국힙 작사 절대 규칙]
+1. 언어 & 코드스위칭 규칙 (최우선 준수): ${engSpec.rule}
+2. ${propBanRule}
+3. 플로우 변주 (단조로운 2박자 패턴 금지): 매 줄을 똑같은 어순과 길이로 나열하지 마라. 짧은 단타 컷, 다음 줄로 문장을 넘기는 엇박(enjambment), 반문, 툭 던지는 구어체 독백을 4마디마다 섞어 리듬 구조를 계속 바꿔라.
+4. 사람 이름·은어·속어 완전 수용: 사용자가 입력한 키워드(사람 이름, 별명, 힙합 은어, 속어, 신조어, 거친 표현 포함)는 창작 가사의 핵심 소재다. 회피·순화·생략하지 말고, 사람 이름은 호칭·샤라웃·대화 상대로, 은어·속어는 원래 단어 그대로의 발음과 뉘앙스를 살려 자연스럽게 포함하라.
+5. ${metaRule}
+6. 금지 상투어:
+   - 한국어: ${bannedKo.join(", ")}
+   - 영어: ${EN_CLICHE_BLACKLIST.join(", ")}
+7. 출력 형식 엄수: 줄 앞에 (01), (1), 01, 1., [Verse 1] 등 어떤 숫자·기호·헤더도 절대 붙이지 마라. 오직 순수 가사 본문만 출력하라.`;
     }
 
-    function toggleProviderFields() {
-      const p = $("provider")?.value || "gemini";
-      if ($("geminiFields")) $("geminiFields").style.display = p === "gemini" ? "block" : "none";
-      if ($("openaiFields")) $("openaiFields").style.display = p === "openai" ? "block" : "none";
-      if ($("webllmFields")) $("webllmFields").style.display = p === "webllm" ? "block" : "none";
-      updateEngineBadge();
+    function selectRelevantCorpus(keywords, topic) {
+      if (!$("useLearnedCheck").checked || !LEARNED_DB.length) return [];
+      const pinned = $("pinnedCorpus").value;
+      if (pinned !== "auto") { const f = LEARNED_DB.find(x => x.id === pinned); return f ? [f] : []; }
+      const tokens = `${keywords} ${topic}`.toLowerCase().split(/[\s,]+/).filter(Boolean);
+      return LEARNED_DB.map(item => {
+        let score = 1;
+        const blob = `${item.title} ${(item.tags || []).join(" ")} ${item.rawText || ""}`.toLowerCase();
+        tokens.forEach(tok => { if (blob.includes(tok)) score += 3; });
+        return { item, score };
+      }).sort((a, b) => b.score - a.score).slice(0, 2).map(s => s.item);
     }
 
-    async function callAI(systemPrompt, userPrompt, { temperature, signal, onStatus } = {}) {
-      const cfg = getEngineConfig();
-      const temp = temperature ?? cfg.temperature;
+    async function callAI(systemPrompt, userPrompt, signal) {
+      const provider = $("provider").value;
+      const temp = Math.min(1.2, Math.max(0.2, Number($("temperature").value) || 0.90));
 
-      if (cfg.provider === "gemini") {
-        if (!cfg.geminiKey) throw new Error("04 SETUP 탭에서 Gemini API Key를 먼저 입력하고 SAVE CONFIG를 눌러주세요.");
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cfg.geminiModel)}:generateContent?key=${encodeURIComponent(cfg.geminiKey)}`;
-        const res = await fetch(url, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          signal,
+      if (provider === "gemini") {
+        const apiKey = $("geminiKey").value.trim();
+        const model = ($("geminiModel").value.trim() || "gemini-3.5-flash-lite").replace(/^models\//, "");
+        if (!apiKey) throw new Error("03 SETUP 탭에서 GEMINI API KEY를 입력해 주세요.");
+
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+          method: "POST", headers: { "Content-Type": "application/json" }, signal,
           body: JSON.stringify({
             systemInstruction: { parts: [{ text: systemPrompt }] },
             contents: [{ role: "user", parts: [{ text: userPrompt }] }],
-            generationConfig: { temperature: temp, topP: 0.94, maxOutputTokens: 2800 }
-          })
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error(data?.error?.message || `Gemini HTTP ${res.status}`);
-        const text = data?.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("") || "";
-        if (!text.trim()) throw new Error("Gemini 응답이 비어 있습니다. 모델 ID 또는 키를 확인하세요.");
-        return text.trim();
-      }
-
-      if (cfg.provider === "openai") {
-        if (!cfg.openaiKey) throw new Error("04 SETUP 탭에서 OpenAI API Key를 입력하세요.");
-        const res = await fetch(cfg.openaiBaseUrl, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Authorization": `Bearer ${cfg.openaiKey}` },
-          signal,
-          body: JSON.stringify({
-            model: cfg.openaiModel,
-            temperature: temp,
-            messages: [
-              { role: "system", content: systemPrompt },
-              { role: "user", content: userPrompt }
+            generationConfig: { temperature: temp },
+            safetySettings: [
+              { category: "HARM_CATEGORY_HARASSMENT", threshold: "BLOCK_NONE" },
+              { category: "HARM_CATEGORY_HATE_SPEECH", threshold: "BLOCK_NONE" },
+              { category: "HARM_CATEGORY_SEXUALLY_EXPLICIT", threshold: "BLOCK_NONE" },
+              { category: "HARM_CATEGORY_DANGEROUS_CONTENT", threshold: "BLOCK_NONE" }
             ]
           })
         });
         const data = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error(data?.error?.message || `OpenAI HTTP ${res.status}`);
-        const text = data?.choices?.[0]?.message?.content || "";
-        if (!text.trim()) throw new Error("OpenAI 응답이 비어 있습니다.");
-        return text.trim();
+        if (!res.ok) throw new Error(`GEMINI ERR (${res.status}): ${data?.error?.message || res.statusText}`);
+
+        const cand = data?.candidates?.[0];
+        const text = (cand?.content?.parts || []).map(p => p.text || "").join("").trim();
+        if (!text) {
+          const reason = data?.promptFeedback?.blockReason || cand?.finishReason || "EMPTY_RESPONSE";
+          throw new Error(`생성 결과가 비어 있습니다 (사유: ${reason}). 키워드나 모델을 확인 후 다시 시도해 주세요.`);
+        }
+        return text;
       }
 
-      if (cfg.provider === "webllm") {
-        if (!navigator.gpu) throw new Error("이 브라우저는 WebGPU를 지원하지 않습니다. Chrome 최신 버전 또는 Gemini API를 사용하세요.");
-        if (!webllmEngine || currentWebllmModel !== cfg.webllmModel) {
-          onStatus?.(`WebLLM 모델 로딩 중 (${cfg.webllmModel})...`);
+      if (provider === "openai") {
+        const baseUrl = $("openaiBaseUrl").value.trim() || "https://api.openai.com/v1/chat/completions";
+        const apiKey = $("openaiKey").value.trim();
+        const model = $("openaiModel").value.trim() || "gpt-4o-mini";
+        if (!apiKey) throw new Error("03 SETUP 탭에서 API KEY를 입력해 주세요.");
+        const res = await fetch(baseUrl, {
+          method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` }, signal,
+          body: JSON.stringify({ model, temperature: temp, messages: [{ role: "system", content: systemPrompt }, { role: "user", content: userPrompt }] })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(`API ERR (${res.status}): ${data?.error?.message || res.statusText}`);
+        const text = data?.choices?.[0]?.message?.content?.trim() || "";
+        if (!text) throw new Error("API가 빈 응답을 반환했습니다.");
+        return text;
+      }
+
+      if (provider === "webllm") {
+        const modelId = $("webllmModel").value;
+        if (!webllmEngine || currentWebllmModel !== modelId) {
+          showProgress("INIT WEBLLM ENGINE...");
           const webllm = await import("https://esm.run/@mlc-ai/web-llm");
-          webllmEngine = await webllm.CreateMLCEngine(cfg.webllmModel, {
-            initProgressCallback: (rep) => onStatus?.(`WebLLM: ${rep.text || ""}`)
-          });
-          currentWebllmModel = cfg.webllmModel;
+          webllmEngine = await webllm.CreateMLCEngine(modelId, { initProgressCallback: (p) => showProgress(`WEBLLM: ${p.text || ""}`) });
+          currentWebllmModel = modelId;
         }
         const reply = await webllmEngine.chat.completions.create({
-          temperature: temp,
-          messages: [
-            { role: "system", content: systemPrompt },
-            { role: "user", content: userPrompt }
-          ]
+          messages: [{ role: "system", content: systemPrompt }, { role: "user", content: userPrompt }], temperature: temp
         });
-        return (reply?.choices?.[0]?.message?.content || "").trim();
+        return reply?.choices?.[0]?.message?.content?.trim() || "";
       }
-
-      throw new Error("지원하지 않는 AI Provider입니다.");
     }
 
     /* =========================================================================
-       4. KNOWLEDGE.JSON & PERMANENT STYLE DB (LOCAL + SUPABASE)
+       6. 3-STEP VERSE PRODUCTION PIPELINE + STRICT AUDIT / AUTO-FIX
     ========================================================================= */
-    function getSupabaseCreds() {
-      return {
-        url: (($("sbUrl")?.value || safeStorage.get("gl_sb_url") || DEFAULT_SUPABASE_URL) || "").replace(/\/+$/, ""),
-        key: ($("sbKey")?.value || safeStorage.get("gl_sb_key") || DEFAULT_SUPABASE_ANON_KEY || "").trim()
-      };
-    }
+    const showProgress = (msg) => { $("progressBox").textContent = msg; $("progressBox").classList.add("show"); };
+    const hideProgress = () => $("progressBox").classList.remove("show");
+    const showError = (msg) => { $("errorBox").textContent = msg; $("errorBox").classList.add("show"); };
+    const clearMessages = () => { hideProgress(); $("errorBox").classList.remove("show"); $("studioInfoBox").classList.remove("show"); };
 
-    function updateKbBadge(count, isCustom = false) {
-      const b = $("kbBadge");
-      if (!b) return;
-      b.classList.remove("ok", "cloud", "err");
-      b.classList.add(isCustom ? "ok" : "cloud");
-      b.innerHTML = `<span class="dot"></span>KB: ${count}`;
-      if ($("kbDetailStatus")) $("kbDetailStatus").textContent = `${count} RULES ACTIVE`;
-    }
+    async function generateVerse() {
+      clearMessages();
+      const keywords = $("keywords").value.trim();
+      const topic = $("topic").value.trim();
+      const genre = $("genre").value;
+      const mood = $("mood").value;
+      const story = $("story").value;
+      const rhyme = $("rhyme").value;
+      const bars = Number($("length").value) || 16;
+      const engMixMode = $("engMix").value;
+      const breathSpec = getLineBreathSpec($("lineBreath").value);
+      const engSpec = getEnglishMixSpec(engMixMode);
+      const humanizeOn = $("humanizeMode").checked;
+      const threeStep = $("threeStepMode").checked && $("provider").value !== "webllm";
 
-    async function loadKnowledgeJson() {
-      try {
-        const res = await fetch("./knowledge.json", { cache: "no-store" });
-        if (!res.ok) throw new Error("not found");
-        const parsed = await res.json();
-        const list = Array.isArray(parsed) ? parsed : (parsed.rules || parsed.items || []);
-        const filtered = list.filter(r => !LEGACY_CLICHE_RULE_IDS.has(r.id));
-        if (filtered.length > 0) {
-          KNOWLEDGE_DB = [...FALLBACK_KNOWLEDGE, ...filtered];
-          updateKbBadge(KNOWLEDGE_DB.length, true);
-          return;
-        }
-      } catch (_) {}
-      KNOWLEDGE_DB = [...FALLBACK_KNOWLEDGE];
-      updateKbBadge(KNOWLEDGE_DB.length, false);
-    }
+      const currentBpm = Number($("drumBpm").value) || 90;
+      const cadenceHint = getAbstractCadenceHint(currentBpm);
 
-    function extractStyleProfile(title, rawLyrics, tags = [], note = "") {
-      const audit = runLocalThreeEngineAudit(rawLyrics, 90, tags.join(" "));
-      const sampleBars = audit.bars.slice(0, 6);
-      const endPatterns = audit.rhyme.topEndings.join(", ") || "자유 각운";
-      const dna = `평균 ${audit.flow.avg}음절(±${audit.flow.std}), 구어체 ${audit.flow.colloquialRatio}%, 각운 연결 ${audit.rhyme.endRatio}% (${endPatterns}), 펀치 후보 ${audit.punch.punchCandidates.length}줄`;
-      return {
-        id: "loc_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-        title: title.trim() || "UNTITLED STYLE",
-        tags: tags.filter(Boolean),
-        note: note.trim(),
-        lyrics: rawLyrics.trim(),
-        excerpt: sampleBars.join("\n"),
-        dna,
-        metrics: {
-          bars: audit.bars.length,
-          avgSyl: audit.flow.avg,
-          rhymeRatio: audit.rhyme.endRatio,
-          colloquial: audit.flow.colloquialRatio
-        },
-        source: "local",
-        created_at: new Date().toISOString()
-      };
-    }
+      const matchedCorpus = selectRelevantCorpus(keywords, topic);
+      const cleanPrinciples = sanitizeKnowledgeForPrompt(KNOWLEDGE_DB);
+      const principlesText = cleanPrinciples.map(k => `- [${k.title}] ${k.application}`).join("\n");
+      const corpusText = matchedCorpus.length
+        ? matchedCorpus.map(c => `[참고 스타일: ${c.title} / 평균 ${c.avgSyllables}음절 / 모음축: ${(c.topVowelAxes || []).join(",")}${c.note ? ` / 메모: ${c.note}` : ""}]\n말투·호흡 참고(구절·사물 베끼지 말고 리듬과 태도만 흡수):\n${(c.sampleLines || []).slice(0, 6).join("\n")}`).join("\n\n")
+        : "없음 (현역 국힙 스튜디오 톤 적용)";
 
-    function readLocalDB() {
-      try {
-        const raw = safeStorage.get("gl_learned_db_v2");
-        const arr = raw ? JSON.parse(raw) : [];
-        return Array.isArray(arr) ? arr : [];
-      } catch (_) { return []; }
-    }
+      $("knowledgeView").textContent = `PRINCIPLES (${cleanPrinciples.length}):\n${principlesText}\n\nENG MODE: ${engSpec.label}\nCADENCE: ${cadenceHint}\n\nSTYLE DB:\n${corpusText}`;
 
-    function writeLocalDB(items) {
-      safeStorage.set("gl_learned_db_v2", JSON.stringify(items));
-    }
+      const sysPrompt = `너는 한국 힙합 씬의 현역 래퍼이자 작사가다. 창작 가사 안에서 사람 이름, 별명, 은어, 속어, 직설적 구어체를 자유롭게 다루며, 눈앞의 사물이나 풍경을 나열하는 대신 오직 화자의 태도·심리·대화체로 밀어붙이는 가사를 쓴다.\n${buildHumanizeDirectives(humanizeOn, $("avoid").value, engSpec, keywords, topic)}\n\n[핵심 작사 원칙]\n${principlesText}`;
 
-    async function fetchCloudDB() {
-      const { url, key } = getSupabaseCreds();
-      if (!url || !key) return null;
-      const res = await fetch(`${url}/rest/v1/learned_lyrics?select=*&order=created_at.desc`, {
-        headers: { "apikey": key, "Authorization": `Bearer ${key}` }
-      });
-      if (!res.ok) throw new Error(`Cloud HTTP ${res.status}`);
-      const rows = await res.json();
-      return (Array.isArray(rows) ? rows : []).map(r => ({
-        id: String(r.id),
-        title: r.title || "CLOUD STYLE",
-        tags: Array.isArray(r.tags) ? r.tags : (typeof r.tags === "string" ? r.tags.split(",").map(s => s.trim()).filter(Boolean) : []),
-        note: r.note || "",
-        lyrics: r.lyrics || r.raw_lyrics || "",
-        excerpt: r.excerpt || parseBars(r.lyrics || "").slice(0, 5).join("\n"),
-        dna: r.dna || "",
-        source: "cloud",
-        created_at: r.created_at || new Date().toISOString()
-      }));
-    }
-
-    async function insertCloudItem(item) {
-      const { url, key } = getSupabaseCreds();
-      if (!url || !key) return false;
-      const res = await fetch(`${url}/rest/v1/learned_lyrics`, {
-        method: "POST",
-        headers: {
-          "apikey": key,
-          "Authorization": `Bearer ${key}`,
-          "Content-Type": "application/json",
-          "Prefer": "return=representation"
-        },
-        body: JSON.stringify({
-          title: item.title,
-          tags: item.tags,
-          note: item.note,
-          lyrics: item.lyrics,
-          excerpt: item.excerpt,
-          dna: item.dna
-        })
-      });
-      return res.ok;
-    }
-
-    async function deleteCloudItem(id) {
-      const { url, key } = getSupabaseCreds();
-      if (!url || !key) return false;
-      const res = await fetch(`${url}/rest/v1/learned_lyrics?id=eq.${encodeURIComponent(id)}`, {
-        method: "DELETE",
-        headers: { "apikey": key, "Authorization": `Bearer ${key}` }
-      });
-      return res.ok;
-    }
-
-    async function syncAllDB(silent = true) {
-      const localItems = readLocalDB();
-      let cloudItems = [];
-      let cloudOk = false;
-      try {
-        const fetched = await fetchCloudDB();
-        if (fetched) { cloudItems = fetched; cloudOk = true; }
-      } catch (_) {}
-
-      const map = new Map();
-      cloudItems.forEach(c => map.set(c.title + "::" + c.lyrics.slice(0, 40), c));
-      localItems.forEach(l => {
-        const k = l.title + "::" + l.lyrics.slice(0, 40);
-        if (!map.has(k)) map.set(k, l);
-      });
-      LEARNED_DB = Array.from(map.values());
-
-      const badge = $("dbBadge");
-      if (badge) {
-        badge.classList.remove("ok", "cloud", "err");
-        badge.classList.add(cloudOk ? "cloud" : "ok");
-        badge.innerHTML = `<span class="dot"></span>DB: ${LEARNED_DB.length}`;
-      }
-      if ($("studioDbStripText")) {
-        $("studioDbStripText").textContent = `STYLE DB: ${LEARNED_DB.length} LOADED (${cloudOk ? "CLOUD+LOCAL" : "LOCAL"})`;
-      }
-      if ($("dbSummaryText")) {
-        $("dbSummaryText").textContent = `TOTAL ${LEARNED_DB.length} STYLES // ${cloudOk ? "SUPABASE CONNECTED" : "LOCAL STORAGE ACTIVE"}`;
-      }
-      if (!silent && $("dbConnMsg")) {
-        $("dbConnMsg").textContent = cloudOk ? "SUPABASE SYNC OK" : "LOCAL MODE (CHECK TABLE/KEY FOR CLOUD)";
-      }
-      renderLearnedList();
-      populateCorpusSelect();
-    }
-
-    function populateCorpusSelect() {
-      const sel = $("pinnedCorpus");
-      if (!sel) return;
-      const prev = sel.value;
-      sel.innerHTML = `<option value="auto">AUTO MATCH (${LEARNED_DB.length})</option>`;
-      LEARNED_DB.forEach(item => {
-        const opt = document.createElement("option");
-        opt.value = item.id;
-        opt.textContent = `${item.title} [${item.source === "cloud" ? "CLOUD" : "LOC"}]`;
-        sel.appendChild(opt);
-      });
-      if ([...sel.options].some(o => o.value === prev)) sel.value = prev;
-    }
-
-    function renderLearnedList() {
-      const wrap = $("learnedList");
-      if (!wrap) return;
-      const q = ($("dbSearchInput")?.value || "").trim().toLowerCase();
-      const items = LEARNED_DB.filter(it => {
-        if (!q) return true;
-        return [it.title, it.note, it.dna, it.lyrics, ...(it.tags || [])].join(" ").toLowerCase().includes(q);
-      });
-      if (!items.length) {
-        wrap.innerHTML = `<div class="mono-note" style="padding:18px; text-align:center; border:1px dashed var(--line);">저장된 스타일이 없습니다. 왼쪽에서 가사를 학습시켜 보세요.</div>`;
-        return;
-      }
-      wrap.innerHTML = items.map(it => `
-        <div class="learned-item">
-          <div class="learned-item-head">
-            <div>
-              <strong>${escapeHtml(it.title)}</strong>
-              <span class="source-pill ${it.source === "local" ? "local" : ""}">${it.source === "cloud" ? "CLOUD" : "LOCAL"}</span>
-              <div class="learned-meta">${escapeHtml(it.dna || it.note || "STYLE PROFILE")}</div>
-            </div>
-            <div style="display:flex; gap:5px;">
-              <button type="button" class="btn-ghost" data-audit-id="${escapeHtml(it.id)}" style="padding:3px 7px; font-size:0.62rem;">MENTOR</button>
-              <button type="button" class="btn-danger" data-del-id="${escapeHtml(it.id)}">DEL</button>
-            </div>
-          </div>
-          <div class="learned-excerpt">${escapeHtml(it.excerpt || it.lyrics.slice(0, 180))}</div>
-          ${it.tags?.length ? `<div class="tag-wrap">${it.tags.map(t => `<span class="tag">#${escapeHtml(t)}</span>`).join("")}</div>` : ""}
-        </div>
-      `).join("");
-
-      wrap.querySelectorAll("[data-del-id]").forEach(btn => {
-        btn.addEventListener("click", async () => {
-          const id = btn.dataset.delId;
-          const target = LEARNED_DB.find(x => x.id === id);
-          if (!target) return;
-          if (target.source === "cloud") await deleteCloudItem(id).catch(() => {});
-          const locals = readLocalDB().filter(x => x.id !== id && x.title !== target.title);
-          writeLocalDB(locals);
-          await syncAllDB(true);
-        });
-      });
-
-      wrap.querySelectorAll("[data-audit-id]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const target = LEARNED_DB.find(x => x.id === btn.dataset.auditId);
-          if (!target) return;
-          $("mentorLyrics").value = target.lyrics;
-          switchTab("mentor");
-        });
-      });
-    }
-
-    function pickRelevantStyleContext(keywords, genre, mood) {
-      const useDB = $("useLearnedCheck")?.checked;
-      const pinId = $("pinnedCorpus")?.value || "auto";
-      let selectedStyles = [];
-      if (useDB && LEARNED_DB.length) {
-        if (pinId !== "auto") {
-          const pinned = LEARNED_DB.find(x => x.id === pinId);
-          if (pinned) selectedStyles = [pinned];
-        } else {
-          const tokens = (keywords + " " + genre + " " + mood).toLowerCase().split(/[\s,\/]+/).filter(Boolean);
-          selectedStyles = [...LEARNED_DB].map(item => {
-            const hay = [item.title, item.note, ...(item.tags || []), item.lyrics].join(" ").toLowerCase();
-            let score = 0;
-            tokens.forEach(t => { if (t.length >= 2 && hay.includes(t)) score += 2; });
-            return { item, score };
-          }).sort((a, b) => b.score - a.score).slice(0, 2).map(x => x.item);
-        }
-      }
-      const kbSlice = KNOWLEDGE_DB.slice(0, 6);
-      return { selectedStyles, kbSlice };
-    }
-
-    /* =========================================================================
-       5. STUDIO LYRIC ENGINE (NATURALNESS & FLOW MASTERING v6)
-    ========================================================================= */
-    function getEngMixRule(mode) {
-      if (mode === "minimal") return "KR PURE MODE: 100% 한국어 구어체로만 작성하라. 제시어에 포함된 고유명사 외의 영어 단어·영어 슬랭 삽입 금지.";
-      if (mode === "heavy") return "HYBRID MODE: 한국어와 영어 구어체 코드스위칭을 자연스럽게 섞되, 촌스러운 콩글리시나 뻔한 영어 상투어(drop the mic, keep it real 등)는 절대 금지.";
-      return "NATURAL MIX MODE: 한국어 85% + 실제 한국 래퍼가 말하듯 꼭 필요한 1~2단어 영어 포인트만 드물게 사용. 억지 영어 끝운 금지.";
-    }
-
-    function getBreathRule(mode, bpm) {
-      const isFast = bpm >= 125;
-      if (mode === "tight") return isFast ? "한 마디 7~13음절. 군더더기 조사(은/는/이/가/을/를)를 과감히 덜어내고 타이트하게 끊어 쳐라." : "한 마디 9~14음절. 숨 쉴 공간(rest)을 확보하고 짧고 묵직하게 꽂아라.";
-      if (mode === "loose") return "한 마디 11~18음절. 말하듯 흘러가는 마디 넘김(enjambment)과 엇박 호흡 전환을 적극 활용하라.";
-      return "한 마디 10~16음절. 4마디마다 짧은 단타 컷(6~9음절)과 밀도 높은 연타(14~17음절)를 교차시켜 기계적 균일함을 깨라.";
-    }
-
-    function buildStudioSystemPrompt(params, ctx) {
-      const allowedProps = UNREQUESTED_PROP_WORDS.filter(w => (params.keywords + " " + params.topic).includes(w));
-      const blockedSample = UNREQUESTED_PROP_WORDS.filter(w => !allowedProps.includes(w)).slice(0, 32).join(", ");
-      const kbText = ctx.kbSlice.map(k => `- [${k.title}] ${k.application || k.knowledge}`).join("\n");
-      const styleText = ctx.selectedStyles.length
-        ? ctx.selectedStyles.map(s => `[참조 스타일: ${s.title}]\nDNA: ${s.dna}\n예시:\n${s.excerpt}`).join("\n\n")
-        : "없음 (정통 한국 힙합 구어체 기준 적용)";
-
-      return `너는 한국 힙합 최상위 고스트라이터 겸 보컬 프로듀서다. 번역투 AI 시나 설명문을 쓰지 말고, 실제 녹음 부스에서 마이크 앞에 서서 바로 뱉을 수 있는 살아있는 랩 벌스를 작성한다.
-
-[핵심 자연스러움 & 플로우 철칙]
-1. 구어체 어순: 교과서 문장·시적 수식어·번역투("~인 것 같아", "~하는 듯해", "~일 뿐이야", "마치 ~처럼") 전면 금지. 실제 사람이 말할 때의 어순, 조사 생략, 반말/독백/대화 컷을 써라.
-2. 변칙 플로우 & 리듬 다이내믹: 모든 줄을 똑같은 글자 수나 똑같은 종결어미(-해/-어/-지)로 맞추지 마라. 4마디 블록마다 [짧은 단타 컷 → 숨 밀기(마디 넘김) → 엇박/반문 전환 → 펀치라인 착지] 식으로 리듬 굴곡을 만들어라.
-3. 발음과 타격감: 입에 감기는 파열음·경음·자연스러운 모음 라임(다음절 각운 + 내부 라임)을 사용하되, 라임 때문에 말이 어색해지면 의미를 우선해 자연스럽게 다시 써라.
-4. 미요청 사물·배경 묘사 차단: 사용자가 입력한 제시어/맥락에 없는 물건이나 억지 풍경(${blockedSample} 등)을 절대 끼워 넣지 마라. 사물 대신 화자의 태도, 심리, 관계, 상황, 직설적 대사로 밀어붙여라.
-5. 메타 랩 금지: 요청하지 않았는데 "이 비트 위", "BPM", "내 라임", "내 플로우"를 스스로 언급하지 마라.
-6. 제시어 소화: 사용자가 준 키워드(사람 이름·은어·속어 포함)를 검열하거나 회피하지 말고 가사의 핵심 축으로 자연스럽게 녹여라.
-7. 언어 비율: ${getEngMixRule(params.engMix)}
-8. 호흡/음절 컷: ${getBreathRule(params.lineBreath, params.bpm)}
-9. 상투어 금지 목록: ${AI_CLICHE_BLACKLIST.slice(0, 14).join(", ")}
-${params.avoid ? `10. 추가 금지어: ${params.avoid}` : ""}
-
-[지식 베이스]
-${kbText}
-
-[사용자 학습 스타일 참조 (문장 복사 금지, 호흡과 어투 DNA만 흡수)]
-${styleText}`;
-    }
-
-    function setStatus(id, type, msg) {
-      const el = $(id);
-      if (!el) return;
-      if (!msg) { el.className = `status-strip ${type}`; el.textContent = ""; return; }
-      el.className = `status-strip ${type} show`;
-      el.textContent = msg;
-    }
-
-    function renderPrompterVerse(verseText, metaInfo = "") {
-      const screen = $("verseOutput");
-      if (!screen) return;
-      const lines = String(verseText || "").split(/\r?\n/);
-      const nonEmpty = lines.filter(l => l.trim());
-      if (!nonEmpty.length) {
-        screen.className = "prompter-screen empty";
-        screen.textContent = "READY // PRESS GENERATE";
-        return;
-      }
-      screen.className = "prompter-screen";
-      screen.innerHTML = lines.map(line => {
-        if (!line.trim()) return `<div class="lyric-gap"></div>`;
-        return `<div class="lyric-line"><span class="lyric-text">${escapeHtml(line)}</span></div>`;
-      }).join("");
-
-      const audit = runLocalThreeEngineAudit(verseText, Number($("drumBpm")?.value || 90), $("genre")?.value || "");
-      if ($("verseMeta")) {
-        $("verseMeta").textContent = `${audit.bars.length} BARS · AVG ${audit.flow.avg} SYL · RHYME ${audit.rhyme.score} · PUNCH ${audit.punch.score} · FLOW ${audit.flow.score} ${metaInfo ? "// " + metaInfo : ""}`;
-      }
-      if ($("learnFromOutputBtn")) $("learnFromOutputBtn").disabled = false;
-      if ($("sendToMentorBtn")) $("sendToMentorBtn").disabled = false;
-    }
-
-    function cleanVerseOutput(text) {
-      return String(text || "")
-        .replace(/```[\s\S]*?```/g, m => m.replace(/```[a-z]*\n?/gi, "").replace(/```/g, ""))
-        .replace(/^(Verse|벌스|최종 가사|수정본|Mastered Verse)\s*[:：]?\s*\n+/i, "")
-        .split(/\r?\n/)
-        .map(l => l.replace(/^\s*\d+[\.\)]\s*/, "").replace(/^\s*Bar\s*\d+\s*[:\-]\s*/i, "").trimEnd())
-        .join("\n")
-        .replace(/\n{3,}/g, "\n\n")
-        .trim();
-    }
-
-    async function handleGenerateVerse() {
-      const keywords = ($("keywords")?.value || "").trim();
-      const topic = ($("topic")?.value || "").trim();
-      if (!keywords && !topic) {
-        setStatus("errorBox", "error", "KEYWORDS 또는 CONTEXT를 최소 하나 이상 입력하세요.");
-        return;
-      }
-
-      setStatus("errorBox", "error", "");
-      setStatus("studioInfoBox", "ok", "");
       abortController = new AbortController();
       $("generateBtn").disabled = true;
       $("stopBtn").disabled = false;
 
-      const params = {
-        keywords,
-        topic,
-        genre: $("genre")?.value || "붐뱁 (Boom Bap)",
-        mood: $("mood")?.value || "덤덤하고 사실적인",
-        bars: Number($("length")?.value || 16),
-        engMix: $("engMix")?.value || "natural",
-        lineBreath: $("lineBreath")?.value || "tight",
-        rhyme: $("rhyme")?.value || "",
-        story: $("story")?.value || "",
-        avoid: ($("avoid")?.value || "").trim(),
-        humanize: $("humanizeMode")?.checked,
-        threeStep: $("threeStepMode")?.checked,
-        bpm: Number($("drumBpm")?.value || 90)
-      };
-
-      const ctx = pickRelevantStyleContext(keywords, params.genre, params.mood);
-      const sysPrompt = buildStudioSystemPrompt(params, ctx);
-
-      if ($("knowledgeView")) {
-        $("knowledgeView").textContent =
-          `BPM: ${params.bpm} | GENRE: ${params.genre} | ENG: ${params.engMix} | BREATH: ${params.lineBreath}\n` +
-          `STYLE DB (${ctx.selectedStyles.length}): ${ctx.selectedStyles.map(s => s.title).join(", ") || "NONE"}\n` +
-          `KB RULES: ${ctx.kbSlice.map(k => k.title).join(" / ")}`;
-      }
-
       try {
-        let blueprint = "";
-        let finalVerse = "";
+        let finalLyrics = "";
+        if (threeStep) {
+          showProgress(`[1/3] BLUEPRINT // ${engSpec.label}`);
+          const blueprint = await callAI(sysPrompt, `다음 조건으로 ${bars}마디 벌스 설계 메모만 짧게 작성해라.\n- 포함할 키워드(사람 이름·은어 포함 전부 활용): ${keywords || "자유"}\n- 맥락/상황: ${topic || "키워드 중심의 태도와 이야기"}\n- 장르/분위기: ${genre} / ${mood}\n- 리듬감 참고: ${cadenceHint}\n- 전개: ${story}\n- 언어 모드 지침: ${engSpec.planRule}\n- 절대 금지: 키워드/맥락에 없는 구체적 사물·소품·풍경 기획 금지(오직 태도·심리·관계·대화 흐름만 기획), BPM/비트 자기언급 금지.\n- 참고 DB:\n${corpusText}`, abortController.signal);
+          $("planView").textContent = blueprint;
 
-        if (params.threeStep) {
-          setStatus("progressBox", "progress", "STEP 1/3 // FLOW & RHYME BLUEPRINT 설계 중...");
-          const planPrompt = `[작업 요청]
-제시어: ${params.keywords || "(없음)"}
-상황/맥락: ${params.topic || "(제시어 기반 자유 전개)"}
-장르/무드: ${params.genre} / ${params.mood} (${params.bpm} BPM)
-분량: 정확히 ${params.bars}마디 (4마디 단위 덩어리 구분)
-라임 성향: ${params.rhyme}
-전개 구조: ${params.story}
+          showProgress(`[2/3] DRAFTING // ATTITUDE & ${engMixMode.toUpperCase()} FLOW`);
+          const draft = await callAI(sysPrompt, `아래 설계 메모를 바탕으로 정확히 ${bars}줄(${bars}마디) 랩 벌스를 작성해라.\n1. 필수 반영 키워드: ${keywords || "자유"} (사람 이름·은어·속어는 빠뜨리거나 순화하지 말고 그대로 녹여라)\n2. 언어 모드(필수 준수): ${engSpec.rule}\n3. 사물 묘사 금지: 키워드에 없는 물건·소품·풍경(시계, 거울, 신발, 핸들, 가로등, 아스팔트, 창밖, 술잔, 담배, 휴대폰, 책상, 계단 등)은 단 하나도 쓰지 말고 화자의 태도·감정·대화체로만 채워라.\n4. 호흡: ${breathSpec.rule}\n5. 라임 밀도: ${rhyme}\n6. 출력 형식: 줄 앞 번호((01), 1. 등)와 섹션 태그([Verse]) 없이, 4마디마다 빈 줄로 구분해 순수 가사 ${bars}줄만 출력하라.\n\n[설계 메모]\n${blueprint}\n\n[참고 스타일]\n${corpusText}`, abortController.signal);
 
-가사를 쓰기 전에 아래 4가지만 간결하게 설계하라:
-1) 화자의 한 줄 태도와 말투 톤
-2) 4마디별 플로우 변주 계획 (예: 1~4 단타 컷 / 5~8 마디 넘김 가속 / 9~12 엇박 반문 / 13~16 펀치 착지)
-3) 핵심 모음 라임 앵커 3~4쌍
-4) 핵심 펀치라인 아이디어 2개 (제시어와 맥락만 활용, 뜬금없는 사물 추가 금지)`;
-
-          blueprint = await callAI(sysPrompt, planPrompt, { signal: abortController.signal, onStatus: m => setStatus("progressBox", "progress", m) });
-          if ($("planView")) $("planView").textContent = blueprint;
-
-          setStatus("progressBox", "progress", "STEP 2/3 // RAW VERSE 초안 생성 중...");
-          const draftPrompt = `아래 설계도를 바탕으로 정확히 ${params.bars}줄(4줄마다 빈 줄 1개)의 한국 힙합 가사를 작성하라.
-설계 설명이나 제목·번호([Verse], 1.) 없이 순수 가사만 출력하라.
-
-[설계도]
-${blueprint}
-
-[필수 조건]
-- 제시어(${params.keywords})를 자연스럽게 핵심 대사·펀치라인에 녹일 것
-- 모든 줄이 같은 길이로 떨어지지 않게 짧은 컷과 긴 호흡을 섞을 것`;
-
-          const draft = cleanVerseOutput(await callAI(sysPrompt, draftPrompt, { signal: abortController.signal }));
-
-          setStatus("progressBox", "progress", "STEP 3/3 // FLOW & NATURALNESS 마스터링 중...");
-          const audit = runLocalThreeEngineAudit(draft, params.bpm, params.genre);
-          const fixHints = [];
-          if (audit.flow.std < 1.5 || audit.flow.flatBlocks > 0) fixHints.push("줄 길이가 너무 균일함 → 일부 마디는 6~9음절 단타로 끊고 다음 마디로 호흡을 넘겨 변칙 플로우를 만들 것");
-          if (audit.flow.stiffCount > 0) fixHints.push("문어체·번역투 어미 발견 → 실제 구어체로 전면 교체할 것");
-          if (audit.punch.foundCliches.length) fixHints.push(`상투어(${audit.punch.foundCliches.join(", ")}) 제거할 것`);
-          if (params.humanize && audit.punch.foundProps.length > 0) {
-            const unreq = audit.punch.foundProps.filter(w => !(params.keywords + " " + params.topic).includes(w));
-            if (unreq.length) fixHints.push(`제시어에 없는 사물(${unreq.join(", ")}) 제거하고 태도/심리/대사로 치환할 것`);
-          }
-          if (audit.rhyme.endRatio < 40) fixHints.push("각운 및 내부 모음 라임 결속을 더 자연스럽게 강화할 것");
-
-          const masterPrompt = `너는 지금 스튜디오 보컬 디렉터다. 아래 초안을 실제 래퍼가 입으로 뱉었을 때 단 한 줄도 어색하지 않도록 마스터링하라.
-
-[초안]
-${draft}
-
-[자동 3대 엔진 진단 결과]
-- 라임 점수: ${audit.rhyme.score} (${audit.rhyme.summary})
-- 펀치라인 점수: ${audit.punch.score} (${audit.punch.summary})
-- 플로우 점수: ${audit.flow.score} (${audit.flow.summary})
-- 교정 포인트: ${fixHints.length ? fixHints.join(" / ") : "입에 더 잘 감기는 발음과 펀치 타격감 극대화"}
-
-[출력 규칙]
-- 정확히 ${params.bars}줄(4줄마다 빈 줄 1개)
-- 설명·머리말·번호·괄호 지시어 없이 최종 마스터링 가사만 출력`;
-
-          finalVerse = cleanVerseOutput(await callAI(sysPrompt, masterPrompt, {
-            temperature: Math.max(0.55, Number($("temperature")?.value || 0.88) - 0.1),
-            signal: abortController.signal
-          }));
+          showProgress(`[3/3] MASTERING // NO-PROPS & ${engMixMode.toUpperCase()} AUDIT`);
+          finalLyrics = await callAI(sysPrompt, `너는 까다로운 국힙 A&R이다. 아래 초안을 검열해 완성본으로 다듬어라.\n[필수 검열 항목]\n1. 언어 모드 검열: ${engSpec.masterRule}\n2. 미요청 사물·풍경 완전 삭제: 키워드(${keywords || "자유"})나 맥락에 없는 구체적 사물·소품·풍경 단어(시계, 거울, 신발, 핸들, 가로등, 아스팔트, 창밖, 술잔, 담배, 폰, 벽지, 계단, 지갑 등)가 하나라도 있다면 전부 지우고, 화자의 직설적 태도·심리·대화체 문장으로 완전히 교체하라.\n3. 플로우 변주 강화: 모든 줄이 같은 어순·길이로 단조롭게 떨어지면 짧은 단타 컷, 엇박 마디 넘김, 반문, 구어체로 리듬을 다채롭게 바꿔라.\n4. 키워드(사람 이름·은어) 보존 및 메타 랩 제거: 입력 키워드는 원형 그대로 살리고, 요청받지 않은 BPM/비트/랩 자기언급은 전부 제거하라.\n5. 출력 형식: 줄 앞 번호((01), 1. 등)나 태그 없이, 4마디마다 빈 줄로 구분해 정확히 ${bars}줄의 순수 가사만 출력하라.\n\n[초안]\n${draft}`, abortController.signal);
         } else {
-          setStatus("progressBox", "progress", "GENERATING VERSE...");
-          if ($("planView")) $("planView").textContent = "FAST 1-STEP MODE (3-STEP PRO OFF)";
-          const fastPrompt = `제시어: ${params.keywords}
-상황/맥락: ${params.topic || "(자유)"}
-장르/무드: ${params.genre} / ${params.mood} (${params.bpm} BPM)
-분량: 정확히 ${params.bars}줄 (4줄마다 빈 줄 1개)
-라임: ${params.rhyme} / 전개: ${params.story}
-번호나 설명 없이 실제 구어체와 변칙 플로우가 살아있는 최종 가사만 출력하라.`;
-          finalVerse = cleanVerseOutput(await callAI(sysPrompt, fastPrompt, { signal: abortController.signal }));
+          showProgress("GENERATING // SINGLE PASS");
+          $("planView").textContent = "SINGLE PASS MODE";
+          finalLyrics = await callAI(sysPrompt, `정확히 ${bars}줄(${bars}마디) 랩 벌스를 작성해라.\n- 필수 키워드(사람 이름·은어 포함): ${keywords || "자유"}\n- 맥락: ${topic || "키워드 중심의 태도와 이야기"}\n- 장르/분위기: ${genre} / ${mood}\n- 리듬감: ${cadenceHint}\n- 전개: ${story}\n- 라임: ${rhyme}\n- 호흡: ${breathSpec.rule}\n- 언어 모드(필수 준수): ${engSpec.rule}\n- 절대 금지: 줄 앞 번호((01), 1. 등), 키워드에 없는 구체적 사물·소품·풍경 언급, BPM/비트 자기언급.\n- 4마디마다 빈 줄, 순수 가사 본문만 출력.\n\n[참고 스타일]\n${corpusText}`, abortController.signal);
         }
 
-        LAST_GENERATED_VERSE = finalVerse;
-        renderPrompterVerse(finalVerse, params.threeStep ? "3-STEP MASTERED" : "1-STEP");
-        setStatus("progressBox", "progress", "");
-        setStatus("studioInfoBox", "ok", "VERSE READY // 03 MENTOR 버튼으로 정밀 평가를 받을 수 있습니다.");
+        finalLyrics = cleanGeneratedLyrics(finalLyrics);
+
+        // Up to 2 automatic enforcement passes for unrequested props & KR/MIX/HYBRID compliance
+        if ($("provider").value !== "webllm") {
+          for (let pass = 1; pass <= 2; pass++) {
+            const audit = detectLyricFlaws(finalLyrics, { engMixMode, keywords, topic });
+            if (!audit.needsFix) break;
+            if (!humanizeOn && engMixMode !== "heavy") break;
+
+            showProgress(`[AUTO-FIX ${pass}/2] ENFORCING NO-PROPS & ${engMixMode.toUpperCase()} RATIO...`);
+            const fixed = await callAI(sysPrompt, `아래 가사에서 다음 치명적 위반 사항이 감지되었다:\n- ${audit.reasons.join("\n- ")}\n\n위 위반 사항을 100% 해결해 전면 재작성하라.\n[절대 조건]\n1. 언어 모드: ${engSpec.rule}\n2. 키워드(${keywords || "자유"})에 없는 구체적 사물·소품·풍경 단어는 단 한 개도 쓰지 말고, 오직 태도·심리·관계·대화체로만 써라.\n3. 키워드의 사람 이름·은어는 원래 단어 그대로 유지하라.\n4. 줄 번호((01), 1. 등)나 설명 없이 4마디마다 빈 줄로 구분해 정확히 ${bars}줄의 순수 가사만 출력하라.\n\n[수정 대상 가사]\n${finalLyrics}`, abortController.signal);
+            const cleanedFixed = cleanGeneratedLyrics(fixed);
+            if (cleanedFixed.split(/\r?\n/).filter(Boolean).length >= Math.max(4, Math.floor(bars * 0.6))) {
+              finalLyrics = cleanedFixed;
+            }
+          }
+        }
+
+        LAST_GENERATED_VERSE = finalLyrics;
+        renderPrompterLyrics(finalLyrics);
+
+        const actualLines = finalLyrics.split(/\r?\n/).filter(Boolean);
+        const avgSyl = actualLines.length ? Math.round(actualLines.map(countApproxLineSyllables).reduce((a, b) => a + b, 0) / actualLines.length) : 0;
+        const finalAudit = detectLyricFlaws(finalLyrics, { engMixMode, keywords, topic });
+        $("verseMeta").textContent = `${actualLines.length} BARS // AVG ${avgSyl} SYL // ENG ${finalAudit.engLineCount}/${actualLines.length}L // PROPS ${finalAudit.foundProps.length}`;
+        $("learnFromOutputBtn").disabled = false;
       } catch (err) {
-        setStatus("progressBox", "progress", "");
-        if (err.name === "AbortError") setStatus("errorBox", "error", "생성이 중단되었습니다.");
-        else setStatus("errorBox", "error", `ERROR: ${err.message}`);
+        showError(err.name === "AbortError" ? "ABORTED" : (err.message || "GENERATION ERROR"));
       } finally {
+        hideProgress();
         $("generateBtn").disabled = false;
         $("stopBtn").disabled = true;
         abortController = null;
@@ -2814,578 +2317,333 @@ ${draft}
     }
 
     /* =========================================================================
-       6. TAB 03: MENTOR (3-ENGINE STRUCTURAL AUDIT + AI CRITIQUE)
+       7. SETTINGS, KNOB SYNC & EVENT BINDINGS
     ========================================================================= */
-    function buildLocalFallbackCritique(audit, bpm, genre) {
-      const pros = [];
-      const cons = [];
-      if (audit.rhyme.score >= 74) pros.push(`각운 연결률 ${audit.rhyme.endRatio}%, 3음절 이상 다음절 라임 ${audit.rhyme.end3Hits}회로 리듬 결속력이 탄탄합니다.`);
-      else cons.push(`각운 연결률(${audit.rhyme.endRatio}%)이 다소 낮아 마디 끝의 쾌감이 약합니다. 2~3음절 모음 라임 앵커를 2마디 이상 이어보세요.`);
-
-      if (audit.rhyme.internalHits >= Math.max(2, Math.floor(audit.bars.length / 4))) {
-        pros.push(`내부 라임이 ${audit.rhyme.internalHits}회 포착되어 마디 안쪽 그루브가 살아 있습니다.`);
+    function updateEngineBadge() {
+      const p = $("provider").value;
+      const badge = $("engineBadge");
+      if (p === "gemini") {
+        const hasKey = Boolean($("geminiKey").value.trim());
+        const model = $("geminiModel").value.trim() || "gemini-3.5-flash-lite";
+        badge.className = "badge " + (hasKey ? "ok" : "err");
+        badge.innerHTML = `<span class="dot"></span>${hasKey ? model.toUpperCase() : "NO KEY"}`;
+      } else if (p === "openai") {
+        const hasKey = Boolean($("openaiKey").value.trim());
+        badge.className = "badge " + (hasKey ? "ok" : "err");
+        badge.innerHTML = `<span class="dot"></span>${hasKey ? "OPENAI" : "NO KEY"}`;
       } else {
-        cons.push("마디 내부 라임이 적어 중반부 리듬감이 평평해질 수 있습니다. 앞·중간 단어의 모음을 끝 단어와 한 번 더 맞춰보세요.");
+        badge.className = "badge ok";
+        badge.innerHTML = `<span class="dot"></span>WEBLLM`;
       }
-
-      if (audit.flow.colloquialRatio >= 45) pros.push(`구어체 비율이 ${audit.flow.colloquialRatio}%로 실제 말하듯 자연스럽게 뱉어지는 호흡입니다.`);
-      else cons.push(`구어체 비율(${audit.flow.colloquialRatio}%)이 낮거나 문어체 표현(${audit.flow.stiffCount}건)이 섞여 있어 랩보다 글처럼 읽힐 위험이 있습니다.`);
-
-      if (audit.flow.std >= 1.5 && audit.flow.std <= 4.6) pros.push(`음절 편차(±${audit.flow.std})가 적절해 단조롭지 않은 플로우 굴곡을 형성합니다.`);
-      else if (audit.flow.std < 1.5) cons.push(`음절 편차(±${audit.flow.std})가 너무 작아 모든 마디가 비슷한 박자로 떨어집니다. 4마디 중 1마디는 짧게 컷하거나 마디 넘김을 넣어보세요.`);
-      else cons.push(`마디별 음절 편차(±${audit.flow.std}, ${audit.flow.minSyl}~${audit.flow.maxSyl}음절)가 커서 ${bpm} BPM 비트 위에서 숨이 꼬일 수 있습니다.`);
-
-      if (audit.flow.overPacked.length) cons.push(`음절 과밀 마디(${audit.flow.overPacked.join(", ")})는 조사를 덜어내거나 다음 마디로 넘겨야 발음이 뭉개지지 않습니다.`);
-      if (audit.punch.punchCandidates.length >= 2) pros.push(`반전·비유·직설적 태도가 실린 펀치 후보가 ${audit.punch.punchCandidates.length}줄 확보되었습니다.`);
-      else cons.push("청자의 귀를 꽂는 대조/반전형 펀치라인이 부족합니다. 4마디 끝마다 앞 문장을 뒤집는 한 방을 배치해 보세요.");
-
-      if (audit.punch.foundCliches.length) cons.push(`상투적 표현(${audit.punch.foundCliches.join(", ")})이 감지되었습니다. 본인만의 구체적 말투로 치환하세요.`);
-
-      if (!pros.length) pros.push(`총 ${audit.bars.length}마디의 기본 골격이 잡혀 있어 플로우 교정 시 빠르게 완성도를 끌어올릴 수 있습니다.`);
-      if (!cons.length) cons.push("전반적 구조가 안정적입니다. 녹음 시 강세(액센트)와 쉬는 박자(rest)만 과감하게 주면 완성도가 한 단계 더 올라갑니다.");
-
-      const overall = `[로컬 3대 엔진 구조 진단 — ${genre} / ${bpm} BPM]\n` +
-        `총 ${audit.bars.length}마디 분석 결과 종합 ${audit.total}점(${audit.grade}등급)입니다. ` +
-        `라임(${audit.rhyme.score}점), 펀치라인(${audit.punch.score}점), 플로우(${audit.flow.score}점) 균형을 기준으로 ` +
-        `${audit.flow.score >= audit.rhyme.score ? "호흡과 구어체 감각이 상대적으로 돋보이며" : "라임 설계가 상대적으로 탄탄하며"}, ` +
-        `더 깊은 의미 해석과 AI 리라이트를 원하면 04 SETUP에서 Gemini/OpenAI API 키를 연결해 주세요.`;
-
-      return {
-        totalScore: audit.total,
-        grade: audit.grade,
-        rhymeScore: audit.rhyme.score,
-        punchScore: audit.punch.score,
-        flowScore: audit.flow.score,
-        overall,
-        pros: pros.slice(0, 4),
-        cons: cons.slice(0, 4),
-        rhymeDetail: `${audit.rhyme.summary}\n주요 각운 패턴: ${audit.rhyme.topEndings.join(", ") || "분산됨"}\n연쇄 감지: ${audit.rhyme.chains.join(" / ") || "연속 각운 적음"}`,
-        punchDetail: `${audit.punch.summary}\n펀치 후보:\n${audit.punch.punchCandidates.join("\n") || "강한 펀치 후보 미감지"}${audit.punch.foundCliches.length ? `\n상투어 주의: ${audit.punch.foundCliches.join(", ")}` : ""}`,
-        flowDetail: `${audit.flow.summary} (적정 ${audit.flow.idealRange}음절)\n마디별 음절/모음 맵:\n${audit.flow.syllableMap}`,
-        rewrite: "AI API 키를 04 SETUP에 입력하고 다시 분석하면, 문제 마디의 플로우와 펀치라인을 살린 프로 리라이트 예시까지 자동으로 제안합니다."
-      };
-    }
-
-    function parseMentorJson(rawText) {
-      const cleaned = rawText.replace(/```json\s*/gi, "").replace(/```/g, "").trim();
-      const first = cleaned.indexOf("{");
-      const last = cleaned.lastIndexOf("}");
-      if (first === -1 || last === -1) throw new Error("JSON 파싱 실패");
-      return JSON.parse(cleaned.slice(first, last + 1));
-    }
-
-    function renderMentorReport(report, audit, metaLabel) {
-      $("mentorEmptyState").style.display = "none";
-      $("mentorReportWrap").classList.add("show");
-
-      const clamp = (n, fb) => Math.max(0, Math.min(100, Math.round(Number(n) || fb)));
-      const rScore = clamp(report.rhymeScore, audit.rhyme.score);
-      const pScore = clamp(report.punchScore, audit.punch.score);
-      const fScore = clamp(report.flowScore, audit.flow.score);
-      const total = clamp(report.totalScore, Math.round((rScore + pScore + fScore) / 3));
-      const grade = report.grade || scoreToGrade(total);
-
-      $("mentorGradeBadge").textContent = grade;
-      $("mentorTotalScore").textContent = `${total} / 100`;
-      $("mentorSummaryMeta").textContent = `${audit.bars.length} BARS · ${metaLabel}`;
-
-      $("scoreRhyme").textContent = `${rScore}`;
-      $("barRhyme").style.width = `${rScore}%`;
-      $("statRhyme").textContent = audit.rhyme.summary;
-
-      $("scorePunch").textContent = `${pScore}`;
-      $("barPunch").style.width = `${pScore}%`;
-      $("statPunch").textContent = audit.punch.summary;
-
-      $("scoreFlow").textContent = `${fScore}`;
-      $("barFlow").style.width = `${fScore}%`;
-      $("statFlow").textContent = audit.flow.summary;
-
-      $("mentorOverallText").textContent = report.overall || "";
-      $("mentorProsList").innerHTML = (report.pros || []).map(x => `<li>${escapeHtml(x)}</li>`).join("");
-      $("mentorConsList").innerHTML = (report.cons || []).map(x => `<li>${escapeHtml(x)}</li>`).join("");
-
-      const breakdown = [
-        `[01 RHYME ENGINE — ${rScore}/100]`,
-        report.rhymeDetail || audit.rhyme.summary,
-        `연쇄 맵: ${audit.rhyme.chains.join(" | ") || "없음"}`,
-        ``,
-        `[02 PUNCHLINE ENGINE — ${pScore}/100]`,
-        report.punchDetail || audit.punch.summary,
-        ``,
-        `[03 FLOW ENGINE — ${fScore}/100]`,
-        report.flowDetail || audit.flow.summary,
-        `마디별 음절/각운 맵: ${audit.flow.syllableMap}`
-      ].join("\n");
-
-      $("mentorEngineDetails").textContent = breakdown;
-      $("mentorRewriteBox").textContent = report.rewrite || "제안 없음";
-      $("mentorCopyReportBtn").disabled = false;
-
-      LAST_MENTOR_REPORT_TEXT =
-        `=== GANGSTER LAB MENTOR REPORT (${grade} / ${total}점) ===\n` +
-        `RHYME: ${rScore} | PUNCHLINE: ${pScore} | FLOW: ${fScore}\n\n` +
-        `[총평]\n${report.overall}\n\n` +
-        `[좋은 점]\n${(report.pros || []).map(x => "- " + x).join("\n")}\n\n` +
-        `[개선할 점]\n${(report.cons || []).map(x => "- " + x).join("\n")}\n\n` +
-        `[3대 엔진 구조 분석]\n${breakdown}\n\n` +
-        `[리라이트 제안]\n${report.rewrite || ""}`;
-    }
-
-    async function handleMentorAnalyze() {
-      const lyrics = ($("mentorLyrics")?.value || "").trim();
-      const bars = parseBars(lyrics);
-      if (bars.length < 2) {
-        setStatus("mentorErrorBox", "error", "평가할 가사를 최소 2줄 이상 입력하세요.");
-        return;
-      }
-
-      const genre = $("mentorGenre")?.value || "붐뱁 (Boom Bap)";
-      const bpm = Number($("mentorBpm")?.value || 90);
-      const intent = ($("mentorIntent")?.value || "").trim();
-
-      setStatus("mentorErrorBox", "error", "");
-      $("mentorAnalyzeBtn").disabled = true;
-      $("mentorStopBtn").disabled = false;
-      mentorAbortController = new AbortController();
-
-      try {
-        setStatus("mentorProgressBox", "progress", "STEP 1/2 // RHYME · PUNCHLINE · FLOW 3대 엔진 구조 스캔 중...");
-        const audit = runLocalThreeEngineAudit(lyrics, bpm, genre);
-
-        if (!hasConfiguredAI()) {
-          const fallback = buildLocalFallbackCritique(audit, bpm, genre);
-          renderMentorReport(fallback, audit, `LOCAL 3-ENGINE · ${bpm} BPM`);
-          setStatus("mentorProgressBox", "progress", "");
-          return;
-        }
-
-        setStatus("mentorProgressBox", "progress", "STEP 2/2 // AI MENTOR 심층 평가 · 총평 · 리라이트 생성 중...");
-
-        const sysPrompt = `너는 한국 힙합 최정상급 프로듀서이자 가사 멘토다.
-자체 3대 엔진(라임 엔진, 펀치라인 엔진, 플로우 엔진)이 계측한 구조 데이터를 바탕으로 사용자의 가사를 냉정하지만 애정 있게, 그리고 실전적으로 평가하라.
-칭찬은 구체적 마디를 인용해 정확히 짚어주고, 개선점은 막연한 조언 대신 '어느 마디의 어떤 표현을 왜, 어떻게 고쳐야 입에 붙고 타격감이 사는지' 구체적으로 제시하라.
-반드시 순수 JSON 객체만 출력하라 (코드블록이나 부연설명 금지).`;
-
-        const userPrompt = `[대상 가사 (${audit.bars.length}마디 / ${genre} / ${bpm} BPM)]
-${audit.bars.map((b, i) => `${i + 1}. ${b}`).join("\n")}
-
-[작성자 의도]
-${intent || "(별도 메모 없음)"}
-
-[자체 3대 엔진 1차 계측 데이터]
-1) RHYME ENGINE: 점수 ${audit.rhyme.score}/100 | ${audit.rhyme.summary} | 주요 각운: ${audit.rhyme.topEndings.join(", ") || "없음"} | 연쇄: ${audit.rhyme.chains.join(" / ") || "없음"}
-2) PUNCHLINE ENGINE: 점수 ${audit.punch.score}/100 | ${audit.punch.summary} | 상투어: ${audit.punch.foundCliches.join(", ") || "없음"} | 펀치후보: ${audit.punch.punchCandidates.join(" / ") || "없음"}
-3) FLOW ENGINE: 점수 ${audit.flow.score}/100 | ${audit.flow.summary} | 과밀마디: ${audit.flow.overPacked.join(", ") || "없음"} | 문어체: ${audit.flow.stiffCount}건 | 맵: ${audit.flow.syllableMap}
-
-위 계측 데이터와 실제 가사의 의미·펀치감·발음·리듬감을 종합하여 아래 JSON 스키마로 응답하라:
-{
-  "rhymeScore": 0~100 정수,
-  "punchScore": 0~100 정수,
-  "flowScore": 0~100 정수,
-  "totalScore": 0~100 정수,
-  "grade": "S | A+ | A | B+ | B | C+ | C",
-  "overall": "가사의 정체성, 강점, 한계, 현재 완성도를 3~5문장으로 정리한 핵심 총평",
-  "pros": ["구체적 마디 번호/표현을 인용한 좋은 점 1", "좋은 점 2", "좋은 점 3"],
-  "cons": ["구체적 마디 번호와 해결책을 포함한 개선할 점 1", "개선할 점 2", "개선할 점 3"],
-  "rhymeDetail": "라임 엔진 상세 분석 (각운, 내부 라임, 모음 설계 평가)",
-  "punchDetail": "펀치라인 엔진 상세 분석 (가장 센 라인, 약한 라인, 타격감/비유 평가)",
-  "flowDetail": "플로우 엔진 상세 분석 (음절 밀도, 호흡 끊기, BPM 적합도, 구어체 자연스러움)",
-  "rewrite": "가장 아쉬운 4마디(또는 핵심 구간)를 골라 [원문] -> [멘토 리라이트] 형식으로 자연스러운 구어체와 변칙 플로우로 개선한 예시"
-}`;
-
-        const raw = await callAI(sysPrompt, userPrompt, {
-          temperature: 0.45,
-          signal: mentorAbortController.signal,
-          onStatus: m => setStatus("mentorProgressBox", "progress", m)
-        });
-
-        let parsed;
-        try {
-          parsed = parseMentorJson(raw);
-        } catch (_) {
-          parsed = buildLocalFallbackCritique(audit, bpm, genre);
-          parsed.overall = raw.slice(0, 900);
-        }
-
-        renderMentorReport(parsed, audit, `AI+3ENGINE · ${bpm} BPM`);
-        setStatus("mentorProgressBox", "progress", "");
-      } catch (err) {
-        setStatus("mentorProgressBox", "progress", "");
-        if (err.name === "AbortError") setStatus("mentorErrorBox", "error", "멘토 분석이 중단되었습니다.");
-        else setStatus("mentorErrorBox", "error", `ERROR: ${err.message}`);
-      } finally {
-        $("mentorAnalyzeBtn").disabled = false;
-        $("mentorStopBtn").disabled = true;
-        mentorAbortController = null;
-      }
-    }
-
-    /* =========================================================================
-       7. UI CONTROLS, SETTINGS, KNOBS & BOOTSTRAP
-    ========================================================================= */
-    function switchTab(tabName) {
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
-      document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === `tab-${tabName}`));
-      if (tabName === "mentor" && $("mentorBpm") && $("drumBpm")) {
-        $("mentorBpm").value = $("drumBpm").value;
-      }
-    }
-
-    function setDrumBpm(val) {
-      const clamped = Math.max(60, Math.min(180, Math.round(Number(val) || 90)));
-      if ($("drumBpm")) $("drumBpm").value = String(clamped);
-      if ($("bpmLabel")) $("bpmLabel").textContent = `${clamped} BPM`;
-      if (KNOBS.bpmKnob) KNOBS.bpmKnob.set(clamped, false);
     }
 
     function applyVisualSettings() {
-      const bright = Number($("bgBrightness")?.value ?? 72);
-      const op = Number($("panelOpacity")?.value ?? 68);
+      const bright = $("bgBrightness").value;
+      const opVal = $("panelOpacity").value;
+      const alpha = (Number(opVal) / 100).toFixed(2);
+      const alpha2 = Math.min(0.96, Number(alpha) + 0.1).toFixed(2);
+      $("bgBrightnessVal").textContent = `${bright}%`;
+      $("panelOpacityVal").textContent = `${opVal}%`;
       document.documentElement.style.setProperty("--bg-brightness", `${bright}%`);
-      document.documentElement.style.setProperty("--panel-alpha", (op / 100).toFixed(2));
-      document.documentElement.style.setProperty("--panel-2-alpha", Math.min(0.95, (op + 12) / 100).toFixed(2));
-      if ($("bgBrightnessVal")) $("bgBrightnessVal").textContent = `${bright}%`;
-      if ($("panelOpacityVal")) $("panelOpacityVal").textContent = `${op}%`;
-      safeStorage.set("gl_bg_bright", String(bright));
-      safeStorage.set("gl_panel_op", String(op));
+      document.documentElement.style.setProperty("--panel-alpha", alpha);
+      document.documentElement.style.setProperty("--panel-2-alpha", alpha2);
+      safeStorage.set("gs_bg_bright", bright);
+      safeStorage.set("gs_panel_opacity", opVal);
     }
 
-    function applyBackgroundUrl(url) {
-      if (!url) {
-        document.documentElement.style.removeProperty("--bg-image");
-        safeStorage.remove("gl_bg_url");
-      } else {
-        document.documentElement.style.setProperty("--bg-image", `url("${url.replace(/"/g, '\\"')}")`);
-        safeStorage.set("gl_bg_url", url);
-      }
-    }
-
-    async function copyText(text, btnId) {
-      if (!text) return;
-      try {
-        await navigator.clipboard.writeText(text);
-      } catch (_) {
-        const ta = document.createElement("textarea");
-        ta.value = text; document.body.appendChild(ta); ta.select();
-        document.execCommand("copy"); ta.remove();
-      }
-      const btn = $(btnId);
-      if (btn) {
-        const orig = btn.textContent;
-        btn.textContent = "COPIED";
-        setTimeout(() => { btn.textContent = orig; }, 1100);
-      }
-    }
-
-    function downloadJson(filename, data) {
-      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = filename;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    function setDrumBpm(val) {
+      const clamped = Math.min(180, Math.max(60, Math.round(Number(val) || 90)));
+      $("drumBpm").value = clamped;
+      $("bpmLabel").textContent = `${clamped} BPM`;
+      if (KNOBS.bpmKnob) KNOBS.bpmKnob.set(clamped, false);
     }
 
     function loadSavedSettings() {
-      const savedProvider = safeStorage.get("gl_provider");
-      if (savedProvider && $("provider")) $("provider").value = savedProvider;
-      if ($("geminiKey")) $("geminiKey").value = safeStorage.get("gl_gemini_key") || "";
-      if ($("geminiModel")) $("geminiModel").value = safeStorage.get("gl_gemini_model") || "gemini-2.5-flash";
-      if ($("openaiBaseUrl")) $("openaiBaseUrl").value = safeStorage.get("gl_openai_url") || "https://api.openai.com/v1/chat/completions";
-      if ($("openaiKey")) $("openaiKey").value = safeStorage.get("gl_openai_key") || "";
-      if ($("openaiModel")) $("openaiModel").value = safeStorage.get("gl_openai_model") || "gpt-4o-mini";
-      if ($("webllmModel") && safeStorage.get("gl_webllm_model")) $("webllmModel").value = safeStorage.get("gl_webllm_model");
+      const provider = safeStorage.get("gs_provider") || "gemini";
+      $("provider").value = provider;
+      $("geminiFields").style.display = provider === "gemini" ? "block" : "none";
+      $("openaiFields").style.display = provider === "openai" ? "block" : "none";
+      $("webllmFields").style.display = provider === "webllm" ? "block" : "none";
 
-      const temp = Number(safeStorage.get("gl_temp") || 0.88);
-      if ($("temperature")) $("temperature").value = temp.toFixed(2);
-      if ($("tempVal")) $("tempVal").textContent = temp.toFixed(2);
+      $("geminiKey").value = safeStorage.get("gs_gemini_key") || "";
+      $("geminiModel").value = safeStorage.get("gs_gemini_model") || "gemini-3.5-flash-lite";
+      $("openaiBaseUrl").value = safeStorage.get("gs_openai_url") || "https://api.openai.com/v1/chat/completions";
+      $("openaiKey").value = safeStorage.get("gs_openai_key") || "";
+      $("openaiModel").value = safeStorage.get("gs_openai_model") || "gpt-4o-mini";
 
-      const bright = Number(safeStorage.get("gl_bg_bright") || 72);
-      const op = Number(safeStorage.get("gl_panel_op") || 68);
-      if ($("bgBrightness")) $("bgBrightness").value = String(bright);
-      if ($("panelOpacity")) $("panelOpacity").value = String(op);
+      const savedTemp = Number(safeStorage.get("gs_temp") || 0.90);
+      $("temperature").value = savedTemp.toFixed(2);
+      $("tempVal").textContent = savedTemp.toFixed(2);
+      if (KNOBS.tempKnob) KNOBS.tempKnob.set(savedTemp, false);
 
-      const savedBg = safeStorage.get("gl_bg_url");
-      if (savedBg) {
-        applyBackgroundUrl(savedBg);
-        if ($("bgUrlInput") && !savedBg.startsWith("data:")) $("bgUrlInput").value = savedBg;
-      }
+      $("sbUrl").value = safeStorage.get("gs_sb_url") || DEFAULT_SUPABASE_URL;
+      $("sbKey").value = safeStorage.get("gs_sb_key") || DEFAULT_SUPABASE_ANON_KEY;
 
-      if ($("sbUrl")) $("sbUrl").value = safeStorage.get("gl_sb_url") || DEFAULT_SUPABASE_URL;
-      if ($("sbKey")) $("sbKey").value = safeStorage.get("gl_sb_key") || DEFAULT_SUPABASE_ANON_KEY;
-
-      toggleProviderFields();
+      const bright = Number(safeStorage.get("gs_bg_bright") || 72);
+      const opacity = Number(safeStorage.get("gs_panel_opacity") || 68);
+      $("bgBrightness").value = bright;
+      $("panelOpacity").value = opacity;
+      if (KNOBS.brightKnob) KNOBS.brightKnob.set(bright, false);
+      if (KNOBS.opacityKnob) KNOBS.opacityKnob.set(opacity, false);
       applyVisualSettings();
+
+      const customBg = safeStorage.get("gs_custom_bg");
+      if (customBg) document.documentElement.style.setProperty("--bg-image", `url("${customBg}")`);
+      updateEngineBadge();
     }
 
-    function bindEvents() {
-      // Navigation tabs
-      document.querySelectorAll(".tab-btn").forEach(btn => {
-        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    async function loadKnowledgeFile() {
+      try {
+        const res = await fetch("./knowledge.json", { cache: "no-store" });
+        if (res.ok) { const data = await res.json(); if (Array.isArray(data) && data.length) KNOWLEDGE_DB = data; }
+      } catch (_) {}
+      const cleanCount = sanitizeKnowledgeForPrompt(KNOWLEDGE_DB).length;
+      $("kbBadge").className = "badge ok";
+      $("kbBadge").innerHTML = `<span class="dot"></span>KB: ${cleanCount}`;
+      $("kbDetailStatus").textContent = `${cleanCount}/${KNOWLEDGE_DB.length} ACTIVE`;
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === `tab-${tabName}`));
+    }
+
+    function syncBeatToFormIfIdle() {
+      if (AutoBeatMachine.isPlaying) return;
+      const g = $("genre").value || "", m = $("mood").value || "";
+      const isDark = m.includes("거칠") || m.includes("쓸쓸") || m.includes("냉소");
+      if (g.includes("트랩") || g.includes("드릴")) AutoBeatMachine.selectBeat(isDark ? "dark_trap" : "bright_trap", true);
+      else AutoBeatMachine.selectBeat(isDark ? "dark_boombap" : "bright_boombap", true);
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      initAnalogKnob("bpmKnob", { min: 60, max: 180, step: 1, value: 90, defaultVal: 90, onChange: (v) => setDrumBpm(v) });
+      initAnalogKnob("volKnob", {
+        min: 0, max: 100, step: 1, value: 85, defaultVal: 85,
+        onChange: (v) => { $("abmVolume").value = v; $("volLabel").textContent = `${v}%`; AutoBeatMachine.setVolume(v); }
       });
+      initAnalogKnob("tempKnob", {
+        min: 0.2, max: 1.2, step: 0.05, value: 0.90, defaultVal: 0.90, decimals: 2,
+        onChange: (v) => { $("temperature").value = v.toFixed(2); $("tempVal").textContent = v.toFixed(2); }
+      });
+      initAnalogKnob("brightKnob", {
+        min: 30, max: 100, step: 1, value: 72, defaultVal: 72,
+        onChange: (v) => { $("bgBrightness").value = v; applyVisualSettings(); }
+      });
+      initAnalogKnob("opacityKnob", {
+        min: 35, max: 92, step: 1, value: 68, defaultVal: 68,
+        onChange: (v) => { $("panelOpacity").value = v; applyVisualSettings(); }
+      });
+
+      AutoBeatMachine.initLeds();
+      loadSavedSettings();
+      await loadKnowledgeFile();
+      await refreshLearnedDB();
+
+      document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
       safeOn("studioOpenTrainerBtn", "click", () => switchTab("trainer"));
 
-      // Segmented switch banks
       document.querySelectorAll(".seg-group").forEach(group => {
-        const targetId = group.dataset.target;
+        const hiddenInput = $(group.dataset.target);
         group.querySelectorAll(".seg-btn").forEach(btn => {
           btn.addEventListener("click", () => {
             group.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
             btn.classList.add("active");
-            if ($(targetId)) $(targetId).value = btn.dataset.val;
+            if (hiddenInput) hiddenInput.value = btn.dataset.val;
           });
         });
       });
 
-      // Auto Beat Machine controls
       safeOn("drumToggleBtn", "click", () => AutoBeatMachine.toggle());
       safeOn("bpmDownBtn", "click", () => setDrumBpm(Number($("drumBpm").value) - 1));
       safeOn("bpmUpBtn", "click", () => setDrumBpm(Number($("drumBpm").value) + 1));
-      document.querySelectorAll(".abm-pad").forEach(pad => {
-        pad.addEventListener("click", () => AutoBeatMachine.selectBeat(pad.dataset.beat, true));
-      });
-      document.querySelectorAll(".abm-stem-btn").forEach(btn => {
-        btn.addEventListener("click", () => AutoBeatMachine.toggleStem(btn.dataset.stem));
-      });
+      document.querySelectorAll(".abm-pad").forEach(pad => pad.addEventListener("click", () => AutoBeatMachine.selectBeat(pad.dataset.beat, true)));
+      document.querySelectorAll(".abm-stem-btn").forEach(btn => btn.addEventListener("click", () => AutoBeatMachine.toggleStem(btn.dataset.stem)));
+      safeOn("genre", "change", syncBeatToFormIfIdle);
+      safeOn("mood", "change", syncBeatToFormIfIdle);
 
-      // Knobs
-      initAnalogKnob("bpmKnob", {
-        min: 60, max: 180, step: 1, value: 90, defaultVal: 90,
-        onChange: v => { $("drumBpm").value = String(v); $("bpmLabel").textContent = `${v} BPM`; }
-      });
-      initAnalogKnob("volKnob", {
-        min: 0, max: 100, step: 1, value: 85, defaultVal: 85,
-        onChange: v => { $("abmVolume").value = String(v); $("volLabel").textContent = `${v}%`; AutoBeatMachine.setVolume(v); }
-      });
-      initAnalogKnob("tempKnob", {
-        min: 0.2, max: 1.2, step: 0.02, decimals: 2,
-        value: Number($("temperature")?.value || 0.88), defaultVal: 0.88,
-        onChange: v => { $("temperature").value = v.toFixed(2); $("tempVal").textContent = v.toFixed(2); }
-      });
-      initAnalogKnob("brightKnob", {
-        min: 20, max: 120, step: 1, value: Number($("bgBrightness")?.value || 72), defaultVal: 72,
-        onChange: v => { $("bgBrightness").value = String(v); applyVisualSettings(); }
-      });
-      initAnalogKnob("opacityKnob", {
-        min: 30, max: 95, step: 1, value: Number($("panelOpacity")?.value || 68), defaultVal: 68,
-        onChange: v => { $("panelOpacity").value = String(v); applyVisualSettings(); }
-      });
-
-      // Studio actions
-      safeOn("generateBtn", "click", handleGenerateVerse);
-      safeOn("stopBtn", "click", () => abortController?.abort());
-      safeOn("copyBtn", "click", () => copyText(LAST_GENERATED_VERSE, "copyBtn"));
-      safeOn("clearBtn", "click", () => {
-        LAST_GENERATED_VERSE = "";
-        renderPrompterVerse("");
-        if ($("verseMeta")) $("verseMeta").textContent = "STANDBY";
-        if ($("learnFromOutputBtn")) $("learnFromOutputBtn").disabled = true;
-        if ($("sendToMentorBtn")) $("sendToMentorBtn").disabled = true;
-        setStatus("errorBox", "error", "");
-        setStatus("studioInfoBox", "ok", "");
-      });
-      safeOn("boothToggleBtn", "click", () => {
-        const ws = $("studioWorkspace");
-        const active = ws.classList.toggle("booth-mode");
-        $("boothToggleBtn").classList.toggle("active", active);
-      });
       safeOn("fontDownBtn", "click", () => {
-        LYRIC_FONT_REM = Math.max(0.82, Number((LYRIC_FONT_REM - 0.08).toFixed(2)));
+        LYRIC_FONT_REM = Math.max(0.84, Number((LYRIC_FONT_REM - 0.08).toFixed(2)));
         document.documentElement.style.setProperty("--lyric-size", `${LYRIC_FONT_REM}rem`);
       });
       safeOn("fontUpBtn", "click", () => {
-        LYRIC_FONT_REM = Math.min(1.6, Number((LYRIC_FONT_REM + 0.08).toFixed(2)));
+        LYRIC_FONT_REM = Math.min(1.68, Number((LYRIC_FONT_REM + 0.08).toFixed(2)));
         document.documentElement.style.setProperty("--lyric-size", `${LYRIC_FONT_REM}rem`);
       });
-      safeOn("sendToMentorBtn", "click", () => {
-        if (!LAST_GENERATED_VERSE) return;
-        $("mentorLyrics").value = LAST_GENERATED_VERSE;
-        if ($("mentorGenre") && $("genre")) $("mentorGenre").value = $("genre").value;
-        if ($("mentorBpm") && $("drumBpm")) $("mentorBpm").value = $("drumBpm").value;
-        switchTab("mentor");
-      });
-      safeOn("learnFromOutputBtn", "click", async () => {
-        if (!LAST_GENERATED_VERSE) return;
-        const kw = ($("keywords")?.value || "STUDIO VERSE").split(",")[0].trim();
-        const item = extractStyleProfile(`${kw} VERSE`, LAST_GENERATED_VERSE, [$("genre")?.value || "힙합", $("mood")?.value || ""], "Studio 생성본 저장");
-        const locals = [item, ...readLocalDB()];
-        writeLocalDB(locals);
-        await insertCloudItem(item).catch(() => {});
-        await syncAllDB(true);
-        setStatus("studioInfoBox", "ok", "현재 가사를 PERMANENT DB에 학습·저장했습니다.");
+      safeOn("boothToggleBtn", "click", () => {
+        const on = $("studioWorkspace").classList.toggle("booth-mode");
+        $("boothToggleBtn").classList.toggle("active", on);
       });
 
-      // Trainer actions
-      safeOn("trainTxtUpload", "change", (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          $("trainLyrics").value = String(reader.result || "");
-          if (!$("trainTitle").value) $("trainTitle").value = file.name.replace(/\.txt$/i, "");
-        };
-        reader.readAsText(file, "UTF-8");
+      safeOn("generateBtn", "click", generateVerse);
+      safeOn("stopBtn", "click", () => { if (abortController) abortController.abort(); });
+      safeOn("copyBtn", "click", async () => {
+        if (!LAST_GENERATED_VERSE) return;
+        await navigator.clipboard.writeText(LAST_GENERATED_VERSE);
+        const info = $("studioInfoBox");
+        info.textContent = "COPIED TO CLIPBOARD";
+        info.classList.add("show");
+        setTimeout(() => info.classList.remove("show"), 1800);
       });
+      safeOn("clearBtn", "click", () => {
+        clearMessages();
+        LAST_GENERATED_VERSE = "";
+        renderPrompterLyrics("");
+        $("verseMeta").textContent = "STANDBY";
+        $("learnFromOutputBtn").disabled = true;
+      });
+      safeOn("learnFromOutputBtn", "click", () => {
+        if (!LAST_GENERATED_VERSE) return;
+        $("trainTitle").value = `VERSE (${$("keywords").value.slice(0, 18)})`;
+        $("trainTags").value = `${$("genre").value}, ${$("mood").value}`;
+        $("trainLyrics").value = LAST_GENERATED_VERSE;
+        switchTab("trainer");
+      });
+
       safeOn("trainPreviewBtn", "click", () => {
-        const raw = ($("trainLyrics")?.value || "").trim();
-        if (parseBars(raw).length < 2) {
-          setStatus("trainErrorBox", "error", "분석할 가사를 2줄 이상 입력하세요.");
-          return;
-        }
-        setStatus("trainErrorBox", "error", "");
-        const audit = runLocalThreeEngineAudit(raw, 90, $("trainTags")?.value || "");
-        const box = $("trainPreviewBox");
+        const raw = $("trainLyrics").value.trim(), box = $("trainPreviewBox");
+        if (!raw) { box.textContent = "NO LYRICS INPUT"; box.classList.add("show"); return; }
+        const a = analyzeLyricsStructure(raw, $("trainTitle").value.trim());
+        box.textContent = `LINES: ${a.lineCount}\nAVG BREATH: ${a.avgSyllables} SYL/L\nVOWEL AXES: ${a.topVowelAxes.join(", ") || "-"}\nKEY TERMS: ${a.signatureWords.join(", ")}`;
         box.classList.add("show");
-        box.textContent =
-          `[STYLE DNA PREVIEW — ${audit.bars.length} BARS]\n` +
-          `RHYME (${audit.rhyme.score}): ${audit.rhyme.summary}\n` +
-          `PUNCH (${audit.punch.score}): ${audit.punch.summary}\n` +
-          `FLOW  (${audit.flow.score}): ${audit.flow.summary}`;
       });
+
       safeOn("trainSaveBtn", "click", async () => {
-        const title = ($("trainTitle")?.value || "").trim();
-        const raw = ($("trainLyrics")?.value || "").trim();
-        if (!title || parseBars(raw).length < 2) {
-          setStatus("trainErrorBox", "error", "STYLE LABEL과 2줄 이상의 가사를 입력하세요.");
+        $("trainStatusBox").classList.remove("show");
+        $("trainErrorBox").classList.remove("show");
+        const title = $("trainTitle").value.trim(), raw = $("trainLyrics").value.trim();
+        if (!title || raw.split(/\r?\n/).filter(Boolean).length < 2) {
+          $("trainErrorBox").textContent = "STYLE LABEL AND AT LEAST 2 LINES REQUIRED";
+          $("trainErrorBox").classList.add("show");
           return;
         }
-        setStatus("trainErrorBox", "error", "");
-        const tags = ($("trainTags")?.value || "").split(",").map(s => s.trim()).filter(Boolean);
-        const item = extractStyleProfile(title, raw, tags, $("trainNote")?.value || "");
-        writeLocalDB([item, ...readLocalDB()]);
-        const cloudSaved = await insertCloudItem(item).catch(() => false);
-        await syncAllDB(true);
-        setStatus("trainStatusBox", "ok", `SAVED "${item.title}" (${cloudSaved ? "CLOUD + LOCAL" : "LOCAL"})`);
+        const item = {
+          id: "lyr_" + Date.now(), created_at: Date.now(),
+          ...analyzeLyricsStructure(raw, title, $("trainTags").value.split(",").map(s => s.trim()).filter(Boolean), $("trainNote").value.trim())
+        };
+        await putLocalLyric(item);
+        await upsertSupabaseLyric(item).catch(() => {});
+        await refreshLearnedDB();
         $("trainTitle").value = ""; $("trainTags").value = ""; $("trainNote").value = ""; $("trainLyrics").value = "";
         $("trainPreviewBox").classList.remove("show");
+        $("trainStatusBox").textContent = `SAVED // ${title}`;
+        $("trainStatusBox").classList.add("show");
       });
+
+      safeOn("trainTxtUpload", "change", (e) => {
+        const file = e.target.files?.[0]; if (!file) return;
+        const r = new FileReader();
+        r.onload = () => { $("trainLyrics").value = String(r.result || ""); if (!$("trainTitle").value) $("trainTitle").value = file.name.replace(/\.txt$/i, ""); };
+        r.readAsText(file, "UTF-8");
+      });
+
       safeOn("dbSearchInput", "input", renderLearnedList);
-      safeOn("refreshDbBtn", "click", () => syncAllDB(false));
-      safeOn("exportDbBtn", "click", () => downloadJson("gangster-lab-style-db.json", LEARNED_DB));
-      safeOn("exportKbBtn", "click", () => downloadJson("knowledge.json", KNOWLEDGE_DB));
+      safeOn("refreshDbBtn", "click", refreshLearnedDB);
+
+      safeOn("exportDbBtn", "click", () => {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([JSON.stringify(LEARNED_DB, null, 2)], { type: "application/json" }));
+        a.download = `gangster-lab-db-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+      });
+
       safeOn("importDbUpload", "change", (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = async () => {
+        const file = e.target.files?.[0]; if (!file) return;
+        const r = new FileReader();
+        r.onload = async () => {
           try {
-            const arr = JSON.parse(String(reader.result || "[]"));
-            if (!Array.isArray(arr)) throw new Error("배열 형식이 아닙니다.");
-            const merged = [...arr.map(x => ({ ...x, source: "local" })), ...readLocalDB()];
-            writeLocalDB(merged);
-            await syncAllDB(true);
-            setStatus("trainStatusBox", "ok", `${arr.length}개 스타일을 복원했습니다.`);
-          } catch (err) {
-            setStatus("trainErrorBox", "error", `복원 실패: ${err.message}`);
-          }
+            const arr = JSON.parse(String(r.result || "[]"));
+            if (!Array.isArray(arr)) throw new Error("INVALID BACKUP FORMAT");
+            for (const item of arr) {
+              if (item && item.id && item.rawText) { await putLocalLyric(item); await upsertSupabaseLyric(item).catch(() => {}); }
+            }
+            await refreshLearnedDB();
+            alert(`${arr.length}건 복원 완료`);
+          } catch (err) { alert("RESTORE ERR: " + err.message); }
         };
-        reader.readAsText(file, "UTF-8");
+        r.readAsText(file, "UTF-8");
       });
 
-      // Mentor actions
-      safeOn("mentorLoadStudioBtn", "click", () => {
-        if (!LAST_GENERATED_VERSE) {
-          setStatus("mentorErrorBox", "error", "Studio에 생성된 가사가 없습니다.");
-          return;
-        }
-        setStatus("mentorErrorBox", "error", "");
-        $("mentorLyrics").value = LAST_GENERATED_VERSE;
-        if ($("mentorGenre") && $("genre")) $("mentorGenre").value = $("genre").value;
-        if ($("mentorBpm") && $("drumBpm")) $("mentorBpm").value = $("drumBpm").value;
+      safeOn("exportKbBtn", "click", () => {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([JSON.stringify(KNOWLEDGE_DB, null, 2)], { type: "application/json" }));
+        a.download = "knowledge.json";
+        a.click();
       });
-      safeOn("mentorTxtUpload", "change", (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => { $("mentorLyrics").value = String(reader.result || ""); };
-        reader.readAsText(file, "UTF-8");
-      });
-      safeOn("mentorClearBtn", "click", () => {
-        $("mentorLyrics").value = "";
-        $("mentorIntent").value = "";
-        $("mentorReportWrap").classList.remove("show");
-        $("mentorEmptyState").style.display = "flex";
-        $("mentorCopyReportBtn").disabled = true;
-        LAST_MENTOR_REPORT_TEXT = "";
-        setStatus("mentorErrorBox", "error", "");
-        setStatus("mentorProgressBox", "progress", "");
-      });
-      safeOn("mentorAnalyzeBtn", "click", handleMentorAnalyze);
-      safeOn("mentorStopBtn", "click", () => mentorAbortController?.abort());
-      safeOn("mentorCopyReportBtn", "click", () => copyText(LAST_MENTOR_REPORT_TEXT, "mentorCopyReportBtn"));
 
-      // Settings actions
-      safeOn("provider", "change", toggleProviderFields);
+      safeOn("provider", "change", () => {
+        const p = $("provider").value;
+        $("geminiFields").style.display = p === "gemini" ? "block" : "none";
+        $("openaiFields").style.display = p === "openai" ? "block" : "none";
+        $("webllmFields").style.display = p === "webllm" ? "block" : "none";
+      });
+
       safeOn("saveEngineBtn", "click", () => {
-        const cfg = getEngineConfig();
-        safeStorage.set("gl_provider", cfg.provider);
-        safeStorage.set("gl_gemini_key", cfg.geminiKey);
-        safeStorage.set("gl_gemini_model", cfg.geminiModel);
-        safeStorage.set("gl_openai_url", cfg.openaiBaseUrl);
-        safeStorage.set("gl_openai_key", cfg.openaiKey);
-        safeStorage.set("gl_openai_model", cfg.openaiModel);
-        safeStorage.set("gl_webllm_model", cfg.webllmModel);
-        safeStorage.set("gl_temp", cfg.temperature.toFixed(2));
+        safeStorage.set("gs_provider", $("provider").value);
+        safeStorage.set("gs_gemini_key", $("geminiKey").value.trim());
+        safeStorage.set("gs_gemini_model", $("geminiModel").value.trim() || "gemini-3.5-flash-lite");
+        safeStorage.set("gs_openai_url", $("openaiBaseUrl").value.trim());
+        safeStorage.set("gs_openai_key", $("openaiKey").value.trim());
+        safeStorage.set("gs_openai_model", $("openaiModel").value.trim());
+        safeStorage.set("gs_temp", $("temperature").value);
         updateEngineBadge();
-        if ($("engineSaveMsg")) {
-          $("engineSaveMsg").textContent = "SAVED";
-          setTimeout(() => { $("engineSaveMsg").textContent = ""; }, 1800);
-        }
+        $("engineSaveMsg").textContent = "CONFIG SAVED";
+        setTimeout(() => { $("engineSaveMsg").textContent = ""; }, 2400);
       });
-      safeOn("applyBgBtn", "click", () => applyBackgroundUrl(($("bgUrlInput")?.value || "").trim()));
-      safeOn("resetBgBtn", "click", () => {
-        if ($("bgUrlInput")) $("bgUrlInput").value = "";
-        applyBackgroundUrl("");
+
+      safeOn("applyBgBtn", "click", () => {
+        const url = $("bgUrlInput").value.trim();
+        if (url) { document.documentElement.style.setProperty("--bg-image", `url("${url}")`); safeStorage.set("gs_custom_bg", url); }
       });
+
       safeOn("bgFileUpload", "change", (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => applyBackgroundUrl(String(reader.result || ""));
-        reader.readAsDataURL(file);
+        const file = e.target.files?.[0]; if (!file) return;
+        const r = new FileReader();
+        r.onload = () => { const u = String(r.result || ""); document.documentElement.style.setProperty("--bg-image", `url("${u}")`); safeStorage.set("gs_custom_bg", u); };
+        r.readAsDataURL(file);
       });
+
+      safeOn("resetBgBtn", "click", () => {
+        safeStorage.remove("gs_custom_bg");
+        $("bgUrlInput").value = "";
+        document.documentElement.style.removeProperty("--bg-image");
+      });
+
       safeOn("saveDbBtn", "click", async () => {
-        safeStorage.set("gl_sb_url", ($("sbUrl")?.value || "").trim());
-        safeStorage.set("gl_sb_key", ($("sbKey")?.value || "").trim());
-        await syncAllDB(false);
+        safeStorage.set("gs_sb_url", $("sbUrl").value.trim());
+        safeStorage.set("gs_sb_key", $("sbKey").value.trim());
+        $("dbConnMsg").textContent = "CONNECTING...";
+        await refreshLearnedDB();
+        $("dbConnMsg").textContent = "DB CONNECTED & SYNCED";
       });
+
       safeOn("syncToCloudBtn", "click", async () => {
-        const locals = readLocalDB();
+        const localItems = await getAllLocalLyrics();
         let ok = 0;
-        for (const it of locals) {
-          if (await insertCloudItem(it).catch(() => false)) ok++;
-        }
-        await syncAllDB(false);
-        if ($("dbConnMsg")) $("dbConnMsg").textContent = `SYNCED ${ok}/${locals.length} LOCAL STYLES TO CLOUD`;
+        for (const item of localItems) if (await upsertSupabaseLyric(item)) ok++;
+        $("dbConnMsg").textContent = `SYNCED ${ok}/${localItems.length} TO CLOUD`;
+        await refreshLearnedDB();
       });
+
       safeOn("kbManualUpload", "change", (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
+        const file = e.target.files?.[0]; if (!file) return;
+        const r = new FileReader();
+        r.onload = () => {
           try {
-            const parsed = JSON.parse(String(reader.result || "[]"));
-            const list = Array.isArray(parsed) ? parsed : (parsed.rules || parsed.items || []);
-            KNOWLEDGE_DB = [...FALLBACK_KNOWLEDGE, ...list.filter(r => !LEGACY_CLICHE_RULE_IDS.has(r.id))];
-            updateKbBadge(KNOWLEDGE_DB.length, true);
-          } catch (err) {
-            if ($("kbDetailStatus")) $("kbDetailStatus").textContent = `ERR: ${err.message}`;
-          }
+            const parsed = JSON.parse(String(r.result || "[]"));
+            if (Array.isArray(parsed) && parsed.length) {
+              KNOWLEDGE_DB = parsed;
+              const c = sanitizeKnowledgeForPrompt(KNOWLEDGE_DB).length;
+              $("kbBadge").innerHTML = `<span class="dot"></span>KB: ${c}`;
+              $("kbDetailStatus").textContent = `${c} ACTIVE`;
+            }
+          } catch (_) { alert("INVALID JSON"); }
         };
-        reader.readAsText(file, "UTF-8");
+        r.readAsText(file, "UTF-8");
       });
-      safeOn("reloadKbBtn", "click", loadKnowledgeJson);
-    }
 
-    async function bootstrap() {
-      AutoBeatMachine.initLeds();
-      loadSavedSettings();
-      bindEvents();
-      await Promise.all([loadKnowledgeJson(), syncAllDB(true)]);
-    }
-
-    document.addEventListener("DOMContentLoaded", bootstrap);
+      safeOn("reloadKbBtn", "click", loadKnowledgeFile);
+    });
   </script>
 </body>
 </html>
