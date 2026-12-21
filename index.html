@@ -507,94 +507,6 @@
     .lyric-text { font-family: var(--font-sans); font-size: var(--lyric-size); font-weight: 500; line-height: 1.78; color: var(--text); letter-spacing: -0.01em; word-break: keep-all; flex: 1; }
     .lyric-gap { height: 14px; }
 
-    /* === ACAPELLA RAP PLAYER (NO BACKING BEAT) === */
-    .btn-rap-play {
-      padding: 5px 11px; border-radius: 2px;
-      border: 1px solid var(--accent-bright);
-      background: linear-gradient(180deg, #f2bc52 0%, #c9881d 100%);
-      color: var(--accent-ink); font-family: var(--font-mono);
-      font-size: 0.66rem; font-weight: 800; letter-spacing: 0.08em;
-      cursor: pointer; text-transform: uppercase;
-      box-shadow: 0 0 12px rgba(229,169,60,0.32);
-      transition: transform 0.08s, filter 0.12s, box-shadow 0.15s;
-    }
-    .btn-rap-play:hover:not(:disabled) { filter: brightness(1.08); box-shadow: 0 0 16px rgba(247,199,102,0.55); }
-    .btn-rap-play:disabled { opacity: 0.35; cursor: not-allowed; box-shadow: none; }
-    .btn-rap-play.playing {
-      background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%);
-      border-color: #fca5a5; color: #fff;
-      box-shadow: 0 0 14px rgba(239,68,68,0.5);
-    }
-
-    .rap-deck {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
-      margin-bottom: 10px; padding: 8px 10px; border-radius: 2px;
-      background: rgba(6, 7, 11, 0.86); border: 1px solid rgba(229,169,60,0.34);
-      box-shadow: inset 0 2px 8px rgba(0,0,0,0.7);
-    }
-    .rap-deck-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-    .rap-deck-label {
-      font-family: var(--font-mono); font-size: 0.6rem; font-weight: 700;
-      letter-spacing: 0.12em; color: var(--accent-bright); text-transform: uppercase;
-      padding: 2px 6px; border: 1px solid rgba(229,169,60,0.35);
-      background: rgba(229,169,60,0.1); border-radius: 2px;
-    }
-    .rap-deck select {
-      background: #14171f; color: var(--text); border: 1px solid var(--line);
-      border-radius: 2px; padding: 4px 7px; font-family: var(--font-mono);
-      font-size: 0.64rem; max-width: 175px; cursor: pointer;
-    }
-    .rap-deck select:focus { outline: none; border-color: var(--accent); }
-    .rap-beat-dots {
-      display: inline-flex; align-items: center; gap: 5px;
-      padding: 4px 8px; border-radius: 2px;
-      background: rgba(0,0,0,0.45); border: 1px solid var(--line);
-    }
-    .rap-beat-dot {
-      width: 7px; height: 7px; border-radius: 50%;
-      background: rgba(229,169,60,0.18);
-      transition: background 0.06s, transform 0.06s, box-shadow 0.06s;
-    }
-    .rap-beat-dot.on {
-      background: var(--accent-bright);
-      transform: scale(1.28);
-      box-shadow: 0 0 8px rgba(247,199,102,0.85);
-    }
-    .rap-beat-dot.downbeat.on {
-      background: #fff4d6;
-      box-shadow: 0 0 10px rgba(255,244,214,0.95);
-    }
-    .rap-status-readout {
-      font-family: var(--font-mono); font-size: 0.64rem; font-weight: 700;
-      letter-spacing: 0.09em; color: var(--accent-bright); text-transform: uppercase;
-      min-width: 96px; text-align: right;
-    }
-
-    .lyric-line { position: relative; overflow: hidden; align-items: center; }
-    .lyric-line.rap-active {
-      background: rgba(229, 169, 60, 0.16);
-      border-left-color: var(--accent-bright);
-      box-shadow: inset 0 0 14px rgba(229,169,60,0.16);
-    }
-    .lyric-line.rap-active .lyric-text { color: #fff7e0; font-weight: 600; }
-    .rap-line-progress {
-      position: absolute; left: 0; bottom: 0; height: 2px; width: 0%;
-      background: linear-gradient(90deg, var(--accent) 0%, #fff3c4 100%);
-      pointer-events: none;
-    }
-    .bar-play-btn {
-      flex-shrink: 0; width: 26px; height: 26px; border-radius: 2px;
-      border: 1px solid rgba(229,169,60,0.42); background: rgba(229,169,60,0.1);
-      color: var(--accent-bright); font-size: 0.66rem; line-height: 1;
-      display: inline-flex; align-items: center; justify-content: center;
-      cursor: pointer; opacity: 0.85; transition: all 0.12s ease;
-    }
-    .bar-play-btn:hover { opacity: 1; border-color: var(--accent-bright); background: rgba(229,169,60,0.24); transform: scale(1.04); }
-    .bar-play-btn.playing {
-      opacity: 1; background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%);
-      color: #fff; border-color: #fca5a5; box-shadow: 0 0 10px rgba(239,68,68,0.55);
-    }
-
     .meta-bar {
       display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-top: 10px; padding: 7px 10px;
       background: rgba(5,6,8,0.65); border: 1px solid var(--line);
@@ -659,6 +571,117 @@
     .warn-note { padding: 9px 11px; margin-bottom: 12px; background: rgba(229,169,60,0.1); border: 1px solid rgba(229,169,60,0.4); color: #fde68a; font-family: var(--font-mono); font-size: 0.7rem; line-height: 1.5; }
     .divider { border: none; border-top: 1px solid var(--line); margin: 16px 0; }
     .mono-note { font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-dim); margin: 0 0 10px; }
+
+    /* SOLO RAP VOICE PLAYER (STANDALONE SPEECH ENGINE) */
+    .rap-player-console {
+      margin-top: 10px; padding: 11px 13px; border-radius: 2px;
+      background: rgba(7, 8, 12, 0.82); border: 1px solid rgba(34, 197, 94, 0.34);
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.68);
+    }
+    .rap-player-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      margin-bottom: 9px;
+    }
+    .rap-player-title {
+      font-family: var(--font-mono); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.14em;
+      color: #86efac; text-transform: uppercase; display: flex; align-items: center; gap: 7px;
+    }
+    .rap-live-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: #2d3440;
+      border: 1px solid #08090b; box-shadow: inset 0 1px 2px rgba(0,0,0,0.85);
+      transition: background 0.15s, box-shadow 0.15s;
+    }
+    .rap-live-dot.playing {
+      background: #22c55e; border-color: #052e16;
+      box-shadow: 0 0 9px rgba(34, 197, 94, 0.95);
+    }
+    .rap-live-dot.paused {
+      background: var(--accent-bright); border-color: #3a2404;
+      box-shadow: 0 0 8px rgba(247, 199, 102, 0.85);
+    }
+    .rap-status-pill {
+      font-family: var(--font-mono); font-size: 0.62rem; font-weight: 700; letter-spacing: 0.08em;
+      padding: 2px 8px; border-radius: 2px;
+      background: rgba(34, 197, 94, 0.12); border: 1px solid rgba(34, 197, 94, 0.42); color: #bbf7d0;
+    }
+    .rap-transport-row {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 9px;
+    }
+    .rap-play-btn {
+      min-width: 112px; padding: 7px 13px; border-radius: 3px; border: 1px solid #0b2414;
+      background: linear-gradient(180deg, #4ade80 0%, #22c55e 55%, #15803d 100%);
+      color: #04130a; font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(220,252,231,0.7), inset 0 -2px 0 rgba(5,46,22,0.7), 0 3px 0 #07080a, 0 4px 10px rgba(0,0,0,0.55);
+      transition: transform 0.06s ease, box-shadow 0.06s ease, filter 0.12s;
+    }
+    .rap-play-btn:hover:not(:disabled) { filter: brightness(1.07); }
+    .rap-play-btn:active:not(:disabled) { transform: translateY(2px); box-shadow: inset 0 2px 4px rgba(0,0,0,0.65), 0 1px 0 #07080a; }
+    .rap-play-btn:disabled { opacity: 0.38; cursor: not-allowed; filter: grayscale(45%); box-shadow: 0 1px 0 #07080a; }
+    .rap-play-btn.is-playing {
+      background: linear-gradient(180deg, #f8cb6f 0%, #e1a232 55%, #b57a16 100%);
+      color: #0d0a04; border-color: #211504;
+      box-shadow: inset 0 1px 0 rgba(255,250,220,0.7), 0 3px 0 #07080a, 0 0 14px rgba(229,169,60,0.4);
+    }
+    .rap-voice-select {
+      flex: 1; min-width: 150px; padding: 6px 28px 6px 9px !important;
+      font-family: var(--font-mono) !important; font-size: 0.68rem !important;
+      height: 30px;
+    }
+    .rap-preset-row {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin-bottom: 9px;
+    }
+    .rap-preset-chip {
+      padding: 3px 8px; border-radius: 2px; border: 1px solid var(--line);
+      background: linear-gradient(180deg, #252a33 0%, #161920 100%);
+      color: var(--text-dim); font-family: var(--font-mono); font-size: 0.63rem; font-weight: 700;
+      letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer;
+      transition: border-color 0.12s, color 0.12s, background 0.12s;
+    }
+    .rap-preset-chip:hover { border-color: #4ade80; color: #bbf7d0; }
+    .rap-preset-chip.active {
+      border-color: #22c55e; background: rgba(34, 197, 94, 0.16); color: #86efac;
+    }
+    .rap-controls-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+    }
+    @media (max-width: 600px) { .rap-controls-grid { grid-template-columns: 1fr; } }
+    .rap-slider-box {
+      padding: 6px 9px; border-radius: 2px;
+      background: rgba(5, 6, 9, 0.72); border: 1px solid var(--line);
+    }
+    .rap-slider-head {
+      display: flex; align-items: center; justify-content: space-between;
+      font-family: var(--font-mono); font-size: 0.6rem; font-weight: 700;
+      letter-spacing: 0.1em; color: var(--text-mute); margin-bottom: 4px; text-transform: uppercase;
+    }
+    .rap-slider-val { color: #86efac; }
+    .rap-slider {
+      width: 100%; accent-color: #22c55e; cursor: pointer; margin: 0; height: 14px;
+    }
+    .lyric-line.playing-bar {
+      background: rgba(34, 197, 94, 0.15);
+      border-left-color: #4ade80;
+      box-shadow: inset 0 0 12px rgba(34, 197, 94, 0.12);
+    }
+    .lyric-line.playing-bar .lyric-text {
+      color: #ecfdf5;
+    }
+    .bar-play-btn {
+      flex-shrink: 0; width: 22px; height: 22px; padding: 0; border-radius: 2px;
+      border: 1px solid transparent; background: transparent;
+      color: var(--text-mute); font-family: var(--font-mono); font-size: 0.62rem; line-height: 1;
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; opacity: 0.45; transition: opacity 0.12s, color 0.12s, border-color 0.12s, background 0.12s;
+    }
+    .lyric-line:hover .bar-play-btn, .lyric-line.playing-bar .bar-play-btn { opacity: 1; }
+    .bar-play-btn:hover {
+      color: #86efac; border-color: rgba(34, 197, 94, 0.45); background: rgba(34, 197, 94, 0.12);
+    }
+    .lyric-line.playing-bar .bar-play-btn {
+      color: #04130a; background: #4ade80; border-color: #22c55e;
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.65);
+    }
   </style>
 </head>
 <body>
@@ -934,7 +957,6 @@
           <div class="module-head">
             <h2 class="module-title">BOOTH PROMPTER</h2>
             <div class="head-tools">
-              <button type="button" id="rapPlayBtn" class="btn-rap-play" title="무반주로 가사를 박자 타며 전체 랩 재생" disabled>▶ 랩 재생</button>
               <button type="button" id="fontDownBtn" class="btn-ghost" title="글자 작게">A−</button>
               <button type="button" id="fontUpBtn" class="btn-ghost" title="글자 크게">A+</button>
               <button type="button" id="editToggleBtn" class="btn-ghost" title="가사 직접 편집 모드">EDIT</button>
@@ -951,43 +973,56 @@
             <div id="errorBox" class="status-strip error"></div>
             <div id="studioInfoBox" class="status-strip ok"></div>
 
-            <!-- ACAPELLA RAP FLOW DECK (무반주 박자 랩 플레이어) -->
-            <div class="rap-deck" id="rapDeck">
-              <div class="rap-deck-group">
-                <span class="rap-deck-label">ACAPELLA RAP</span>
-                <select id="rapFlowMode" title="무반주 랩 플로우·박자 속도">
-                  <option value="boombap" selected>FLOW: 붐뱁 (92 BPM · 엇박)</option>
-                  <option value="tight">FLOW: 타이트 (102 BPM · 정박)</option>
-                  <option value="double">FLOW: 더블타임 (118 BPM · 속사포)</option>
-                  <option value="laidback">FLOW: 레이드백 (82 BPM · 느긋)</option>
-                </select>
-                <select id="rapPitchTone" title="목소리 톤">
-                  <option value="0.76">TONE: 딥 로우</option>
-                  <option value="0.86" selected>TONE: 래퍼 톤</option>
-                  <option value="0.98">TONE: 스탠다드</option>
-                  <option value="1.10">TONE: 하이 톤</option>
-                </select>
-                <select id="rapVoiceSelect" title="음성 선택">
-                  <option value="">VOICE: 자동 한국어</option>
-                </select>
-              </div>
-              <div class="rap-deck-group">
-                <div class="rap-beat-dots" title="무음 박자 가이드 (1-2-3-4)">
-                  <span class="rap-beat-dot downbeat" id="rapBeatDot0"></span>
-                  <span class="rap-beat-dot" id="rapBeatDot1"></span>
-                  <span class="rap-beat-dot" id="rapBeatDot2"></span>
-                  <span class="rap-beat-dot" id="rapBeatDot3"></span>
-                </div>
-                <span id="rapReadout" class="rap-status-readout">ACAPELLA READY</span>
-              </div>
-            </div>
-
             <div id="verseOutput" class="prompter-screen empty">READY // PRESS GENERATE OR CLICK EDIT</div>
             <textarea id="verseEditor" class="prompter-editor" placeholder="직접 가사를 쓰거나 수정하세요. EDIT 버튼을 다시 누르면 반영됩니다."></textarea>
 
             <div class="meta-bar">
               <span id="verseMeta">STANDBY</span>
               <span id="barSelectHint" class="meta-hint">마디 번호 클릭 → 부분 수정 선택</span>
+            </div>
+
+            <!-- SOLO RAP VOICE PLAYER (STANDALONE VOCAL ONLY, NO BEAT SYNC) -->
+            <div class="rap-player-console" aria-label="Solo Rap Voice Player">
+              <div class="rap-player-head">
+                <span class="rap-player-title">
+                  <span id="rapLiveDot" class="rap-live-dot"></span>
+                  RAP VOICE PLAYER // SOLO VOCAL
+                </span>
+                <span id="rapStatusReadout" class="rap-status-pill">STANDBY</span>
+              </div>
+
+              <div class="rap-transport-row">
+                <button type="button" id="rapPlayBtn" class="rap-play-btn" disabled>▶ PLAY RAP</button>
+                <button type="button" id="rapStopBtn" class="btn-ghost" disabled>■ STOP</button>
+                <button type="button" id="rapLoopBtn" class="btn-ghost" title="전체/선택 구간 반복 재생">LOOP</button>
+                <button type="button" id="rapSelOnlyBtn" class="btn-ghost" title="선택된 마디만 단독 재생">SEL ONLY</button>
+                <select id="rapVoiceSelect" class="rap-voice-select" aria-label="Rap Voice Selection" title="랩 낭독 보이스 선택">
+                  <option value="">SYSTEM VOICE LOADING...</option>
+                </select>
+              </div>
+
+              <div class="rap-preset-row">
+                <button type="button" class="rap-preset-chip active" data-rap-preset="raw" data-rate="1.15" data-pitch="0.92" data-gap="130">RAW</button>
+                <button type="button" class="rap-preset-chip" data-rap-preset="tight" data-rate="1.28" data-pitch="0.88" data-gap="75">TIGHT</button>
+                <button type="button" class="rap-preset-chip" data-rap-preset="fast" data-rate="1.45" data-pitch="0.95" data-gap="45">FAST FLOW</button>
+                <button type="button" class="rap-preset-chip" data-rap-preset="chill" data-rate="0.98" data-pitch="0.90" data-gap="220">CHILL</button>
+                <button type="button" class="rap-preset-chip" data-rap-preset="deep" data-rate="1.08" data-pitch="0.72" data-gap="140">DEEP TONE</button>
+              </div>
+
+              <div class="rap-controls-grid">
+                <div class="rap-slider-box">
+                  <div class="rap-slider-head"><span>SPEED</span><span id="rapRateVal" class="rap-slider-val">1.15x</span></div>
+                  <input id="rapRateSlider" class="rap-slider" type="range" min="0.70" max="1.65" step="0.05" value="1.15" />
+                </div>
+                <div class="rap-slider-box">
+                  <div class="rap-slider-head"><span>PITCH</span><span id="rapPitchVal" class="rap-slider-val">0.92</span></div>
+                  <input id="rapPitchSlider" class="rap-slider" type="range" min="0.60" max="1.40" step="0.02" value="0.92" />
+                </div>
+                <div class="rap-slider-box">
+                  <div class="rap-slider-head"><span>BAR GAP</span><span id="rapGapVal" class="rap-slider-val">130ms</span></div>
+                  <input id="rapGapSlider" class="rap-slider" type="range" min="0" max="600" step="10" value="130" />
+                </div>
+              </div>
             </div>
 
             <!-- AI TARGETED / FULL REVISION CONSOLE -->
@@ -2177,391 +2212,6 @@
     };
 
     /* =========================================================================
-       1.5. ACAPELLA RAP FLOW ENGINE (무반주 박자 타는 랩 보컬 플레이어)
-    ========================================================================= */
-    const AcapellaRapEngine = {
-      isPlaying: false,
-      runToken: 0,
-      lines: [],
-      currentBarIdx: -1,
-      voices: [],
-      timers: [],
-      rafId: null,
-      keepAliveId: null,
-      activeUtterance: null,
-      isSpeaking: false,
-      voiceSpeedFactor: 1.0,
-      barStartTime: 0,
-      barDurationMs: 2600,
-      beatDurationMs: 650,
-
-      flowConfigs: {
-        boombap:  { bpm: 92,  swing: 0.14, rateBoost: 1.04, fillRatio: 0.80, offbeatAlt: true  },
-        tight:    { bpm: 102, swing: 0.04, rateBoost: 1.08, fillRatio: 0.78, offbeatAlt: false },
-        double:   { bpm: 118, swing: 0.02, rateBoost: 1.22, fillRatio: 0.84, offbeatAlt: false },
-        laidback: { bpm: 82,  swing: 0.18, rateBoost: 0.96, fillRatio: 0.76, offbeatAlt: true  }
-      },
-
-      initVoices() {
-        if (!("speechSynthesis" in window)) return;
-        const load = () => {
-          const all = window.speechSynthesis.getVoices() || [];
-          const ko = all.filter(v => /ko/i.test(v.lang));
-          this.voices = ko.length ? ko : all;
-          const sel = $("rapVoiceSelect");
-          if (!sel) return;
-          const prev = sel.value;
-          sel.innerHTML = `<option value="">VOICE: 자동 한국어</option>` + this.voices.map((v, i) =>
-            `<option value="${i}">${escapeHtml(v.name.slice(0, 26))}</option>`
-          ).join("");
-          if (prev && sel.querySelector(`option[value="${prev}"]`)) sel.value = prev;
-        };
-        load();
-        window.speechSynthesis.onvoiceschanged = load;
-      },
-
-      pickVoice() {
-        const sel = $("rapVoiceSelect");
-        if (sel && sel.value !== "" && this.voices[Number(sel.value)]) {
-          return this.voices[Number(sel.value)];
-        }
-        const preferred = this.voices.find(v =>
-          /ko/i.test(v.lang) && /(InJoon|Hyunsu|Min|Male|Google 한국의|Yuna)/i.test(v.name)
-        );
-        return preferred || this.voices.find(v => /ko/i.test(v.lang)) || this.voices[0] || null;
-      },
-
-      getConfig() {
-        const key = $("rapFlowMode")?.value || "boombap";
-        return this.flowConfigs[key] || this.flowConfigs.boombap;
-      },
-
-      // 한 줄 가사를 실제 래퍼의 호흡·엇박 포켓(1~3 어절)으로 분할
-      planBarPhrases(rawLine, barIdx, cfg) {
-        const clean = rawLine
-          .replace(/\[[^\]]*\]/g, "")
-          .replace(/[""'']/g, "")
-          .trim();
-        if (!clean) return [];
-
-        const totalSyl = Math.max(1, countApproxLineSyllables(clean));
-        const hasBreak = /[,/·—–;:|]/.test(clean);
-        let chunks = [clean];
-
-        if (hasBreak) {
-          const parts = clean.split(/[,/·—–;:|]+/).map(s => s.trim()).filter(Boolean);
-          if (parts.length === 2) {
-            chunks = parts;
-          } else if (parts.length >= 3) {
-            if (totalSyl >= 17) {
-              chunks = [parts[0], parts[1], parts.slice(2).join(" ")];
-            } else {
-              const mid = Math.ceil(parts.length / 2);
-              chunks = [parts.slice(0, mid).join(" "), parts.slice(mid).join(" ")];
-            }
-          }
-        } else if (totalSyl >= 19) {
-          // 긴 줄은 3연음/트리플렛 느낌의 3박 포켓으로 쪼개기
-          const words = clean.split(/\s+/).filter(Boolean);
-          if (words.length >= 4) {
-            const p1 = Math.max(1, Math.round(words.length / 3));
-            const p2 = Math.max(p1 + 1, Math.round((words.length * 2) / 3));
-            chunks = [
-              words.slice(0, p1).join(" "),
-              words.slice(p1, p2).join(" "),
-              words.slice(p2).join(" ")
-            ].filter(Boolean);
-          }
-        } else if (totalSyl >= 8) {
-          // 표준 줄은 1박(셋업) / 3박(라임·펀치) 2포켓 분할
-          const words = clean.split(/\s+/).filter(Boolean);
-          if (words.length >= 2) {
-            let bestIdx = Math.floor(words.length / 2);
-            let bestDiff = Infinity;
-            for (let i = 1; i < words.length; i++) {
-              const l = countApproxLineSyllables(words.slice(0, i).join(" "));
-              const r = countApproxLineSyllables(words.slice(i).join(" "));
-              const diff = Math.abs(l - r);
-              if (diff < bestDiff) { bestDiff = diff; bestIdx = i; }
-            }
-            chunks = [words.slice(0, bestIdx).join(" "), words.slice(bestIdx).join(" ")];
-          }
-        }
-
-        const events = [];
-        if (chunks.length === 1) {
-          // 짧은 단타 줄: 짝수 마디는 살짝 엇박 진입으로 바운스 강조
-          const startBeat = (cfg.offbeatAlt && totalSyl <= 7 && barIdx % 2 === 1) ? 0.35 : 0.0;
-          events.push({
-            text: chunks[0],
-            beatOffset: startBeat,
-            slotBeats: 4.0 - startBeat,
-            role: "punch"
-          });
-        } else if (chunks.length === 2) {
-          const swingBeat = (barIdx % 2 === 1) ? (2.0 + cfg.swing) : 2.0;
-          events.push({
-            text: chunks[0],
-            beatOffset: 0.0,
-            slotBeats: swingBeat,
-            role: "setup"
-          });
-          events.push({
-            text: chunks[1],
-            beatOffset: swingBeat,
-            slotBeats: 4.0 - swingBeat,
-            role: "payoff"
-          });
-        } else {
-          events.push({ text: chunks[0], beatOffset: 0.0,  slotBeats: 1.32, role: "setup"  });
-          events.push({ text: chunks[1], beatOffset: 1.32, slotBeats: 1.32, role: "mid"    });
-          events.push({ text: chunks[2], beatOffset: 2.64, slotBeats: 1.36, role: "payoff" });
-        }
-        return events;
-      },
-
-      speakChunk(ev, barIdx, cfg, token) {
-        if (!this.isPlaying || token !== this.runToken) return;
-        if (!("speechSynthesis" in window)) return;
-
-        const text = ev.text.trim();
-        if (!text) return;
-
-        const syl = Math.max(1, countApproxLineSyllables(text));
-        const slotSec = Math.max(0.38, (ev.slotBeats * this.beatDurationMs) / 1000);
-        const targetSec = Math.max(0.32, slotSec * cfg.fillRatio);
-
-        // 한국어 TTS 평균 발화 속도(rate 1.0 ≈ 초당 4.7음절) + OS별 실시간 자동 보정
-        const estNaturalSec = (syl / 4.7) + 0.11;
-        let rate = (estNaturalSec / targetSec) * cfg.rateBoost * this.voiceSpeedFactor;
-        if (/!$/.test(text)) rate *= 1.05;
-        rate = Math.max(0.92, Math.min(2.0, Number(rate.toFixed(2))));
-
-        // 래퍼 억양(셋업 살짝 띄우고, 4마디 끝·라임 착지 구간 묵직하게 컷)
-        const basePitch = Number($("rapPitchTone")?.value || 0.86);
-        let pitch = basePitch;
-        if (/\?$/.test(text)) pitch += 0.07;
-        else if (ev.role === "payoff" && (barIdx + 1) % 4 === 0) pitch -= 0.06;
-        else if (ev.role === "payoff" || ev.role === "punch") pitch -= 0.03;
-        else if (ev.role === "setup") pitch += 0.03;
-        else if (ev.role === "mid") pitch += 0.01;
-        pitch = Math.max(0.55, Math.min(1.45, Number(pitch.toFixed(2))));
-
-        const fireUtterance = () => {
-          if (!this.isPlaying || token !== this.runToken) return;
-          try {
-            if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
-              window.speechSynthesis.cancel();
-            }
-            const u = new SpeechSynthesisUtterance(text);
-            const voice = this.pickVoice();
-            if (voice) u.voice = voice;
-            u.lang = voice?.lang || "ko-KR";
-            u.rate = rate;
-            u.pitch = pitch;
-            u.volume = 1.0;
-
-            const startedAt = performance.now();
-            this.activeUtterance = u;
-            this.isSpeaking = true;
-
-            u.onend = () => {
-              if (this.activeUtterance === u) this.isSpeaking = false;
-              const elapsedSec = (performance.now() - startedAt) / 1000;
-              // 실제 OS 음성이 슬롯보다 너무 느리거나 빠르면 다음 어절부터 자동 보정
-              if (elapsedSec > 0.18 && elapsedSec < slotSec * 1.8) {
-                const ratio = elapsedSec / targetSec;
-                if (ratio > 1.15) {
-                  this.voiceSpeedFactor = Math.min(1.32, this.voiceSpeedFactor * 1.06);
-                } else if (ratio < 0.70) {
-                  this.voiceSpeedFactor = Math.max(0.80, this.voiceSpeedFactor * 0.96);
-                }
-              }
-            };
-            u.onerror = () => {
-              if (this.activeUtterance === u) this.isSpeaking = false;
-            };
-            window.speechSynthesis.speak(u);
-          } catch (_) {
-            this.isSpeaking = false;
-          }
-        };
-
-        // 직전 어절이 끝자락이면 최대 180ms만 자연스럽게 마무리 대기 후 박자 진입
-        if (this.isSpeaking) {
-          let waited = 0;
-          const poll = () => {
-            if (!this.isPlaying || token !== this.runToken) return;
-            if (!this.isSpeaking || waited >= 180) {
-              if (this.isSpeaking) {
-                this.voiceSpeedFactor = Math.min(1.35, this.voiceSpeedFactor * 1.08);
-              }
-              fireUtterance();
-              return;
-            }
-            waited += 30;
-            const tid = setTimeout(poll, 30);
-            this.timers.push(tid);
-          };
-          const tid = setTimeout(poll, 30);
-          this.timers.push(tid);
-        } else {
-          fireUtterance();
-        }
-      },
-
-      scheduleBar(barIdx, token) {
-        if (!this.isPlaying || token !== this.runToken) return;
-        if (barIdx >= this.lines.length) {
-          // 마지막 마디 발화가 깔끔하게 끝날 시간 여유 후 종료
-          const endTid = setTimeout(() => {
-            if (token === this.runToken) this.stop();
-          }, Math.min(650, this.beatDurationMs));
-          this.timers.push(endTid);
-          return;
-        }
-
-        const cfg = this.getConfig();
-        this.beatDurationMs = 60000 / cfg.bpm;
-        this.barDurationMs = this.beatDurationMs * 4;
-        this.currentBarIdx = barIdx;
-        this.barStartTime = performance.now();
-
-        this.highlightBar(barIdx + 1, 0, true);
-        this.updateUI(`BAR ${String(barIdx + 1).padStart(2, "0")}/${String(this.lines.length).padStart(2, "0")}`);
-
-        const phrases = this.planBarPhrases(this.lines[barIdx], barIdx, cfg);
-        phrases.forEach(ev => {
-          const delayMs = Math.max(0, Math.round(ev.beatOffset * this.beatDurationMs));
-          if (delayMs === 0) {
-            this.speakChunk(ev, barIdx, cfg, token);
-          } else {
-            const tid = setTimeout(() => this.speakChunk(ev, barIdx, cfg, token), delayMs);
-            this.timers.push(tid);
-          }
-        });
-
-        // 다음 마디를 정확한 4박 타임라인에 맞춰 예약
-        const nextTid = setTimeout(() => {
-          this.scheduleBar(barIdx + 1, token);
-        }, Math.round(this.barDurationMs));
-        this.timers.push(nextTid);
-      },
-
-      startVisualLoop(token) {
-        const tick = () => {
-          if (!this.isPlaying || token !== this.runToken) return;
-          const elapsed = Math.max(0, performance.now() - this.barStartTime);
-          const pct = Math.min(100, (elapsed / Math.max(1, this.barDurationMs)) * 100);
-          const beatIdx = Math.floor(elapsed / Math.max(1, this.beatDurationMs)) % 4;
-
-          for (let i = 0; i < 4; i++) {
-            $(`rapBeatDot${i}`)?.classList.toggle("on", i === beatIdx);
-          }
-          if (this.currentBarIdx >= 0) {
-            const row = document.querySelector(`.lyric-line[data-bar="${this.currentBarIdx + 1}"]`);
-            const prog = row?.querySelector(".rap-line-progress");
-            if (prog) prog.style.width = `${pct.toFixed(1)}%`;
-          }
-          this.rafId = requestAnimationFrame(tick);
-        };
-        this.rafId = requestAnimationFrame(tick);
-      },
-
-      highlightBar(barNumber, progressPct = 0, scroll = false) {
-        document.querySelectorAll(".lyric-line").forEach(row => {
-          const n = Number(row.dataset.bar);
-          const isCur = n === barNumber;
-          row.classList.toggle("rap-active", isCur);
-          const btn = row.querySelector(".bar-play-btn");
-          if (btn) {
-            btn.classList.toggle("playing", isCur);
-            btn.textContent = isCur ? "■" : "▶";
-          }
-          const bar = row.querySelector(".rap-line-progress");
-          if (bar) bar.style.width = isCur ? `${progressPct}%` : "0%";
-          if (isCur && scroll) {
-            row.scrollIntoView({ behavior: "smooth", block: "nearest" });
-          }
-        });
-      },
-
-      updateUI(statusText = null) {
-        const mainBtn = $("rapPlayBtn");
-        if (mainBtn) {
-          const hasLyrics = Boolean(LAST_GENERATED_VERSE && LAST_GENERATED_VERSE.trim());
-          mainBtn.disabled = !hasLyrics;
-          mainBtn.classList.toggle("playing", this.isPlaying);
-          mainBtn.textContent = this.isPlaying ? "■ 랩 정지" : "▶ 랩 재생";
-        }
-        if ($("rapReadout") && statusText !== null) {
-          $("rapReadout").textContent = statusText;
-        }
-      },
-
-      start(startBarNumber = 1) {
-        if (!("speechSynthesis" in window)) {
-          this.updateUI("음성 미지원 브라우저");
-          return;
-        }
-        if (IS_EDIT_MODE) setEditMode(false);
-        const raw = (LAST_GENERATED_VERSE || "").trim();
-        if (!raw) return;
-        const parsedLines = raw.split(/
-?
-/).map(l => l.trim()).filter(Boolean);
-        if (!parsedLines.length) return;
-
-        this.stop();
-        this.runToken++;
-        const token = this.runToken;
-
-        this.isPlaying = true;
-        this.lines = parsedLines;
-        this.voiceSpeedFactor = 1.0;
-
-        // Chrome 장시간 재생 일시정지 버그 방지 keep-alive
-        this.keepAliveId = setInterval(() => {
-          if (this.isPlaying && window.speechSynthesis.paused) {
-            try { window.speechSynthesis.resume(); } catch (_) {}
-          }
-        }, 4000);
-
-        const startIdx = Math.max(0, Math.min(parsedLines.length - 1, startBarNumber - 1));
-        this.updateUI("FLOW LOCK");
-        this.scheduleBar(startIdx, token);
-        this.startVisualLoop(token);
-      },
-
-      stop() {
-        this.isPlaying = false;
-        this.runToken++;
-        this.currentBarIdx = -1;
-        this.isSpeaking = false;
-        this.activeUtterance = null;
-        this.timers.forEach(clearTimeout);
-        this.timers = [];
-        if (this.rafId) { cancelAnimationFrame(this.rafId); this.rafId = null; }
-        if (this.keepAliveId) { clearInterval(this.keepAliveId); this.keepAliveId = null; }
-
-        if ("speechSynthesis" in window) {
-          try { window.speechSynthesis.cancel(); } catch (_) {}
-        }
-        for (let i = 0; i < 4; i++) $(`rapBeatDot${i}`)?.classList.remove("on");
-        this.highlightBar(-1, 0, false);
-        this.updateUI("ACAPELLA READY");
-      },
-
-      toggleFromBar(barNumber = 1) {
-        if (this.isPlaying && this.currentBarIdx + 1 === barNumber) {
-          this.stop();
-        } else {
-          this.start(barNumber);
-        }
-      }
-    };
-
-    /* =========================================================================
        2. INDEXEDDB & SUPABASE PERMANENT STORAGE
     ========================================================================= */
     const DB_NAME = "GangsterStudioDB";
@@ -3051,8 +2701,8 @@
     function updateVerseMeta(rawLyrics) {
       const hasLyrics = Boolean(rawLyrics && rawLyrics.trim());
       $("learnFromOutputBtn").disabled = !hasLyrics;
-      if ($("rapPlayBtn")) $("rapPlayBtn").disabled = !hasLyrics;
       $("reviseBtn").disabled = !hasLyrics;
+      if (typeof RapVoicePlayer !== "undefined") RapVoicePlayer.syncUI();
       if (!hasLyrics) {
         $("verseMeta").textContent = "STANDBY";
         return;
@@ -3078,6 +2728,7 @@
         updateReviseTargetUI();
         outEl.className = "prompter-screen empty";
         outEl.textContent = "READY // PRESS GENERATE OR CLICK EDIT";
+        if (typeof RapVoicePlayer !== "undefined") RapVoicePlayer.onLyricsUpdated("");
         updateVerseMeta("");
         return;
       }
@@ -3098,8 +2749,7 @@
         return `<div class="lyric-line${selected ? " selected-bar" : ""}" data-bar="${barNum}">`
           + `<button type="button" class="bar-num-btn" data-bar="${barNum}" title="클릭해서 ${barNum}번 마디 수정 대상 선택/해제">${padded}</button>`
           + `<span class="lyric-text">${escapeHtml(line)}</span>`
-          + `<button type="button" class="bar-play-btn" data-bar="${barNum}" title="${barNum}번 마디부터 무반주 랩 재생">▶</button>`
-          + `<div class="rap-line-progress"></div>`
+          + `<button type="button" class="bar-play-btn" data-bar="${barNum}" title="${barNum}번 마디부터 단독 랩 재생">▶</button>`
           + `</div>`;
       }).join("");
 
@@ -3115,12 +2765,16 @@
       });
 
       outEl.querySelectorAll(".bar-play-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const n = Number(btn.dataset.bar);
-          AcapellaRapEngine.toggleFromBar(n);
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          RapVoicePlayer.playFromBar(Number(btn.dataset.bar));
         });
       });
 
+      if (typeof RapVoicePlayer !== "undefined") {
+        RapVoicePlayer.onLyricsUpdated(rawLyrics);
+        if (RapVoicePlayer.activeBarNum !== null) RapVoicePlayer.highlightActiveBar(RapVoicePlayer.activeBarNum);
+      }
       updateVerseMeta(rawLyrics);
     }
 
@@ -3131,7 +2785,7 @@
       const editBtn = $("editToggleBtn");
 
       if (enable) {
-        if (AcapellaRapEngine.isPlaying) AcapellaRapEngine.stop();
+        if (typeof RapVoicePlayer !== "undefined") RapVoicePlayer.stop();
         editorEl.value = LAST_GENERATED_VERSE;
         outEl.style.display = "none";
         editorEl.classList.add("show");
@@ -3357,7 +3011,6 @@
     }
 
     async function generateVerse() {
-      if (AcapellaRapEngine.isPlaying) AcapellaRapEngine.stop();
       if (IS_EDIT_MODE) setEditMode(false);
       clearMessages();
 
@@ -3447,7 +3100,6 @@
     }
 
     async function reviseVerse(customInstruction) {
-      if (AcapellaRapEngine.isPlaying) AcapellaRapEngine.stop();
       if (IS_EDIT_MODE) setEditMode(false);
       clearMessages();
 
@@ -3787,6 +3439,425 @@
       else AutoBeatMachine.selectBeat(isDark ? "dark_boombap" : "bright_boombap", true);
     }
 
+    /* =========================================================================
+       SOLO RAP VOICE PLAYER (STANDALONE SPEECH ENGINE - NO BEAT LINK)
+    ========================================================================= */
+    const RapVoicePlayer = {
+      isPlaying: false,
+      isPaused: false,
+      loop: false,
+      selectedOnly: false,
+      queue: [],
+      queuePos: 0,
+      activeBarNum: null,
+      voices: [],
+      selectedVoiceURI: "",
+      rate: 1.15,
+      pitch: 0.92,
+      gapMs: 130,
+      runToken: 0,
+      gapTimer: null,
+      currentUtterance: null,
+      boundLyricsSnapshot: "",
+
+      isSupported() {
+        return typeof window !== "undefined"
+          && "speechSynthesis" in window
+          && typeof window.SpeechSynthesisUtterance !== "undefined";
+      },
+
+      init() {
+        this.rate = this.clampNum(safeStorage.get("gs_rap_rate", "1.15"), 0.70, 1.65, 1.15);
+        this.pitch = this.clampNum(safeStorage.get("gs_rap_pitch", "0.92"), 0.60, 1.40, 0.92);
+        this.gapMs = this.clampNum(safeStorage.get("gs_rap_gap", "130"), 0, 600, 130);
+        this.selectedVoiceURI = safeStorage.get("gs_rap_voice", "") || "";
+
+        if ($("rapRateSlider")) $("rapRateSlider").value = this.rate.toFixed(2);
+        if ($("rapPitchSlider")) $("rapPitchSlider").value = this.pitch.toFixed(2);
+        if ($("rapGapSlider")) $("rapGapSlider").value = String(Math.round(this.gapMs));
+        this.syncSliderLabels();
+
+        if (!this.isSupported()) {
+          if ($("rapStatusReadout")) $("rapStatusReadout").textContent = "TTS UNSUPPORTED";
+          if ($("rapPlayBtn")) $("rapPlayBtn").disabled = true;
+          if ($("rapVoiceSelect")) $("rapVoiceSelect").innerHTML = `<option value="">SPEECH API NOT SUPPORTED</option>`;
+          return;
+        }
+
+        this.loadVoices();
+        try {
+          window.speechSynthesis.addEventListener("voiceschanged", () => this.loadVoices());
+        } catch (_) {
+          window.speechSynthesis.onvoiceschanged = () => this.loadVoices();
+        }
+        setTimeout(() => { if (!this.voices.length) this.loadVoices(); }, 350);
+        setTimeout(() => { if (!this.voices.length) this.loadVoices(); }, 1200);
+
+        safeOn("rapPlayBtn", "click", () => this.togglePlayPause());
+        safeOn("rapStopBtn", "click", () => this.stop());
+        safeOn("rapLoopBtn", "click", () => {
+          this.loop = !this.loop;
+          if ($("rapLoopBtn")) $("rapLoopBtn").classList.toggle("active", this.loop);
+        });
+        safeOn("rapSelOnlyBtn", "click", () => {
+          this.selectedOnly = !this.selectedOnly;
+          if ($("rapSelOnlyBtn")) $("rapSelOnlyBtn").classList.toggle("active", this.selectedOnly);
+          if (this.isPlaying) {
+            this.stop(true);
+            this.start();
+          }
+        });
+        safeOn("rapVoiceSelect", "change", (e) => {
+          this.selectedVoiceURI = e.target.value || "";
+          safeStorage.set("gs_rap_voice", this.selectedVoiceURI);
+        });
+        safeOn("rapRateSlider", "input", (e) => {
+          this.rate = this.clampNum(e.target.value, 0.70, 1.65, 1.15);
+          safeStorage.set("gs_rap_rate", this.rate.toFixed(2));
+          this.clearActivePresetChip();
+          this.syncSliderLabels();
+        });
+        safeOn("rapPitchSlider", "input", (e) => {
+          this.pitch = this.clampNum(e.target.value, 0.60, 1.40, 0.92);
+          safeStorage.set("gs_rap_pitch", this.pitch.toFixed(2));
+          this.clearActivePresetChip();
+          this.syncSliderLabels();
+        });
+        safeOn("rapGapSlider", "input", (e) => {
+          this.gapMs = this.clampNum(e.target.value, 0, 600, 130);
+          safeStorage.set("gs_rap_gap", String(Math.round(this.gapMs)));
+          this.clearActivePresetChip();
+          this.syncSliderLabels();
+        });
+
+        document.querySelectorAll(".rap-preset-chip").forEach(chip => {
+          chip.addEventListener("click", () => {
+            this.rate = this.clampNum(chip.dataset.rate, 0.70, 1.65, 1.15);
+            this.pitch = this.clampNum(chip.dataset.pitch, 0.60, 1.40, 0.92);
+            this.gapMs = this.clampNum(chip.dataset.gap, 0, 600, 130);
+            if ($("rapRateSlider")) $("rapRateSlider").value = this.rate.toFixed(2);
+            if ($("rapPitchSlider")) $("rapPitchSlider").value = this.pitch.toFixed(2);
+            if ($("rapGapSlider")) $("rapGapSlider").value = String(Math.round(this.gapMs));
+            safeStorage.set("gs_rap_rate", this.rate.toFixed(2));
+            safeStorage.set("gs_rap_pitch", this.pitch.toFixed(2));
+            safeStorage.set("gs_rap_gap", String(Math.round(this.gapMs)));
+            document.querySelectorAll(".rap-preset-chip").forEach(c => c.classList.remove("active"));
+            chip.classList.add("active");
+            this.syncSliderLabels();
+          });
+        });
+
+        window.addEventListener("beforeunload", () => this.stop(true));
+        this.syncUI();
+      },
+
+      clampNum(val, min, max, fallback) {
+        const n = Number(val);
+        if (!Number.isFinite(n)) return fallback;
+        return Math.max(min, Math.min(max, n));
+      },
+
+      clearActivePresetChip() {
+        document.querySelectorAll(".rap-preset-chip").forEach(c => c.classList.remove("active"));
+      },
+
+      syncSliderLabels() {
+        if ($("rapRateVal")) $("rapRateVal").textContent = `${this.rate.toFixed(2)}x`;
+        if ($("rapPitchVal")) $("rapPitchVal").textContent = this.pitch.toFixed(2);
+        if ($("rapGapVal")) $("rapGapVal").textContent = `${Math.round(this.gapMs)}ms`;
+      },
+
+      loadVoices() {
+        if (!this.isSupported()) return;
+        const raw = window.speechSynthesis.getVoices() || [];
+        if (!raw.length) return;
+        const scoreVoice = (v) => {
+          const lang = (v.lang || "").toLowerCase();
+          const name = (v.name || "").toLowerCase();
+          let s = 0;
+          if (lang.startsWith("ko")) s += 100;
+          else if (lang.startsWith("en")) s += 40;
+          if (name.includes("natural") || name.includes("google") || name.includes("neural") || name.includes("yuna") || name.includes("sora") || name.includes("heami") || name.includes("sunhi") || name.includes("injoon")) s += 20;
+          if (name.includes("injoon") || name.includes("hyunsu") || name.includes("bongjin") || name.includes("male")) s += 5;
+          return s;
+        };
+        this.voices = [...raw].sort((a, b) => scoreVoice(b) - scoreVoice(a));
+
+        const sel = $("rapVoiceSelect");
+        if (!sel) return;
+        sel.innerHTML = this.voices.map(v => {
+          const tag = v.lang ? `[${v.lang}] ` : "";
+          return `<option value="${escapeHtml(v.voiceURI)}">${escapeHtml(tag + v.name)}</option>`;
+        }).join("");
+
+        const savedExists = this.selectedVoiceURI && this.voices.some(v => v.voiceURI === this.selectedVoiceURI);
+        if (savedExists) {
+          sel.value = this.selectedVoiceURI;
+        } else {
+          const preferred = this.voices.find(v => (v.lang || "").toLowerCase().startsWith("ko")) || this.voices[0];
+          if (preferred) {
+            this.selectedVoiceURI = preferred.voiceURI;
+            sel.value = preferred.voiceURI;
+          }
+        }
+      },
+
+      getSelectedVoice() {
+        if (!this.voices.length) this.loadVoices();
+        if (this.selectedVoiceURI) {
+          const found = this.voices.find(v => v.voiceURI === this.selectedVoiceURI);
+          if (found) return found;
+        }
+        return this.voices.find(v => (v.lang || "").toLowerCase().startsWith("ko")) || this.voices[0] || null;
+      },
+
+      getSourceLyrics() {
+        if (IS_EDIT_MODE && $("verseEditor")) {
+          return $("verseEditor").value.replace(/
+/g, "
+").trim();
+        }
+        return (LAST_GENERATED_VERSE || "").trim();
+      },
+
+      parseBars(rawLyrics) {
+        const bars = [];
+        let barNum = 0;
+        for (const line of String(rawLyrics || "").split(/
+?
+/)) {
+          const t = line.trim();
+          if (!t) continue;
+          barNum++;
+          bars.push({ barNum, text: t });
+        }
+        return bars;
+      },
+
+      cleanTextForSpeech(text) {
+        return String(text || "")
+          .replace(/\[[^\]]*\]/g, " ")
+          .replace(/[/|]+/g, ", ")
+          .replace(/\s+/g, " ")
+          .trim();
+      },
+
+      buildQueue(startBarNum = null) {
+        const raw = this.getSourceLyrics();
+        const allBars = this.parseBars(raw);
+        if (!allBars.length) return [];
+
+        let list = allBars;
+        if (startBarNum !== null) {
+          const idx = allBars.findIndex(b => b.barNum >= startBarNum);
+          list = idx >= 0 ? allBars.slice(idx) : allBars;
+        } else if (this.selectedOnly && SELECTED_BAR_INDICES.size > 0) {
+          const filtered = allBars.filter(b => SELECTED_BAR_INDICES.has(b.barNum));
+          if (filtered.length) list = filtered;
+        }
+        return list;
+      },
+
+      togglePlayPause() {
+        if (!this.isSupported()) return;
+        if (this.isPlaying && !this.isPaused) {
+          this.pause();
+          return;
+        }
+        if (this.isPaused && this.queue.length && this.queuePos < this.queue.length) {
+          this.resume();
+          return;
+        }
+        this.start();
+      },
+
+      start(startBarNum = null) {
+        if (!this.isSupported()) return;
+        if (IS_EDIT_MODE) setEditMode(false);
+        const queue = this.buildQueue(startBarNum);
+        if (!queue.length) {
+          showError("재생할 가사가 없습니다. 가사를 생성하거나 EDIT로 입력해 주세요.");
+          return;
+        }
+        this.clearTimersAndSpeech();
+        this.runToken++;
+        this.boundLyricsSnapshot = this.getSourceLyrics();
+        this.queue = queue;
+        this.queuePos = 0;
+        this.isPlaying = true;
+        this.isPaused = false;
+        this.syncUI();
+        this.speakCurrent(this.runToken);
+      },
+
+      playFromBar(barNum) {
+        this.start(Number(barNum));
+      },
+
+      pause() {
+        if (!this.isPlaying || this.isPaused) return;
+        this.runToken++;
+        this.clearTimersAndSpeech();
+        this.isPaused = true;
+        this.syncUI();
+      },
+
+      resume() {
+        if (!this.isPaused || !this.queue.length) return;
+        this.runToken++;
+        this.isPlaying = true;
+        this.isPaused = false;
+        this.syncUI();
+        this.speakCurrent(this.runToken);
+      },
+
+      stop(silent = false) {
+        this.runToken++;
+        this.clearTimersAndSpeech();
+        this.isPlaying = false;
+        this.isPaused = false;
+        this.queue = [];
+        this.queuePos = 0;
+        this.activeBarNum = null;
+        this.highlightActiveBar(null);
+        if (!silent) this.syncUI();
+      },
+
+      clearTimersAndSpeech() {
+        if (this.gapTimer) {
+          clearTimeout(this.gapTimer);
+          this.gapTimer = null;
+        }
+        this.currentUtterance = null;
+        if (this.isSupported()) {
+          try { window.speechSynthesis.cancel(); } catch (_) {}
+        }
+      },
+
+      speakCurrent(token) {
+        if (token !== this.runToken || !this.isPlaying || this.isPaused) return;
+        if (this.queuePos >= this.queue.length) {
+          if (this.loop && this.queue.length) {
+            this.queuePos = 0;
+            this.gapTimer = setTimeout(() => this.speakCurrent(token), Math.max(260, this.gapMs + 180));
+            return;
+          }
+          this.stop();
+          if ($("rapStatusReadout")) $("rapStatusReadout").textContent = "DONE";
+          return;
+        }
+
+        const item = this.queue[this.queuePos];
+        this.activeBarNum = item.barNum;
+        this.highlightActiveBar(item.barNum);
+        this.syncUI();
+
+        const spoken = this.cleanTextForSpeech(item.text);
+        if (!spoken) {
+          this.queuePos++;
+          this.gapTimer = setTimeout(() => this.speakCurrent(token), 60);
+          return;
+        }
+
+        const utter = new SpeechSynthesisUtterance(spoken);
+        const voice = this.getSelectedVoice();
+        if (voice) {
+          utter.voice = voice;
+          utter.lang = voice.lang || "ko-KR";
+        } else {
+          utter.lang = /[가-힣]/.test(spoken) ? "ko-KR" : "en-US";
+        }
+
+        const cadenceDrift = (this.queuePos % 4 === 3) ? -0.04 : (this.queuePos % 2 === 1 ? 0.02 : 0);
+        utter.rate = this.clampNum(this.rate, 0.70, 1.65, 1.15);
+        utter.pitch = this.clampNum(this.pitch + cadenceDrift, 0.55, 1.45, 0.92);
+        utter.volume = 1.0;
+
+        let finished = false;
+        const advance = () => {
+          if (finished || token !== this.runToken || !this.isPlaying || this.isPaused) return;
+          finished = true;
+          this.currentUtterance = null;
+          this.queuePos++;
+          const wait = Math.max(10, Math.round(this.gapMs));
+          this.gapTimer = setTimeout(() => this.speakCurrent(token), wait);
+        };
+
+        utter.onend = advance;
+        utter.onerror = (ev) => {
+          if (ev && (ev.error === "canceled" || ev.error === "interrupted")) return;
+          advance();
+        };
+
+        this.currentUtterance = utter;
+        try {
+          window.speechSynthesis.speak(utter);
+        } catch (_) {
+          advance();
+        }
+      },
+
+      highlightActiveBar(barNum) {
+        const outEl = $("verseOutput");
+        if (!outEl) return;
+        outEl.querySelectorAll(".lyric-line.playing-bar").forEach(el => el.classList.remove("playing-bar"));
+        if (barNum === null) return;
+        const target = outEl.querySelector(`.lyric-line[data-bar="${barNum}"]`);
+        if (target) {
+          target.classList.add("playing-bar");
+          try { target.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) {}
+        }
+      },
+
+      onLyricsUpdated(rawLyrics) {
+        const normalized = String(rawLyrics || "").trim();
+        if ((this.isPlaying || this.isPaused) && normalized !== this.boundLyricsSnapshot) {
+          this.stop();
+        }
+        this.syncUI();
+      },
+
+      syncUI() {
+        const hasLyrics = Boolean(this.getSourceLyrics());
+        const playBtn = $("rapPlayBtn");
+        const stopBtn = $("rapStopBtn");
+        const dot = $("rapLiveDot");
+        const status = $("rapStatusReadout");
+
+        if (playBtn) {
+          playBtn.disabled = !this.isSupported() || !hasLyrics;
+          if (this.isPlaying && !this.isPaused) {
+            playBtn.textContent = "❚❚ PAUSE";
+            playBtn.classList.add("is-playing");
+          } else if (this.isPaused) {
+            playBtn.textContent = "▶ RESUME";
+            playBtn.classList.remove("is-playing");
+          } else {
+            playBtn.textContent = "▶ PLAY RAP";
+            playBtn.classList.remove("is-playing");
+          }
+        }
+        if (stopBtn) stopBtn.disabled = !(this.isPlaying || this.isPaused);
+        if (dot) {
+          dot.classList.toggle("playing", this.isPlaying && !this.isPaused);
+          dot.classList.toggle("paused", this.isPaused);
+        }
+        if (status && this.isSupported()) {
+          if (this.isPlaying && !this.isPaused) {
+            const cur = String(this.activeBarNum || 1).padStart(2, "0");
+            const tot = String(this.queue.length).padStart(2, "0");
+            const idx = String(Math.min(this.queuePos + 1, this.queue.length)).padStart(2, "0");
+            status.textContent = this.selectedOnly ? `PLAYING BAR ${cur} (${idx}/${tot})` : `PLAYING BAR ${cur}/${tot}`;
+          } else if (this.isPaused) {
+            const cur = String(this.activeBarNum || 1).padStart(2, "0");
+            status.textContent = `PAUSED // BAR ${cur}`;
+          } else {
+            status.textContent = hasLyrics ? "READY // VOCAL SOLO" : "STANDBY";
+          }
+        }
+      }
+    };
+
     document.addEventListener("DOMContentLoaded", async () => {
       initAnalogKnob("bpmKnob", { min: 60, max: 180, step: 1, value: 90, defaultVal: 90, onChange: (v) => setDrumBpm(v) });
       initAnalogKnob("volKnob", {
@@ -3893,7 +3964,6 @@
         showInfo("COPIED TO CLIPBOARD");
       });
       safeOn("clearBtn", "click", () => {
-        if (AcapellaRapEngine.isPlaying) AcapellaRapEngine.stop();
         if (IS_EDIT_MODE) setEditMode(false);
         clearMessages();
         if (LAST_GENERATED_VERSE) pushVerseHistory(LAST_GENERATED_VERSE);
@@ -4052,12 +4122,8 @@
         r.readAsText(file, "UTF-8");
       });
 
-      AcapellaRapEngine.initVoices();
-      safeOn("rapPlayBtn", "click", () => {
-        if (AcapellaRapEngine.isPlaying) AcapellaRapEngine.stop();
-        else AcapellaRapEngine.start(1);
-      });
       safeOn("reloadKbBtn", "click", loadKnowledgeFile);
+      RapVoicePlayer.init();
     });
   </script>
 </body>
